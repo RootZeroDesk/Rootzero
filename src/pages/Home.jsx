@@ -106,9 +106,9 @@ export default function Home() {
     </div>
 
     
-    <section className="section section--light" id="gap">
+    <section className="section section--light gap-redesign" id="gap">
       <div className="container">
-        <div className="section-head">
+        <div className="section-head gap-redesign__head">
           <div>
             <span className="eyebrow">01 — The gap</span>
             <h2 className="section-title reveal" data-split>Good people get <em>overlooked</em> for fixable reasons.</h2>
@@ -119,24 +119,37 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="gap-grid" data-stagger>
-          <article className="gap-card reveal">
-            <span className="gap-num">01</span>
-            <h3>Resumes that stall before a human reads them</h3>
-            <p>Cluttered columns, generic bullets, and formatting that trips screening software quietly filter out qualified people. The work was real — the document just didn't show it.</p>
-          </article>
-
-          <article className="gap-card reveal">
-            <span className="gap-num">02</span>
-            <h3>Websites that cost more to keep alive than to build</h3>
-            <p>Heavy page builders and monthly maintenance retainers turn a simple portfolio or starter site into a subscription. It should be an asset, not a bill.</p>
-          </article>
-
-          <article className="gap-card reveal">
-            <span className="gap-num">03</span>
-            <h3>Social pages that go quiet after week two</h3>
-            <p>Inconsistent posting, mismatched visuals, and no plan turn a promising profile into a ghost town — right when a new customer is checking you out.</p>
-          </article>
+        <div className="gap-editorial">
+          <div className="gap-editorial__intro reveal">
+            <span>THE REAL ISSUE</span>
+            <p>Great work shouldn’t get lost in the way it’s presented.</p>
+          </div>
+          <div className="gap-editorial__list" data-stagger>
+            <article className="gap-story reveal">
+              <span className="gap-story__number">01 <i></i> RESUMES</span>
+              <div className="gap-story__content">
+                <h3>Resumes that stall <em>before</em> a human reads them.</h3>
+                <p>Cluttered columns, generic bullets, and formatting that trips screening software quietly filter out qualified people. The work was real — the document just didn't show it.</p>
+              </div>
+              <span className="gap-story__mark" aria-hidden="true">↗</span>
+            </article>
+            <article className="gap-story reveal">
+              <span className="gap-story__number">02 <i></i> WEBSITES</span>
+              <div className="gap-story__content">
+                <h3>Websites that cost more to <em>keep alive</em> than to build.</h3>
+                <p>Heavy page builders and monthly maintenance retainers turn a simple portfolio or starter site into a subscription. It should be an asset, not a bill.</p>
+              </div>
+              <span className="gap-story__mark" aria-hidden="true">↗</span>
+            </article>
+            <article className="gap-story reveal">
+              <span className="gap-story__number">03 <i></i> SOCIAL</span>
+              <div className="gap-story__content">
+                <h3>Social pages that go <em>quiet</em> after week two.</h3>
+                <p>Inconsistent posting, mismatched visuals, and no plan turn a promising profile into a ghost town — right when a new customer is checking you out.</p>
+              </div>
+              <span className="gap-story__mark" aria-hidden="true">↗</span>
+            </article>
+          </div>
         </div>
       </div>
     </section>

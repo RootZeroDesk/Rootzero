@@ -1,0 +1,47 @@
+/* Home editorial redesign: gap and services. Scoped to the two home sections. */
+.gap-redesign {
+  position: relative;
+  overflow: hidden;
+  background: #eae8dc;
+  padding-top: clamp(96px, 10vw, 150px);
+  padding-bottom: clamp(100px, 11vw, 170px);
+}
+.gap-redesign::before {
+  content: "";
+  position: absolute;
+  width: min(65vw, 900px);
+  aspect-ratio: 1;
+  top: -35%;
+  right: -20%;
+  pointer-events: none;
+  border: 1px solid rgba(21,37,30,.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 110px rgba(21,37,30,.025), 0 0 0 230px rgba(21,37,30,.016);
+}
+.gap-redesign__head { position: relative; margin-bottom: clamp(70px, 9vw, 120px); }
+.gap-redesign__head > div:first-child { max-width: 900px; }
+.gap-redesign__head .section-title { max-width: 860px; font-size: clamp(54px, 6.5vw, 100px); }
+.gap-redesign__head .section-side { max-width: 320px; }
+.gap-editorial { display: grid; grid-template-columns: minmax(175px, .29fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 90px); }
+.gap-editorial__intro { padding-top: 31px; border-top: 1px solid rgba(21,37,30,.35); }
+.gap-editorial__intro span, .gap-story__number {
+  color: #546157; font-family: Consolas, "Courier New", monospace; font-size: 10px; font-weight: 700; letter-spacing: .14em;
+}
+.gap-editorial__intro p { max-width: 250px; margin-top: 22px; color: var(--heading); font-family: var(--serif); font-size: clamp(26px, 2.6vw, 38px); line-height: 1.06; }
+.gap-editorial__list { border-top: 1px solid rgba(21,37,30,.35); }
+.gap-story {
+  display: grid;
+  grid-template-columns: minmax(100px, 18%) minmax(0, 1fr) 36px;
+  gap: clamp(14px, 2vw, 34px);
+  align-items: start;
+  padding: clamp(32px, 4vw, 58px) 0;
+  border-bottom: 1px solid rgba(21,37,30,.25);
+}
+.gap-story__number { display: flex; align-items: center; gap: 12px; padding-top: 11px; white-space: nowrap; }
+.gap-story__number i { width: 18px; height: 1px; background: var(--clay); }
+.gap-story__content h3 { max-width: 650px; color: var(--heading); font-family: var(--serif); font-weight: 400; font-size: clamp(37px, 4vw, 62px); letter-spacing: -.03em; line-height: .98; }
+.gap-story__content h3 em { color: #c45335; }
+.gap-story__content p { max-width: 580px; margin-top: 19px; color: var(--copy); font-size: 14.5px; line-height: 1.72; }
+.gap-story__mark { color: #c45335; font-family: var(--serif); font-size: 30px; line-height: 1; transition: transform .45s var(--ease); }
+.gap-story:hover .gap-story__mark { transform: translate(5px,-5px); }
+
