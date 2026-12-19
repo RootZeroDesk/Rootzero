@@ -1,8 +1,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
-/* Custom cursor: a crisp dot that snaps to the pointer and a trailing ring
-   eased with GSAP quickTo. Mirrors the states styled in base.css. */
+/* Glowing comet pointer with a trailing action pill eased with GSAP quickTo. */
 export default function Cursor() {
   const dotRef = useRef(null);
   const ringRef = useRef(null);
@@ -126,6 +125,7 @@ export default function Cursor() {
     <>
       <div className="cursor-dot" ref={dotRef} aria-hidden="true"></div>
       <div className="cursor-ring" ref={ringRef} aria-hidden="true">
+        <i className="cursor-arrow">↗</i>
         <span></span>
       </div>
     </>

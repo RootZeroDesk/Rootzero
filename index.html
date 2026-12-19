@@ -12,6 +12,14 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
       document.documentElement.classList.add("js", "gsap-ready", "is-booting");
+      try {
+        var savedTheme = localStorage.getItem("root-zero-theme");
+        if (savedTheme === "ocean" || savedTheme === "dusk" || savedTheme === "violet") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {
+        // Storage may be unavailable; Forest remains the default.
+      }
     </script>
   </head>
   <body class="page-home">

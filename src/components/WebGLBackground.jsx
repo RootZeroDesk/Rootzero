@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { getTheme } from "../lib/themes";
 
 /* --------------------------------------------------------------------------
    Animated WebGL shader backdrop (three.js).
@@ -28,6 +29,10 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform vec2 uRes;
   uniform float uOpacity;
   uniform float uSeed;
+  uniform vec3 uInk;
+  uniform vec3 uForest;
+  uniform vec3 uLime;
+  uniform vec3 uClay;
 
   float hash(vec2 p) {
     p = fract(p * vec2(123.34, 456.21));
@@ -74,25 +79,20 @@ const FRAGMENT_SHADER = /* glsl */ `
     );
     float f = fbm(p * 1.9 + 2.4 * r + m);
 
-    vec3 ink = vec3(0.020, 0.062, 0.049);
-    vec3 forest = vec3(0.058, 0.215, 0.168);
-    vec3 lime = vec3(0.800, 0.961, 0.427);
-    vec3 clay = vec3(1.000, 0.455, 0.302);
-
     // Deep green body
-    vec3 col = mix(ink, forest, smoothstep(0.12, 0.86, f + 0.34 * q.x));
+    vec3 col = mix(uInk, uForest, smoothstep(0.12, 0.86, f + 0.34 * q.x));
 
     // Lime aurora bands
     float limeBand = smoothstep(0.53, 0.94, q.y * 0.62 + r.x * 0.56 + 0.10 * sin(t * 4.0 + p.x * 2.0));
-    col = mix(col, lime, limeBand * 0.50);
+    col = mix(col, uLime, limeBand * 0.50);
 
     // Clay warm bands
     float clayBand = smoothstep(0.63, 0.99, r.y * 0.72 + (1.0 - q.x) * 0.36);
-    col = mix(col, clay, clayBand * 0.30);
+    col = mix(col, uClay, clayBand * 0.30);
 
     // Soft light following the pointer
     float glow = exp(-length(p - m * 0.85) * 2.3);
-    col += (lime * 0.75 + vec3(0.20)) * glow * 0.075;
+    col += (uLime * 0.75 + vec3(0.20)) * glow * 0.075;
 
     // Vignette + slow diagonal sheen
     col *= 1.0 - 0.46 * smoothstep(0.28, 1.08, length(p));
@@ -127,13 +127,28 @@ function initScene(THREE, canvas, config) {
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const geometry = new THREE.PlaneGeometry(2, 2);
+  const palette = getTheme(document.documentElement.dataset.theme).colors;
   const uniforms = {
     uTime: { value: 0 },
     uMouse: { value: new THREE.Vector2(0, 0) },
     uRes: { value: new THREE.Vector2(1, 1) },
     uOpacity: { value: config.opacity },
     uSeed: { value: config.seed },
+    uInk: { value: new THREE.Color(palette[0]) },
+    uForest: { value: new THREE.Color(palette[1]) },
+    uLime: { value: new THREE.Color(palette[2]) },
+    uClay: { value: new THREE.Color(palette[3]) },
   };
+  const colorUniforms = [uniforms.uInk, uniforms.uForest, uniforms.uLime, uniforms.uClay];
+  let targetColors = palette.map((hex) => new THREE.Color(hex));
+  const onThemeChange = (event) => {
+    targetColors = getTheme(event.detail).colors.map((hex) => new THREE.Color(hex));
+    if (reduceMotion) {
+      colorUniforms.forEach((uniform, index) => uniform.value.copy(targetColors[index]));
+      renderer.render(scene, camera);
+    }
+  };
+  window.addEventListener("rootzero:theme", onThemeChange);
   const material = new THREE.ShaderMaterial({
     vertexShader: VERTEX_SHADER,
     fragmentShader: FRAGMENT_SHADER,
@@ -171,6 +186,7 @@ function initScene(THREE, canvas, config) {
   renderer.render(scene, camera);
 
   const dispose = () => {
+    window.removeEventListener("rootzero:theme", onThemeChange);
     geometry.dispose();
     material.dispose();
     renderer.dispose();
@@ -201,6 +217,9 @@ function initScene(THREE, canvas, config) {
       uniforms.uMouse.value.x += (target.x * config.intensity - uniforms.uMouse.value.x) * Math.min(1, delta * 2.4);
       uniforms.uMouse.value.y += (target.y * config.intensity - uniforms.uMouse.value.y) * Math.min(1, delta * 2.4);
     }
+    colorUniforms.forEach((uniform, index) => {
+      uniform.value.lerp(targetColors[index], Math.min(1, delta * 3.2));
+    });
     uniforms.uTime.value = elapsed;
     renderer.render(scene, camera);
   };

@@ -59,6 +59,7 @@ Root-Zero-Website/
 ## What moves
 
 - **WebGL backdrops** — every hero, inner-page hero, and CTA panel sits on a three.js full-bleed shader: a domain-warped fbm field in ink / forest / lime / clay that drifts over time and leans toward the pointer. One draw call per canvas; paused when off-screen or when the tab is hidden; DPR capped at 1.5; renders a single calm frame for `prefers-reduced-motion`; falls back silently to the CSS gradients when WebGL is unavailable.
+- **Theme switcher** — a slim left-gutter rail offers Forest, Ocean, Dusk, and Violet palettes, recoloring the site and smoothly transitioning the shader's fluid colors. The selection is stored locally and applied before the React app loads.
 - **Page transitions** — a lime veil covers the screen with GSAP before the router swaps pages, then lifts on the new route while the hero intro starts. Same-page hash links keep the native smooth glide.
 - **Hero** — GSAP timeline for the staggered headline lines, floating layered cards (résumé, browser, social grid), chips and scroll cue; pointer-driven 3D tilt and layered parallax via `gsap.quickTo`; scroll-linked fade and drift via ScrollTrigger.
 - **Split headings** — section headlines split into masked words and rise in sequence with stagger, triggered once on scroll.

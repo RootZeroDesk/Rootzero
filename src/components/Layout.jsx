@@ -3,6 +3,7 @@ import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Cursor from "./Cursor";
+import ThemeSwitcher from "./ThemeSwitcher";
 import { runPageAnimations } from "../lib/pageAnimations";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -224,6 +225,7 @@ export default function Layout() {
       {/* Scroll progress + custom cursor */}
       <div className="scroll-progress" ref={progressRef} aria-hidden="true"></div>
       <Cursor />
+      <ThemeSwitcher />
 
       {/* ===================== HEADER ===================== */}
       <header className="site-header" ref={headerRef}>

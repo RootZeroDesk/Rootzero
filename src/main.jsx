@@ -6,6 +6,8 @@ import "./styles/home.css";
 import "./styles/pages.css";
 import "./styles/effects.css";
 import "./styles/gap.css";
+import "./styles/themes.css";
+import "./styles/cursor.css";
 
 document.documentElement.classList.add("js", "gsap-ready");
 

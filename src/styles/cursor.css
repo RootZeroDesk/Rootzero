@@ -1,0 +1,67 @@
+/* Comet pointer: luminous core with a soft tail and a trailing action pill. */
+.cursor-dot {
+  width: 15px;
+  height: 15px;
+  margin: -7.5px 0 0 -7.5px;
+  border: 2px solid rgba(255,255,255,.8);
+  border-radius: 50%;
+  background: var(--clay);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--clay) 25%, transparent),
+    0 0 26px 7px color-mix(in srgb, var(--clay) 45%, transparent);
+}
+.cursor-dot::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -18px;
+  width: 16px;
+  height: 2px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--clay));
+  transform: translateY(-50%);
+}
+.cursor-ring {
+  width: 39px;
+  height: 29px;
+  margin: 18px 0 0 18px;
+  border: 1px solid color-mix(in srgb, var(--lime) 70%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 86%, transparent);
+  box-shadow: 0 7px 22px rgba(0,0,0,.3);
+  color: var(--lime);
+  backdrop-filter: blur(9px);
+  transition: width .3s var(--ease), height .3s var(--ease),
+    margin .3s var(--ease), border-radius .3s var(--ease),
+    background .3s var(--ease), border-color .3s var(--ease), opacity .2s;
+}
+.cursor-ring .cursor-arrow {
+  font-size: 18px;
+  font-style: normal;
+  line-height: 1;
+  transition: transform .3s var(--ease), opacity .2s;
+}
+.cursor-ring span { position: absolute; color: var(--ink); font-size: 10px; }
+html.has-cursor .cursor-ring.is-hover {
+  width: 48px;
+  height: 36px;
+  margin: 18px 0 0 18px;
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--ink);
+}
+html.has-cursor .cursor-ring.is-hover .cursor-arrow { transform: translate(2px,-2px); }
+html.has-cursor .cursor-ring.is-label {
+  width: 74px;
+  height: 36px;
+  margin: 18px 0 0 18px;
+  border-color: var(--lime);
+  border-radius: 999px;
+  background: var(--lime);
+}
+html.has-cursor .cursor-ring.is-label .cursor-arrow { opacity: 0; }
+html.has-cursor .cursor-ring.is-label span { opacity: 1; transform: none; }
+html.has-cursor .cursor-ring.is-text, html.has-cursor .cursor-dot.is-text { opacity: 0; }
+html.has-cursor .cursor-dot.is-down { scale: .7; }
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .cursor-dot, .cursor-ring { display: none !important; }
+}
