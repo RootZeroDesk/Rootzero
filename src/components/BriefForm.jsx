@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 
 /* Front-end demo brief form: validates, then opens the visitor's mail app
-   with the brief pre-filled and addressed to hello@rootzero.studio. */
+   with the brief pre-filled and addressed to rootzero.desk@gmail.com. */
 export default function BriefForm() {
   const formRef = useRef(null);
   const [status, setStatus] = useState(null);
@@ -14,7 +14,7 @@ export default function BriefForm() {
     const data = new FormData(form);
     const value = (key) => String(data.get(key) || "").trim();
     const name = value("name");
-    const email = "hello@rootzero.studio";
+    const email = "rootzero.desk@gmail.com";
     const lines = [
       `Name: ${name}`,
       `Email: ${value("email")}`,

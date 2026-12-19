@@ -77,7 +77,7 @@ Root-Zero-Website/
 
 | Placeholder | Where |
 |---|---|
-| `hello@rootzero.studio` | `Layout.jsx` (footer, mobile menu), `BriefForm.jsx` (`mailto:` hand-off) |
+| `rootzero.desk@gmail.com` | `Layout.jsx` (footer, mobile menu), `BriefForm.jsx` (`mailto:` hand-off) |
 | `@yourbrand` / `yourname.studio` | Sample mockups in hero and showcase (`Home.jsx`) |
 | `Aarav Mehta` sample resume | Clearly marked `SAMPLE`; fictional person used as a layout example |
 | "Discord & WhatsApp on request" | Footer + contact cards — swap in real handles/numbers when ready |
@@ -85,7 +85,7 @@ Root-Zero-Website/
 
 ## Brief form
 
-The contact form is **front-end only** (a design demo). On submit it validates the fields and opens the visitor's email app with the brief pre-filled, addressed to `hello@rootzero.studio`. To collect submissions directly, connect it to a form backend (for example a serverless function, Formspree, or Netlify Forms) and replace the `mailto:` hand-off in `src/components/BriefForm.jsx`.
+The contact form is **front-end only** (a design demo). On submit it validates the fields and opens the visitor's email app with the brief pre-filled, addressed to `rootzero.desk@gmail.com`. To collect submissions directly, connect it to a form backend (for example a serverless function, Formspree, or Netlify Forms) and replace the `mailto:` hand-off in `src/components/BriefForm.jsx`.
 
 ## Deploying
 

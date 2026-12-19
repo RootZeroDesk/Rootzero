@@ -46,7 +46,7 @@ export default function Contact() {
           <div className="contact-cards">
             <div className="contact-card">
               <small>Email</small>
-              <a href="mailto:hello@rootzero.studio">hello@rootzero.studio</a>
+              <a href="mailto:rootzero.desk@gmail.com">rootzero.desk@gmail.com</a>
             </div>
             <div className="contact-card">
               <small>WhatsApp / Discord</small>

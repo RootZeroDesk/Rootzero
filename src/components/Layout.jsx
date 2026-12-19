@@ -277,7 +277,7 @@ export default function Layout() {
         </nav>
         <div className="mobile-contact">
           <span>Write to us</span>
-          <a href="mailto:hello@rootzero.studio">hello@rootzero.studio</a>
+          <a href="mailto:rootzero.desk@gmail.com">rootzero.desk@gmail.com</a>
           <span>Remote-first · Async-friendly</span>
         </div>
       </div>
@@ -312,7 +312,7 @@ export default function Layout() {
               </div>
               <div className="footer-col">
                 <h4>Reach us</h4>
-                <a href="mailto:hello@rootzero.studio">hello@rootzero.studio</a>
+                <a href="mailto:rootzero.desk@gmail.com">rootzero.desk@gmail.com</a>
                 <span>Discord &amp; WhatsApp on request</span>
                 <span>Remote-first · Async-friendly</span>
               </div>
