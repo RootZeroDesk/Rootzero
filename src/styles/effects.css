@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Root Zero — React / GSAP / WebGL layer
+   Overrides that hand animated properties over to GSAP and styles for the
+   WebGL backdrops. The original design system lives in base.css, home.css
+   and pages.css.
+   ========================================================================== */
+
+/* ---------- WebGL backdrop layers ---------- */
+.webgl-layer {
+  position: absolute !important;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 0 !important;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--webgl-opacity, 1);
+  animation: webgl-in 1.4s var(--ease, ease) both;
+}
+
+@keyframes webgl-in {
+  from { opacity: 0; }
+  to { opacity: var(--webgl-opacity, 1); }
+}
+
+.hero > .webgl-layer {
+  z-index: 0 !important;
+}
+
+.page-hero > .webgl-layer {
+  z-index: 0 !important;
+}
+
+.page-hero .page-decor {
+  z-index: 1;
+}
+
+.page-hero .container {
+  z-index: 2;
+}
+
+.cta-panel > .webgl-layer {
+  z-index: 0 !important;
+}
+
+.cta-panel > *:not(.webgl-layer) {
+  z-index: 1;
+}
+
+/* While the very first frame boots, keep the veil down so nothing flashes. */
+html.is-booting .page-veil {
+  transform: translateY(0) !important;
+}
+
+/* ---------- GSAP takes over these animated properties ----------
+   The original stylesheet pre-offsets some elements with CSS transforms.
+   GSAP measures those as pixel offsets, so neutralise them here and let
+   GSAP provide the full hidden -> visible transform states instead. */
+.gsap-ready .page-veil,
+.gsap-ready .hero-title .line-inner,
+.gsap-ready .hero-sub,
+.gsap-ready .hero-actions,
+.gsap-ready .hero-meta,
+.gsap-ready .hero-stage,
+.gsap-ready .reveal,
+.gsap-ready .reveal-scale,
+.gsap-ready [data-split] .word-inner {
+  transform: none;
+}
+
+.gsap-ready .hero-title .line-inner,
+.gsap-ready .hero-sub,
+.gsap-ready .hero-actions,
+.gsap-ready .hero-meta,
+.gsap-ready .hero-stage,
+.gsap-ready .float-card,
+.gsap-ready .float-chip,
+.gsap-ready .ring,
+.gsap-ready .orb,
+.gsap-ready .reveal,
+.gsap-ready .reveal-scale,
+.gsap-ready [data-split] .word-inner {
+  transition: none !important;
+}
+
+/* Floating cards keep their hover shadow transition only. */
+.gsap-ready .float-card {
+  transition: box-shadow 0.4s var(--ease) !important;
+}
+
+/* Magnetic buttons: GSAP moves x/y, CSS only handles colour fades. */
+.gsap-ready .magnetic,
+.gsap-ready .magnetic.is-magnet {
+  transition: color 0.35s var(--ease), border-color 0.35s var(--ease), background 0.35s var(--ease),
+    box-shadow 0.35s var(--ease) !important;
+}
+
+/* Tilt cards: custom properties are updated on every pointer move. */
+.gsap-ready .service-card.is-tilting {
+  transition: transform 0.05s linear, border-color 0.4s, box-shadow 0.5s !important;
+}
+
+/* Marquee is driven by a GSAP timeline (with scroll velocity skew). */
+.gsap-ready .marquee-track,
+.gsap-ready .marquee:hover .marquee-track {
+  animation: none !important;
+}
+
+/* Subtle lift of the WebGL layer on dark heroes for depth. */
+.webgl-layer--hero,
+.webgl-layer--page {
+  filter: saturate(1.08);
+}
+
+/* ---------- Small refinements for the new motion ---------- */
+.gsap-ready .hero-stage {
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+}
+
+.gsap-ready .service-card {
+  will-change: transform;
+}
+
+/* Reduced motion: keep every WebGL backdrop as a calm still frame. */
+@media (prefers-reduced-motion: reduce) {
+  .webgl-layer {
+    animation: none;
+    opacity: var(--webgl-opacity, 1);
+  }
+}
