@@ -51,7 +51,8 @@
 }
 
 * { box-sizing: border-box; }
-html { background: var(--ink); -webkit-text-size-adjust: 100%; overflow-x: clip; }
+html { background: var(--ink); -webkit-text-size-adjust: 100%; overflow-x: clip; scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;

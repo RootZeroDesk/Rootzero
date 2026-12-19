@@ -81,7 +81,7 @@ export default function Contact() {
         
         <div className="brief-form reveal" style={{ "--d": ".12s" }}>
           <div className="form-head">
-            <h3>Project brief</h3>
+            <h3>Contact us</h3>
             <span>~ 2 minutes</span>
           </div>
 
@@ -97,7 +97,7 @@ export default function Contact() {
           <span className="eyebrow">FAQ</span>
           <h2 className="section-title">Questions, answered <em>plainly</em>.</h2>
           <p className="section-side" style={{ marginTop: "22px" }}>
-            Still unsure about something? Ask in the brief — a real person reads every message.
+            Still unsure about something? Send us a message through the contact form — a real person reads every enquiry.
           </p>
         </div>
 

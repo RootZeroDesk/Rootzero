@@ -18,8 +18,8 @@ export default function Home() {
           </h1>
 
           <p className="hero-sub">
-            We're a small, remote-first studio making resumes that read clean, websites that
-            load fast and stay free to host, and social pages that don't go quiet after week two.
+            We make your work easier to notice — with clear resumes, fast websites you can
+            keep online for free, and a social presence built to stay consistent.
           </p>
 
           <div className="hero-actions">
