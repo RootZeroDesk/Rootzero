@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Root Zero — Human-made resumes, websites &amp; social presence</title>
+  <meta name="description" content="Root Zero is a small, remote-first studio crafting ATS-friendly resumes, fast static websites, and consistent social media presence. Built by people, not prompts.">
+  <meta name="theme-color" content="#06120e">
+  <script>document.documentElement.classList.add('js');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('is-entering');</script>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <noscript>
+    <style>.reveal,.reveal-scale{opacity:1!important;transform:none!important}.hero-title .line-inner{transform:none!important}.hero-sub,.hero-actions,.hero-meta,.hero-stage{opacity:1!important;transform:none!important}.page-veil{display:none!important}</style>
+  </noscript>
+</head>
+<body class="page-home">
+
+  <!-- Page transition veil -->
+  <div class="page-veil" aria-hidden="true"><span>Root Zero</span></div>
+
+  <!-- Scroll progress + custom cursor -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"><span></span></div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Root Zero — home" data-cursor>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="7.4" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M5.2 18.8 18.8 5.2" stroke="#ccf56d" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-name">Root Zero</span>
+      <span class="brand-tag">Studio</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html" class="is-active" aria-current="page">Home</a>
+      <a href="services.html">Services</a>
+      <a href="why-us.html">Why Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <a class="btn btn--mini magnetic" href="contact.html">Start a brief <span class="arrow">↗</span></a>
+
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <nav class="mobile-nav" aria-label="Mobile">
+      <a href="index.html" class="is-active" style="--i:0"><span>01</span>Home</a>
+      <a href="services.html" style="--i:1"><span>02</span>Services</a>
+      <a href="why-us.html" style="--i:2"><span>03</span>Why Us</a>
+      <a href="contact.html" style="--i:3"><span>04</span>Contact</a>
+    </nav>
+    <div class="mobile-contact">
+      <span>Write to us</span>
+      <a href="mailto:hello@rootzero.studio">hello@rootzero.studio</a>
+      <span>Remote-first · Async-friendly</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" aria-label="Introduction">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow hero-kicker">Root Zero · Remote-first digital studio</span>
+
+          <h1 class="hero-title">
+            <span class="line"><span class="line-inner" style="--d:0s">Built by</span></span>
+            <span class="line"><span class="line-inner" style="--d:.1s"><em>people</em>, not</span></span>
+            <span class="line"><span class="line-inner" style="--d:.2s"><em>prompts.</em></span></span>
+          </h1>
+
+          <p class="hero-sub">
+            We're a small, remote-first studio making resumes that read clean, websites that
+            load fast and stay free to host, and social pages that don't go quiet after week two.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn--solid magnetic" href="services.html">Explore services <span class="arrow">↗</span></a>
+            <a class="btn btn--ghost magnetic" href="why-us.html">Why a human studio?</a>
+          </div>
+
+          <ul class="hero-meta">
+            <li>Resumes · Websites · Social</li>
+            <li>Async-first, worldwide</li>
+            <li>You keep every file</li>
+          </ul>
+        </div>
+
+        <!-- Layered floating stage -->
+        <div class="hero-stage" aria-hidden="true">
+          <div class="stage-scale">
+            <span class="stage-glow"></span>
+            <span class="ring ring--a"></span>
+            <span class="ring ring--b"></span>
+            <span class="ring ring--c"></span>
+            <span class="orb orb--lime"></span>
+            <span class="orb orb--clay"></span>
+
+            <!-- Mini browser card -->
+            <div class="float-card fc-browser">
+              <div class="fc-bar"><i></i><i></i><i></i><span>yourname.studio</span></div>
+              <div class="fc-browser-body">
+                <div class="fc-nav"></div>
+                <div class="fc-word">Work that<br><em>speaks</em> first.</div>
+                <span class="fc-circle"></span>
+                <div class="fc-pills"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+
+            <!-- Mini resume card -->
+            <div class="float-card fc-resume">
+              <div class="fc-res-top"><span>ROOT ZERO</span><span class="fc-tag">SAMPLE</span></div>
+              <div class="fc-name">Aarav Mehta</div>
+              <div class="fc-role">Product Analyst · 3 yrs experience</div>
+              <div class="fc-rule"></div>
+              <div class="fc-label">EXPERIENCE</div>
+              <div class="fc-line"></div>
+              <div class="fc-line mid"></div>
+              <div class="fc-line short"></div>
+              <div class="fc-label">SKILLS</div>
+              <div class="fc-line"></div>
+              <div class="fc-line mid"></div>
+              <span class="fc-stamp">ATS<br>READY</span>
+            </div>
+
+            <!-- Mini social card -->
+            <div class="float-card fc-social">
+              <div class="fc-social-top"><span>@yourbrand</span><span>↗</span></div>
+              <div class="fc-grid"><i></i><i></i><i></i><i></i></div>
+              <div class="fc-foot">PLANNED · DESIGNED · POSTED</div>
+            </div>
+
+            <span class="float-chip chip--a"><i class="chip-dot"></i>Human-written, start to finish</span>
+            <span class="float-chip chip--b"><i class="chip-dot"></i>One team, start to handover</span>
+          </div>
+        </div>
+      </div>
+
+      <span class="scroll-cue" aria-hidden="true">Scroll to explore <i></i></span>
+    </section>
+
+    <!-- ===================== MARQUEE ===================== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">ATS-friendly resumes <i>✦</i></span>
+        <span class="marquee-item">Fast static websites <i>✦</i></span>
+        <span class="marquee-item">Social media management <i>✦</i></span>
+        <span class="marquee-item">NDA-aware handling <i>✦</i></span>
+        <span class="marquee-item">Zero monthly hosting fees <i>✦</i></span>
+        <span class="marquee-item">Human-made, always <i>✦</i></span>
+        <span class="marquee-item">ATS-friendly resumes <i>✦</i></span>
+        <span class="marquee-item">Fast static websites <i>✦</i></span>
+        <span class="marquee-item">Social media management <i>✦</i></span>
+        <span class="marquee-item">NDA-aware handling <i>✦</i></span>
+        <span class="marquee-item">Zero monthly hosting fees <i>✦</i></span>
+        <span class="marquee-item">Human-made, always <i>✦</i></span>
+      </div>
+    </div>
+
+    <!-- ===================== 01 · THE GAP ===================== -->
+    <section class="section section--light" id="gap">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">01 — The gap</span>
+            <h2 class="section-title reveal" data-split>Good people get <em>overlooked</em> for fixable reasons.</h2>
+          </div>
+          <p class="section-side reveal" style="--d:.15s">
+            Most people don't have a talent problem — they have a presentation problem.
+            The good news: presentation is fixable in days, not months.
+          </p>
+        </div>
+
+        <div class="gap-grid" data-stagger>
+          <article class="gap-card reveal">
+            <span class="gap-num">01</span>
+            <h3>Resumes that stall before a human reads them</h3>
+            <p>Cluttered columns, generic bullets, and formatting that trips screening software quietly filter out qualified people. The work was real — the document just didn't show it.</p>
+          </article>
+
+          <article class="gap-card reveal">
+            <span class="gap-num">02</span>
+            <h3>Websites that cost more to keep alive than to build</h3>
+            <p>Heavy page builders and monthly maintenance retainers turn a simple portfolio or starter site into a subscription. It should be an asset, not a bill.</p>
+          </article>
+
+          <article class="gap-card reveal">
+            <span class="gap-num">03</span>
+            <h3>Social pages that go quiet after week two</h3>
+            <p>Inconsistent posting, mismatched visuals, and no plan turn a promising profile into a ghost town — right when a new customer is checking you out.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 02 · SERVICES ===================== -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">02 — What we do</span>
+            <h2 class="section-title reveal" data-split>Three tracks. One standard: <em>work we'd sign.</em></h2>
+          </div>
+          <p class="section-side reveal" style="--d:.15s">
+            Pick one track or combine them. Every project starts with a short brief and a
+            clear written scope — deliverables, timeline, revision rounds, and fee.
+          </p>
+        </div>
+
+        <div class="service-grid" data-stagger>
+          <!-- Resume card -->
+          <article class="service-card service-card--resume reveal" data-tilt data-cursor="View">
+            <div class="card-top">
+              <span class="card-index">01 / Resumes</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="card-title">Resumes that read <em>clean</em> — to systems and to people.</h3>
+            <p class="card-copy">Single-column, recruiter-readable documents rebuilt around your real impact. No keyword stuffing, no formatting tricks that backfire.</p>
+            <ul class="card-list">
+              <li>Strict single-column, ATS-friendly layout</li>
+              <li>Bullet rewrites built on action and impact</li>
+              <li>PDF + editable Word file</li>
+              <li>NDA-aware redaction on request</li>
+            </ul>
+            <a class="card-cta" href="services.html#resumes">Explore resumes <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <!-- Web card -->
+          <article class="service-card service-card--web reveal" data-tilt data-cursor="View">
+            <div class="card-top">
+              <span class="card-index">02 / Websites</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/><path d="M9 13h6M9 16h4"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="card-title">Websites that load fast and stay <em>free to host</em>.</h3>
+            <p class="card-copy">Portfolios, landing pages, and business sites built for static hosting — quick, secure, and deployed without a monthly hosting bill.</p>
+            <ul class="card-list">
+              <li>Responsive, mobile-first builds</li>
+              <li>Deployed on Cloudflare Pages or Vercel</li>
+              <li>Contact forms with spam protection</li>
+              <li>Full code &amp; repository handover</li>
+            </ul>
+            <a class="card-cta" href="services.html#websites">Explore websites <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <!-- Social card -->
+          <article class="service-card service-card--social reveal" data-tilt data-cursor="View">
+            <div class="card-top">
+              <span class="card-index">03 / Social</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/>
+                  <rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13.5v6M13.5 16.5h6"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="card-title">Social pages that stay <em>alive</em>, on brand and on schedule.</h3>
+            <p class="card-copy">Profile polish, a content calendar, and designed posts that keep showing up — so your feed looks like one brand, not a scrapbook.</p>
+            <ul class="card-list">
+              <li>Profile audit, bio &amp; highlight polish</li>
+              <li>Content calendar and captions</li>
+              <li>Carousels, posts &amp; basic Reel edits</li>
+              <li>Monthly performance summary</li>
+            </ul>
+            <a class="card-cta" href="services.html#social">Explore social <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 03 · INSIDE THE WORK ===================== -->
+    <section class="section section--light" id="work">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">03 — Inside the work</span>
+            <h2 class="section-title reveal" data-split>What actually lands in your <em>inbox</em>.</h2>
+          </div>
+          <p class="section-side reveal" style="--d:.15s">
+            Real formats, not mood boards. Every track ends with clean, usable files —
+            and you keep all of them.
+          </p>
+        </div>
+
+        <div class="showcase-grid">
+          <!-- Resume showcase -->
+          <article class="showcase showcase--resume reveal-scale">
+            <div class="showcase-visual">
+              <div class="paper-resume" aria-hidden="true">
+                <div class="paper-top"><span>ROOT ZERO · SAMPLE</span><span>ATS-READY</span></div>
+                <div class="paper-name">Aarav Mehta</div>
+                <div class="paper-role">Product Analyst · 3 yrs experience</div>
+                <div class="paper-line"></div>
+                <div class="paper-label">EXPERIENCE</div>
+                <div class="paper-bar w90"></div>
+                <div class="paper-bar w78"></div>
+                <div class="paper-bar w64"></div>
+                <div class="paper-label">SKILLS</div>
+                <div class="paper-bar w90"></div>
+                <div class="paper-bar w78"></div>
+                <span class="paper-stamp">HUMAN<br>MADE</span>
+              </div>
+            </div>
+            <div class="showcase-info">
+              <div>
+                <span class="showcase-tag">Resumes · Sample layout</span>
+                <h3>One clean page. Nothing for a parser to trip on.</h3>
+                <p>Single-column structure, selectable text, and bullets that lead with impact. Sensitive details can be generalised or redacted on request.</p>
+              </div>
+              <a class="showcase-stretch" href="services.html#resumes" aria-label="Explore resume services"></a>
+              <a class="showcase-arrow" href="services.html#resumes" aria-hidden="true" tabindex="-1">↗</a>
+            </div>
+          </article>
+
+          <!-- Web showcase -->
+          <article class="showcase reveal-scale">
+            <div class="showcase-visual">
+              <div class="mock-browser" aria-hidden="true">
+                <div class="mock-browser-bar"><i></i><i></i><i></i><span>yourname.studio</span></div>
+                <div class="mock-browser-page">
+                  <small>PORTFOLIO · BUILT BY ROOT ZERO</small>
+                  <b>Work that<br><em>speaks</em> first.</b>
+                  <span class="mock-browser-orb"></span>
+                  <div class="mock-browser-pills"><i></i><i></i><i></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase-info">
+              <div>
+                <span class="showcase-tag">Websites · Sample build</span>
+                <h3>Fast to load. Free to keep online.</h3>
+                <p>Responsive builds deployed on static hosting like Cloudflare Pages or Vercel — no monthly hosting bill for us to pass on to you.</p>
+              </div>
+              <a class="showcase-stretch" href="services.html#websites" aria-label="Explore website services"></a>
+              <a class="showcase-arrow" href="services.html#websites" aria-hidden="true" tabindex="-1">↗</a>
+            </div>
+          </article>
+
+          <!-- Social showcase -->
+          <article class="showcase reveal-scale">
+            <div class="showcase-visual">
+              <div class="mock-social" aria-hidden="true">
+                <div class="mock-social-head"><span>@yourbrand</span><span>↗</span></div>
+                <div class="mock-social-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="mock-social-foot">CONTENT THAT STAYS CONSISTENT</div>
+              </div>
+            </div>
+            <div class="showcase-info">
+              <div>
+                <span class="showcase-tag">Social · Sample grid</span>
+                <h3>A feed that looks like one brand.</h3>
+                <p>Profile polish, a content calendar, and designed posts that stay consistent even when you're busy running the business.</p>
+              </div>
+              <a class="showcase-stretch" href="services.html#social" aria-label="Explore social media services"></a>
+              <a class="showcase-arrow" href="services.html#social" aria-hidden="true" tabindex="-1">↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 04 · WHY HUMANS ===================== -->
+    <section class="section" id="why">
+      <div class="container">
+        <div class="why-layout">
+          <div class="why-sticky reveal">
+            <span class="eyebrow">04 — Why humans</span>
+            <h2 class="section-title">AI can draft fast. It can't <em>care</em> about your deadline.</h2>
+            <p>
+              We're not anti-AI — we're anti-slop. Tools help us move quicker. People with
+              names, judgment, and accountability decide what actually gets sent.
+            </p>
+            <a class="link-arrow" href="why-us.html">Read our full stance <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="why-points" data-stagger>
+            <div class="why-point reveal">
+              <span class="num">01</span>
+              <div>
+                <h3>We ask before we assume</h3>
+                <p>A resume for a campus placement and one for a senior R&amp;D role are different jobs. We read the brief, the background, and the job description before touching a word.</p>
+              </div>
+            </div>
+            <div class="why-point reveal">
+              <span class="num">02</span>
+              <div>
+                <h3>A named person owns your work</h3>
+                <p>No ticket roulette. The person who scoped your project is the one who delivers it — and the one who answers when you have a question.</p>
+              </div>
+            </div>
+            <div class="why-point reveal">
+              <span class="num">03</span>
+              <div>
+                <h3>Judgment where it counts</h3>
+                <p>What to cut, what to emphasise, what to keep private. Those calls take taste and context — not just a prompt and a paragraph.</p>
+              </div>
+            </div>
+            <div class="why-point reveal">
+              <span class="num">04</span>
+              <div>
+                <h3>We hand over the keys</h3>
+                <p>Files, code, repositories, and accounts are yours once the project settles. No hostage hosting, no lock-in, no mystery logins.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 05 · PROCESS ===================== -->
+    <section class="section" id="process" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">05 — How we work</span>
+            <h2 class="section-title reveal" data-split>Simple, async, and <em>accountable</em>.</h2>
+          </div>
+          <p class="section-side reveal" style="--d:.15s">
+            Remote-first across Discord, WhatsApp, and email — so progress never waits
+            for a meeting that could have been a message.
+          </p>
+        </div>
+
+        <div class="process-grid" data-stagger>
+          <article class="process-card reveal">
+            <span class="process-step">01</span>
+            <h3>Tell us the goal</h3>
+            <p>Share the role, the business, or the brand — plus anything that's off limits. A short brief is enough to start.</p>
+            <small>Intake</small>
+          </article>
+          <article class="process-card reveal">
+            <span class="process-step">02</span>
+            <h3>Get a clear scope</h3>
+            <p>We confirm deliverables, timeline, revision rounds, and the fee before any work begins. You'll know exactly what you're getting.</p>
+            <small>Fixed quote</small>
+          </article>
+          <article class="process-card reveal">
+            <span class="process-step">03</span>
+            <h3>We build, you review</h3>
+            <p>Work starts once the brief and advance are in. You review against the agreed scope, with capped rounds so nothing drags.</p>
+            <small>Capped revisions</small>
+          </article>
+          <article class="process-card reveal">
+            <span class="process-step">04</span>
+            <h3>Handover &amp; ownership</h3>
+            <p>Final files, code, and account access are transferred after settlement. Everything we made is yours to keep.</p>
+            <small>Yours to keep</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CTA ===================== -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-panel reveal-scale">
+          <div class="cta-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <span class="eyebrow eyebrow--bare">Ready when you are</span>
+          <h2 class="cta-title">Let's make your next move look <em>serious</em>.</h2>
+          <p class="cta-copy">
+            Tell us what you need — a resume, a website, or a social presence — and we'll reply
+            with a clear scope, an honest timeline, and a fee. No pressure, no jargon.
+          </p>
+          <div class="cta-actions">
+            <a class="btn btn--solid magnetic" href="contact.html">Start a brief <span class="arrow">↗</span></a>
+            <a class="btn btn--ghost magnetic" href="services.html">Browse services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Root Zero — home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="7.4" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M5.2 18.8 18.8 5.2" stroke="#ccf56d" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-name">Root Zero</span>
+          </a>
+          <p>A small, remote-first studio making resumes, websites, and social presence feel human again.</p>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="why-us.html">Why Root Zero</a>
+            <a href="contact.html">Start a brief</a>
+          </div>
+          <div class="footer-col">
+            <h4>Services</h4>
+            <a href="services.html#resumes">ATS-friendly resumes</a>
+            <a href="services.html#websites">Portfolio websites</a>
+            <a href="services.html#social">Social media management</a>
+            <a href="services.html#extras">Add-ons &amp; more</a>
+          </div>
+          <div class="footer-col">
+            <h4>Reach us</h4>
+            <a href="mailto:hello@rootzero.studio">hello@rootzero.studio</a>
+            <span>Discord &amp; WhatsApp on request</span>
+            <span>Remote-first · Async-friendly</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Root Zero. Working name — subject to rebranding.</span>
+        <span>Built by humans · No prompts were left unsupervised</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
