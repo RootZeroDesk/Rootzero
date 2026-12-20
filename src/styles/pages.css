@@ -339,7 +339,10 @@
 .form-foot .btn { flex: none; min-height: 50px; }
 .form-status { position: relative; display: none; margin-top: 16px; padding: 12px 15px; border: 1px solid rgba(204, 245, 109, 0.35); border-radius: 11px; background: rgba(204, 245, 109, 0.08); color: var(--heading); font-size: 12.5px; line-height: 1.55; }
 .form-status.is-visible { display: block; }
+.form-status.is-error { border-color: rgba(255, 137, 116, 0.4); background: rgba(255, 137, 116, 0.09); }
+.form-status.is-error a { color: #ffb3a3; }
 .form-status a { color: var(--lime); text-decoration: underline; }
+.form-foot .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
 /* FAQ */
 .faq-section { padding: 0 0 clamp(78px, 9vw, 120px); }
