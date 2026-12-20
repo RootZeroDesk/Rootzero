@@ -8,6 +8,8 @@ import "./styles/effects.css";
 import "./styles/gap.css";
 import "./styles/themes.css";
 import "./styles/cursor.css";
+import "./styles/services.css";
+import "./styles/website-demos.css";
 
 document.documentElement.classList.add("js", "gsap-ready");
 

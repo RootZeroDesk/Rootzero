@@ -11,6 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 const PAGE_META = [
   { match: (p) => p === "/", body: "page-home", title: "Root Zero — Human-made resumes, websites & social presence" },
   { match: (p) => p === "/services", body: "page-services", title: "Services — Root Zero" },
+  { match: (p) => p === "/about", body: "page-about", title: "About Root Zero" },
   { match: (p) => p === "/why-us", body: "page-why", title: "Why Root Zero — Human judgment in an AI world" },
   { match: (p) => p === "/contact", body: "page-contact", title: "Start a brief — Root Zero" },
 ];
@@ -19,7 +20,8 @@ const NAV = [
   { href: "/", label: "Home", index: "01" },
   { href: "/services", label: "Services", index: "02" },
   { href: "/why-us", label: "Why Us", index: "03" },
-  { href: "/contact", label: "Contact", index: "04" },
+  { href: "/about", label: "About", index: "04" },
+  { href: "/contact", label: "Contact", index: "05" },
 ];
 
 function Brand({ showTag = false }) {
@@ -59,7 +61,7 @@ export default function Layout() {
   /* ---- Route change: body class, title, scroll position ---- */
   useLayoutEffect(() => {
     const meta = PAGE_META.find((m) => m.match(location.pathname)) || PAGE_META[0];
-    document.body.classList.remove("page-home", "page-services", "page-why", "page-contact", "menu-open");
+    document.body.classList.remove("page-home", "page-services", "page-about", "page-why", "page-contact", "menu-open");
     document.body.classList.add(meta.body);
     document.title = meta.title;
     setMenuOpen(false);

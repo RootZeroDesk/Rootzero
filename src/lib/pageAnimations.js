@@ -411,7 +411,7 @@ function setupFaq(root, addListener) {
    Proof numbers count up when they scroll into view
    -------------------------------------------------------------------------- */
 function setupCounters(root) {
-  root.querySelectorAll(".proof-stat strong").forEach((el) => {
+  root.querySelectorAll(".proof-stat strong, .about-facts dd").forEach((el) => {
     const text = el.textContent.trim();
     if (!/^\d+$/.test(text)) {
       gsap.fromTo(
@@ -444,6 +444,89 @@ function setupCounters(root) {
 }
 
 /* --------------------------------------------------------------------------
+   Services rail: floats in from the left once the service blocks begin,
+   then stays fixed on the right. Also tracks which section is in view.
+   -------------------------------------------------------------------------- */
+function setupServiceRail(root, registerCleanup, reduceMotion) {
+  const rail = root.querySelector(".service-rail");
+  if (!rail) return;
+  const links = Array.from(rail.querySelectorAll(".service-rail__link"));
+  const label = rail.querySelector(".service-rail__label");
+  const startTrigger = root.querySelector(".service-details");
+  const endTrigger = root.querySelector(".extras") || startTrigger;
+
+  if (!startTrigger) return;
+
+  gsap.set(rail, { autoAlpha: 0, visibility: "hidden" });
+  if (!reduceMotion) gsap.set([label, ...links], { x: -130, autoAlpha: 0 });
+
+  let shown = false;
+  const show = () => {
+    if (shown) return;
+    shown = true;
+    if (reduceMotion) {
+      gsap.set(rail, { autoAlpha: 1, visibility: "visible" });
+      return;
+    }
+    gsap.killTweensOf([rail, label, ...links]);
+    gsap.to(rail, { autoAlpha: 1, visibility: "visible", duration: 0.25, ease: "power1.out", overwrite: "auto" });
+    gsap.to(label, { x: 0, autoAlpha: 1, duration: 0.65, ease: "power3.out", overwrite: "auto" });
+    gsap.to(links, {
+      x: 0,
+      autoAlpha: 1,
+      duration: 0.9,
+      stagger: 0.085,
+      ease: "back.out(1.7)",
+      overwrite: "auto",
+      delay: 0.06,
+    });
+  };
+  const hide = () => {
+    if (!shown) return;
+    shown = false;
+    if (reduceMotion) {
+      gsap.set(rail, { autoAlpha: 0, visibility: "hidden" });
+      return;
+    }
+    gsap.killTweensOf([rail, label, ...links]);
+    gsap.to([...links].reverse(), { x: -130, autoAlpha: 0, duration: 0.4, stagger: 0.04, ease: "power2.in", overwrite: "auto" });
+    gsap.to(label, { x: -130, autoAlpha: 0, duration: 0.4, ease: "power2.in", overwrite: "auto" });
+    gsap.to(rail, { autoAlpha: 0, visibility: "hidden", duration: 0.45, delay: 0.18, ease: "power1.in", overwrite: "auto" });
+  };
+
+  const trigger = ScrollTrigger.create({
+    trigger: startTrigger,
+    start: "top 72%",
+    endTrigger,
+    end: "top 62%",
+    onEnter: show,
+    onEnterBack: show,
+    onLeave: hide,
+    onLeaveBack: hide,
+  });
+  registerCleanup(() => trigger.kill());
+
+  if (!("IntersectionObserver" in window)) return;
+  const pairs = links
+    .map((link) => [root.querySelector(link.getAttribute("href")), link])
+    .filter(([section]) => section);
+  if (!pairs.length) return;
+  const setActive = (activeLink) => links.forEach((link) => link.classList.toggle("is-active", link === activeLink));
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const pair = pairs.find(([section]) => section === entry.target);
+        if (pair) setActive(pair[1]);
+      });
+    },
+    { rootMargin: "-38% 0px -52% 0px", threshold: 0 }
+  );
+  pairs.forEach(([section]) => observer.observe(section));
+  registerCleanup(() => observer.disconnect());
+}
+
+/* --------------------------------------------------------------------------
    Entry point — runs per route inside a GSAP context scoped to <main>.
    -------------------------------------------------------------------------- */
 export function runPageAnimations(root, { reduceMotion = false, introDelay = 0.35 } = {}) {
@@ -465,9 +548,11 @@ export function runPageAnimations(root, { reduceMotion = false, introDelay = 0.3
 
     if (reduceMotion) {
       revealItems.forEach((item) => item.classList.add("is-inview"));
+      setupServiceRail(root, registerCleanup, true);
       return;
     }
 
+    setupServiceRail(root, registerCleanup, false);
     const hero = root.querySelector(".hero");
     if (hero) setupHomeHero(hero, introDelay, addListener);
     else setupPageHero(root, introDelay);
