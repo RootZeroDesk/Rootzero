@@ -30,12 +30,11 @@ export default function BriefForm() {
     const gmail =
       `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}` +
       `&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     setStatus({ firstName: (name.split(/\s+/)[0] || "there").trim(), email });
     const win = window.open(gmail, "_blank");
     if (win) win.opener = null;
-    else window.location.href = mailto;
+    else window.location.href = gmail;
   };
 
   return (
