@@ -344,16 +344,20 @@ export default function Services() {
                   <span className="eyebrow">Website examples / 01 to 03</span>
                   <h3 className="section-title">See what a site <em>could be.</em></h3>
                 </div>
-                <p>Three working concepts for the Starter / Student, Pro / Creator and Custom / Brand tiers. Fictional content shows what each could look like.</p>
+                <p>Three examples for the Starter / Student, Pro / Creator and Custom / Brand tiers. The first is a live student portfolio; the other two are fictional concepts that show what each tier could look like.</p>
               </div>
               <div className="website-demos__grid">
-                <a className="website-demo-card website-demo-card--portfolio" href="/demos/starter" aria-label="Open Starter / Student website demo">
-                  <div className="website-demo-card__preview">
-                    <span className="website-demo-card__nav">ALEX MORGAN <span>Work &nbsp; About</span></span>
-                    <strong>Curious by<br /><i>design.</i></strong>
-                    <span className="website-demo-card__motif">✳</span>
+                <a className="website-demo-card website-demo-card--portfolio" href="https://nandini-portfolio-bay.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Nandini's portfolio website (Starter / Student example)">
+                  <div className="website-demo-card__preview website-demo-card__preview--shot">
+                    <img
+                      src="/demos/nandini-portfolio.jpg"
+                      alt="Nandini portfolio homepage: Crafting Digital Experiences That Matter"
+                      width="1123"
+                      height="933"
+                      loading="lazy"
+                    />
                   </div>
-                  <span className="website-demo-card__meta">01 / Starter · Student <b>Open demo</b></span>
+                  <span className="website-demo-card__meta">01 / Starter · Student <b>Visit site</b></span>
                   <strong className="website-demo-card__price">From ₹999</strong>
                   <p>A focused one-page portfolio: projects, skills, résumé and contact.</p>
                 </a>

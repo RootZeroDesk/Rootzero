@@ -13,6 +13,9 @@
 .website-demo-card__preview strong { position: relative; z-index: 1; font: 400 clamp(30px, 3vw, 52px)/.94 var(--serif); letter-spacing: -.04em; }
 .website-demo-card__preview strong i { font-weight: 400; }
 .website-demo-card__motif { position: absolute; right: -5px; bottom: -105px; font-size: 290px; line-height: 1; opacity: .18; }
+.website-demo-card__preview--shot { padding: 0; background: #0b0b0d; }
+.website-demo-card__preview--shot img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .45s ease; }
+.website-demo-card:hover .website-demo-card__preview--shot img, .website-demo-card:focus-visible .website-demo-card__preview--shot img { transform: scale(1.04); }
 .website-demo-card__meta { display: flex; justify-content: space-between; gap: 10px; padding: 24px 12px 4px; color: var(--heading); font-size: 12px; font-weight: 700; }
 .website-demo-card__meta b { color: var(--lime); font-size: 11px; }
 .website-demo-card__price { display: block; padding: 0 12px 6px; color: var(--clay); font-size: 18px; }
