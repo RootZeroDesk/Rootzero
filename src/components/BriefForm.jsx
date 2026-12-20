@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
 
-/* Contact form: validates, then opens the visitor's mail app
-   with the enquiry pre-filled and addressed to rootzero.desk@gmail.com. */
+/* Contact form: validates, then opens Gmail's compose window in a new tab
+   with the enquiry pre-filled and addressed to rootzero.desk@gmail.com.
+   Falls back to the visitor's mail app if the popup is blocked. */
 export default function BriefForm() {
   const formRef = useRef(null);
   const [status, setStatus] = useState(null);
@@ -24,11 +25,17 @@ export default function BriefForm() {
       value("message"),
     ];
 
-    const subject = encodeURIComponent(`Enquiry — ${value("service")} — ${name}`);
-    const mailto = `mailto:${email}?subject=${subject}&body=${encodeURIComponent(lines.join("\n"))}`;
+    const subject = `Enquiry — ${value("service")} — ${name}`;
+    const body = lines.join("\n");
+    const gmail =
+      `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}` +
+      `&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     setStatus({ firstName: (name.split(/\s+/)[0] || "there").trim(), email });
-    window.location.href = mailto;
+    const win = window.open(gmail, "_blank");
+    if (win) win.opener = null;
+    else window.location.href = mailto;
   };
 
   return (
@@ -77,7 +84,7 @@ export default function BriefForm() {
       <div className={`form-status${status ? " is-visible" : ""}`} id="formStatus" role="status" aria-live="polite">
         {status && (
           <>
-            Thanks, {status.firstName}. Your email app should now open with the enquiry pre-filled — hit send and we'll reply within one business day. If nothing opened, write to{" "}
+            Thanks, {status.firstName}. Gmail should open in a new tab with the enquiry ready — hit send and we'll reply within one business day. If nothing opened, write to{" "}
             <a href={`mailto:${status.email}`}>{status.email}</a> directly.
           </>
         )}
