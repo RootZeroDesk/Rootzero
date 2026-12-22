@@ -28,12 +28,24 @@ function createParticleLayer(base) {
     attribute vec2 origin, destination;
     attribute vec4 seed;
     uniform vec2 viewport, cursor, centres, power;
-    uniform float time, blend, wind, depth, opacity, ratio, registration, rowCount, spacing, lift;
+    uniform float time, blend, wind, depth, opacity, ratio, registration, rowCount, spacing, lift, scan;
     varying vec4 light;
     varying float blur;
     void main() {
       float f = smoothstep(0.,1., blend*1.6 - seed.x*.6);
+      float fold = 0.;
+      if (scan > 0.) {
+        float column = clamp(.5+destination.x/viewport.x,0.,1.);
+        float delay = column*.46 + seed.w*.08;
+        f = smoothstep(.28,.67,blend);
+        fold = smoothstep(.0,.32,blend)*(1.-smoothstep(.25+delay,.46+delay,blend));
+      }
       vec2 p = mix(origin,destination,f);
+      if (scan > 0.) {
+        vec2 stripe = vec2(destination.x, (seed.z-.5)*3.);
+        stripe.y += sin(stripe.x*.018+time*2.)*6.;
+        p = mix(p,stripe,fold);
+      }
       float line = floor(p.y/spacing + rowCount*.5);
       float order = (line + p.x/viewport.x + .5 + .04*(seed.z-.5))/rowCount;
       float loose = (1.-smoothstep(order-.085,order+.015,registration))*step(.13,seed.y)*(1.-step(.999,registration));
@@ -76,6 +88,8 @@ function createParticleLayer(base) {
       vec3 tint = mix(vec3(.96,.96,1.),vec3(.53,.6,1.),smoothstep(.5,1.,seed.y));
       tint = mix(tint,vec3(1.,.69,.48),step(.94,seed.w)*.64);
       tint *= mix(vec3(1.),vec3(.87,.91,1.12),blur);
+      tint = mix(tint,vec3(.47,.33,1.),fold);
+      intensity *= 1.-.94*fold;
       light = vec4(tint, intensity);
       gl_PointSize = diameter*ratio*(1.+.55*blur);
       gl_Position = vec4(p/viewport*vec2(2.,-2.),0.,1.);
