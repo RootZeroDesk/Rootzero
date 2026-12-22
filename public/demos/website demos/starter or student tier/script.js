@@ -1,804 +1,587 @@
-/* Ananya Rao — sample student portfolio.
-   Gate intro, particle canvas titles, starfield, HUD navigation and a small
-   optional ambient sound. No dependencies. */
-
-(function () {
+(() => {
   "use strict";
+  const $ = (s) => document.querySelector(s);
+  const all = (s) => [...document.querySelectorAll(s)];
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const smooth = (x) => clamp(x) ** 2 * (3 - 2 * clamp(x));
+  const mix = (a, b, t) => a + (b - a) * t;
+  const random = Math.random;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canvas = $("#fieldCanvas"),
+    ctx = canvas.getContext("2d");
+  const mask = document.createElement("canvas");
+  const ink = mask.getContext("2d", { willReadFrequently: true });
+  const sections = all(".station");
+  const names = sections.map((s) => s.dataset.station);
+  const frequencies = [
+    "1420.406",
+    "1612.231",
+    "1665.402",
+    "1667.359",
+    "1720.530",
+  ];
+  const words = [
+    ["", "Ananya Rao"],
+    ["Selected work", "Transit", "Kettle & Co.", "Spendly", "Sidewalk"],
+    ["About", "Ananya Rao"],
+    [
+      "One must learn how to use the\ngrid; it is an art that requires\npractice.",
+      "Skills",
+      "Design",
+      "Research",
+      "Making",
+    ],
+    ["Say hello", "WhatsApp", "Email", "Résumé"],
+  ];
+  const scenes = words.flatMap((group, station) =>
+    group.map((text, beat) => ({ station, beat, text })),
+  );
+  const first = (id) => scenes.findIndex((s) => names[s.station] === id);
+  const intro = [
+    "ananya",
+    "I’m Ananya.",
+    "Interaction design.\nBengaluru, India.",
+    "I design for people",
+    "on the move.",
+  ];
+  const end = scenes.length - 1;
+  let w,
+    h,
+    step,
+    count,
+    points,
+    stars,
+    position = 0,
+    current = -1,
+    mode = "gate",
+    start = performance.now();
+  let last = 0,
+    frame = 0,
+    settle,
+    press,
+    mouseX = -500,
+    mouseY = -500;
+  const cache = new Map();
+  const gridIndex = first("skills");
+  history.scrollRestoration = "manual";
+  $("#app").hidden = true;
 
-  var doc = document;
-  var TAU = Math.PI * 2;
-  var VIEWS = ["home", "work", "about", "skills", "contact"];
-  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var finePointer = !!(window.matchMedia && window.matchMedia("(pointer: fine)").matches);
-
-  function $(selector, context) { return (context || doc).querySelector(selector); }
-  function $$(selector, context) { return Array.prototype.slice.call((context || doc).querySelectorAll(selector)); }
-  function clamp(value, min, max) { return value < min ? min : value > max ? max : value; }
-  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-  function dprCap() { return Math.min(window.devicePixelRatio || 1, 2); }
-
-  /* ---------------------------------------------------------------
-     Starfield
-     --------------------------------------------------------------- */
-  var starfield = (function () {
-    var canvas = $("#stars");
-    if (!canvas || !canvas.getContext) return { start: function () {}, resize: function () {} };
-    var ctx = canvas.getContext("2d");
-    var w = 0, h = 0, dpr = 1;
-    var stars = [], bokeh = [], shooting = null, nextShoot = 0;
-    var raf = 0, running = false, last = 0, t0 = 0;
-    var COLORS = ["rgb(226,229,255)", "rgb(203,192,255)", "rgb(255,231,208)"];
-
-    function build() {
-      var rect = canvas.getBoundingClientRect();
-      w = Math.max(1, Math.round(rect.width));
-      h = Math.max(1, Math.round(rect.height));
-      dpr = dprCap();
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      var count = clamp(Math.round((w * h) / 2300), 140, 620);
-      stars = [];
-      for (var i = 0; i < count; i++) {
-        var q = Math.random(), r;
-        if (q < 0.72) r = 0.35 + Math.random() * 0.55;
-        else if (q < 0.94) r = 0.9 + Math.random() * 0.7;
-        else r = 1.6 + Math.random() * 1.3;
-        var cq = Math.random();
-        stars.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: r,
-          a: 0.16 + Math.random() * 0.6,
-          ph: Math.random() * TAU,
-          sp: 0.35 + Math.random() * 1.7,
-          c: cq < 0.86 ? 0 : cq < 0.96 ? 1 : 2,
-          dx: (Math.random() - 0.35) * 0.006,
-          dy: -0.0015 - Math.random() * 0.002
-        });
-      }
-      stars.sort(function (a, b) { return a.c - b.c; });
-
-      bokeh = [];
-      var bcount = clamp(Math.round((w * h) / 70000), 5, 14);
-      for (var j = 0; j < bcount; j++) {
-        bokeh.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: 5 + Math.random() * 13,
-          a: 0.025 + Math.random() * 0.045,
-          ph: Math.random() * TAU,
-          sp: 0.2 + Math.random() * 0.4,
-          c: Math.random() < 0.5 ? "150,128,255" : "210,214,255"
-        });
-      }
+  function layout() {
+    w = innerWidth;
+    h = innerHeight;
+    step = Math.round(Math.min(850, Math.max(360, h * 0.82)));
+    $("#scrollTrack").style.height = `${h + step * end}px`;
+    const ratio = Math.min(devicePixelRatio, 1.6);
+    canvas.width = Math.round(w * ratio);
+    canvas.height = Math.round(h * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    count = w < 760 ? 8500 : 20500;
+    points = Array.from({ length: count }, (_, i) => {
+      const angle = random() * Math.PI * 2;
+      const r = random() ** 2;
+      return {
+        x: Math.cos(angle) * r,
+        y: Math.sin(angle) * r,
+        seed: random(),
+        phase: angle,
+        size: 0.65 + random() ** 3 * 1.65,
+        color: i % 10 < 7 ? "#eeeefe" : i % 10 < 9 ? "#959aff" : "#ffcfb9",
+      };
+    });
+    stars = Array.from({ length: Math.min(3200, (w * h) / 370) }, () => [
+      random(),
+      random(),
+      random() ** 3,
+      random(),
+    ]);
+    cache.clear();
+    if (mode === "live") {
+      scrollTo(0, Math.round(position * step));
+      show(Math.round(position), true);
     }
-
-    function draw(now) {
-      var t = (now - t0) / 1000;
-      var dt = Math.min(48, now - last || 16);
-      last = now;
-      ctx.clearRect(0, 0, w, h);
-
-      for (var b = 0; b < bokeh.length; b++) {
-        var bk = bokeh[b];
-        var ba = bk.a * (0.72 + 0.28 * Math.sin(t * bk.sp + bk.ph));
-        var g = ctx.createRadialGradient(bk.x, bk.y, 0, bk.x, bk.y, bk.r);
-        g.addColorStop(0, "rgba(" + bk.c + "," + ba + ")");
-        g.addColorStop(0.55, "rgba(" + bk.c + "," + (ba * 0.45) + ")");
-        g.addColorStop(1, "rgba(" + bk.c + ",0)");
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(bk.x, bk.y, bk.r, 0, TAU);
-        ctx.fill();
-      }
-
-      var currentColor = -1;
-      for (var i = 0; i < stars.length; i++) {
-        var s = stars[i];
-        if (!reduceMotion) {
-          s.x += s.dx * dt;
-          s.y += s.dy * dt;
-          if (s.x < -4) s.x = w + 4; else if (s.x > w + 4) s.x = -4;
-          if (s.y < -4) s.y = h + 4; else if (s.y > h + 4) s.y = -4;
-        }
-        var tw = reduceMotion ? 0.86 : 0.68 + 0.32 * Math.sin(t * s.sp + s.ph);
-        if (s.c !== currentColor) { currentColor = s.c; ctx.fillStyle = COLORS[s.c]; }
-        ctx.globalAlpha = s.a * tw;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, TAU);
-        ctx.fill();
-      }
-
-      if (!reduceMotion) {
-        if (!shooting && now > nextShoot) {
-          var sx = w * (0.15 + Math.random() * 0.65);
-          var sy = h * (0.05 + Math.random() * 0.3);
-          var ang = (Math.random() < 0.5 ? 1 : -1) * (0.38 + Math.random() * 0.3);
-          shooting = {
-            x: sx, y: sy,
-            vx: Math.cos(ang) * 0.55,
-            vy: Math.sin(ang) * 0.55 + 0.12,
-            life: 0,
-            max: 900 + Math.random() * 500
-          };
-          nextShoot = now + 6500 + Math.random() * 9000;
-        }
-        if (shooting) {
-          shooting.life += dt;
-          shooting.x += shooting.vx * dt;
-          shooting.y += shooting.vy * dt;
-          var k = shooting.life / shooting.max;
-          if (k >= 1) {
-            shooting = null;
-          } else {
-            var fade = Math.sin(Math.PI * k) * 0.75;
-            var mag = Math.hypot(shooting.vx, shooting.vy) || 1;
-            var nx = shooting.vx / mag, ny = shooting.vy / mag;
-            var len = 78;
-            var lg = ctx.createLinearGradient(shooting.x, shooting.y, shooting.x - nx * len, shooting.y - ny * len);
-            lg.addColorStop(0, "rgba(232,230,255," + fade.toFixed(3) + ")");
-            lg.addColorStop(0.35, "rgba(170,150,255," + (fade * 0.45).toFixed(3) + ")");
-            lg.addColorStop(1, "rgba(170,150,255,0)");
-            ctx.strokeStyle = lg;
-            ctx.lineWidth = 1.2;
-            ctx.lineCap = "round";
-            ctx.beginPath();
-            ctx.moveTo(shooting.x, shooting.y);
-            ctx.lineTo(shooting.x - nx * len, shooting.y - ny * len);
-            ctx.stroke();
-          }
-        }
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    function loop(now) {
-      if (!running) return;
-      draw(now);
-      raf = window.requestAnimationFrame(loop);
-    }
-
-    function start() {
-      if (running || !w) return;
-      t0 = performance.now();
-      last = t0;
-      nextShoot = t0 + 5500;
-      if (reduceMotion) {
-        running = false;
-        draw(t0);
-        return;
-      }
-      running = true;
-      raf = window.requestAnimationFrame(loop);
-    }
-
-    function resize() {
-      var rect = canvas.getBoundingClientRect();
-      if (Math.round(rect.width) === w && Math.round(rect.height) === h) return;
-      if (running) {
-        running = false;
-        window.cancelAnimationFrame(raf);
-      }
-      build();
-      start();
-    }
-
-    build();
-    return { start: start, resize: resize };
-  })();
-
-  /* ---------------------------------------------------------------
-     Particle text (grainy stippled lettering + violet signal orb)
-     --------------------------------------------------------------- */
-  var FONT_STACK = '"CalSans", "Segoe UI", Arial, sans-serif';
-  var PARTICLE_COLORS = ["rgb(236,234,252)", "rgb(176,160,255)", "rgb(132,108,255)"];
-
-  function drawOrb(ctx, orb, t) {
-    var pulse = 0.5 + 0.5 * Math.sin(t * 2.1);
-    var haloR = orb.r * (2.7 + pulse * 0.55);
-    var g = ctx.createRadialGradient(orb.x, orb.y, orb.r * 0.55, orb.x, orb.y, haloR);
-    g.addColorStop(0, "rgba(124,94,255,0.55)");
-    g.addColorStop(0.45, "rgba(108,80,255,0.17)");
-    g.addColorStop(1, "rgba(108,80,255,0)");
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(orb.x, orb.y, haloR, 0, TAU);
-    ctx.fill();
-
-    ctx.save();
-    ctx.shadowColor = "rgba(124,94,255,0.95)";
-    ctx.shadowBlur = orb.r * 1.9;
-    ctx.fillStyle = "#7d5eff";
-    ctx.beginPath();
-    ctx.arc(orb.x, orb.y, orb.r, 0, TAU);
-    ctx.arc(orb.x, orb.y, orb.r * 0.38, 0, TAU, true);
-    ctx.fill("evenodd");
-    ctx.restore();
-
-    ctx.strokeStyle = "rgba(255,255,255,0.32)";
-    ctx.lineWidth = Math.max(0.6, orb.r * 0.07);
-    ctx.beginPath();
-    ctx.arc(orb.x, orb.y, orb.r * 0.8, Math.PI * 1.05, Math.PI * 1.75);
-    ctx.stroke();
-
-    ctx.fillStyle = "rgba(205,190,255," + (0.35 + 0.45 * pulse).toFixed(3) + ")";
-    ctx.beginPath();
-    ctx.arc(orb.x, orb.y, Math.max(1, orb.r * 0.14), 0, TAU);
-    ctx.fill();
+    requestDraw();
   }
 
-  function ParticleTitle(canvas, source, opts) {
-    this.canvas = canvas;
-    this.source = source;
-    this.opts = opts || {};
-    this.ctx = null;
-    this.w = 0;
-    this.h = 0;
-    this.dpr = 1;
-    this.raf = 0;
-    this.running = false;
-    this.animIn = false;
-    this.startTime = 0;
-    this.introStart = 0;
-    this.buckets = [[], [], []];
-    this.orb = null;
-    this.pointer = { x: -99999, y: -99999, active: false };
-    var self = this;
-    this._onMove = function (event) {
-      if (!self.running) return;
-      var rect = self.canvas.getBoundingClientRect();
-      self.pointer.x = event.clientX - rect.left;
-      self.pointer.y = event.clientY - rect.top;
-      self.pointer.active = true;
+  // Rasterize each target once. A stable index connects each particle to
+  // both endpoints, so reversing scroll retraces the same paths.
+  function target(key) {
+    if (key === gridIndex + 1 && !reduced) key = gridIndex;
+    if (key === gridIndex && reduced) key++;
+    if (cache.has(key)) return cache.get(key);
+    const opening = key < 0;
+    const scene = scenes[key];
+    const grid = key === gridIndex;
+    const text = opening
+      ? intro[-key - 1]
+      : grid && w < 760
+        ? "One must learn how\nto use the grid; it is\nan art that requires\npractice."
+        : scene.text;
+    const project = scene?.station === 1 && scene.beat > 0;
+    const center = opening
+      ? key === -1
+        ? w < 760
+          ? 0.29
+          : 0.33
+        : 0.49
+      : key === 1 || project || grid
+        ? 0.46
+        : w < 760
+          ? 0.265
+          : 0.3;
+    const lines = text.split("\n");
+    ink.font = "560 100px Cal";
+    const fs = Math.min(
+      h * (key === -1 ? 0.16 : grid ? 0.08 : opening ? 0.19 : 0.145),
+      (w * (w < 760 ? 0.85 : 0.78) * 100) /
+        Math.max(1, ...lines.map((l) => ink.measureText(l).width)),
+      project ? w * 0.16 : 220,
+    );
+    mask.width = Math.ceil(w);
+    mask.height = Math.ceil(fs * (lines.length + 0.55));
+    ink.font = `560 ${fs}px Cal`;
+    ink.fillStyle = "white";
+    ink.textAlign = "center";
+    ink.textBaseline = "middle";
+    lines.forEach((line, i) =>
+      ink.fillText(
+        line,
+        w / 2,
+        mask.height / 2 + (i - (lines.length - 1) / 2) * fs * 1.22,
+      ),
+    );
+    const pixels = ink.getImageData(0, 0, mask.width, mask.height).data;
+    const valid = [];
+    for (let i = 3; i < pixels.length; i += 4)
+      if (pixels[i] > 100) valid.push((i - 3) / 4);
+    const xs = new Float32Array(count),
+      ys = new Float32Array(count);
+    for (let i = 0; i < count; i++) {
+      const pixel = valid[Math.floor(random() * valid.length)] || 0;
+      xs[i] = (pixel % mask.width) + random() - mask.width / 2;
+      ys[i] = Math.floor(pixel / mask.width) + random() - mask.height / 2;
+    }
+    const result = {
+      xs,
+      ys,
+      cy: center * h,
+      strength: clamp((valid.length / count) * 0.54) + 0.09,
+      fs,
     };
-    this._onLeave = function () {
-      self.pointer.active = false;
-      self.pointer.x = -99999;
-      self.pointer.y = -99999;
-    };
+    cache.set(key, result);
+    return result;
   }
 
-  ParticleTitle.prototype.build = function (animateIn) {
-    var canvas = this.canvas;
-    var source = this.source;
-    if (!canvas || !canvas.getContext || !source) return false;
-    var rect = canvas.getBoundingClientRect();
-    if (rect.width < 20 || rect.height < 20) return false;
-    var ctx = canvas.getContext("2d");
-    if (!ctx) return false;
-
-    this.ctx = ctx;
-    this.dpr = dprCap();
-    this.w = rect.width;
-    this.h = rect.height;
-    canvas.width = Math.round(rect.width * this.dpr);
-    canvas.height = Math.round(rect.height * this.dpr);
-    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    ctx.clearRect(0, 0, this.w, this.h);
-
-    var target = source.getBoundingClientRect();
-    var cx = target.left + target.width / 2 - rect.left;
-    var cy = target.top + target.height / 2 - rect.top;
-    var cs = window.getComputedStyle(source);
-    var fs = parseFloat(cs.fontSize) || 80;
-    var weight = 700;
-    var text = (source.textContent || "").trim();
-    if (!text) return false;
-
-    var mctx = doc.createElement("canvas").getContext("2d");
-    var cssFs = fs;
-    mctx.font = weight + " " + fs + "px " + FONT_STACK;
-    var tw0 = mctx.measureText(text).width || 1;
-    var maxW = (this.opts.maxWidth || 0.9) * (rect.width - 8);
-    var fitByWidth = maxW / (tw0 / cssFs);
-    // Short words may grow to fill the title band; long ones stay within the column.
-    var growCap = cssFs;
-    if (this.opts.heightCap) growCap = rect.height * this.opts.heightCap;
-    else if (this.opts.grow) growCap = cssFs * this.opts.grow;
-    fs = Math.min(fitByWidth, Math.max(cssFs, growCap));
-    mctx.font = weight + " " + fs + "px " + FONT_STACK;
-    var tw = mctx.measureText(text).width;
-
-    var padX = Math.ceil(fs * 0.22);
-    var off = doc.createElement("canvas");
-    var ow = Math.max(2, Math.ceil(tw + padX * 2));
-    var oh = Math.max(2, Math.ceil(fs * 1.3));
-    off.width = ow;
-    off.height = oh;
-    var octx = off.getContext("2d");
-    octx.font = weight + " " + fs + "px " + FONT_STACK;
-    octx.textAlign = "left";
-    octx.textBaseline = "middle";
-    octx.fillStyle = "#fff";
-    octx.fillText(text, padX, oh / 2 + fs * 0.02);
-
-    var data;
-    try {
-      data = octx.getImageData(0, 0, ow, oh).data;
-    } catch (err) {
-      return false;
+  function atmosphere(t) {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#b1b4eb";
+    for (const [x, y, z, a] of stars) {
+      const depth = (z + position * 0.135) % 1;
+      const size = 0.55 + depth ** 4 * 4;
+      ctx.globalAlpha = (0.03 + a * 0.18) / (size * 1.3);
+      ctx.beginPath();
+      ctx.arc(
+        (x * w + Math.sin(t * 0.2 + y * 30) * 10 + w) % w,
+        (y * h + t * (2 + depth * 7)) % h,
+        size,
+        0,
+        Math.PI * 2,
+      );
+      ctx.fill();
     }
+    ctx.globalAlpha = 1;
+  }
 
-    var step = this.opts.step || Math.max(1.55, fs / 92);
-    var originX = cx - tw / 2 - padX;
-    var originY = cy - oh / 2;
-    var parts = [];
-    for (var y = 0; y < oh; y += step) {
-      for (var x = 0; x < ow; x += step) {
-        var ix = Math.floor(x), iy = Math.floor(y);
-        if (ix < 0 || iy < 0 || ix >= ow || iy >= oh) continue;
-        if (data[(iy * ow + ix) * 4 + 3] > 105) {
-          var px = originX + x + (Math.random() - 0.5) * step * 0.9;
-          var py = originY + y + (Math.random() - 0.5) * step * 0.9;
-          var roll = Math.random();
-          parts.push({
-            x: px, y: py,
-            ox: px - cx, oy: py - cy,
-            jr: Math.random() * 1.15,
-            ph: Math.random() * TAU,
-            sp: 0.5 + Math.random() * 1.7,
-            sz: Math.random() < 0.08 ? 1.75 : 0.62 + Math.random() * 0.78,
-            a: 0.42 + Math.random() * 0.52,
-            c: roll < 0.74 ? 0 : roll < 0.91 ? 1 : 2
-          });
-        }
-      }
-    }
-
-    var maxParts = this.opts.maxParts || 7000;
-    if (parts.length > maxParts) {
-      var ratio = maxParts / parts.length, kept = [];
-      for (var p = 0; p < parts.length; p++) if (Math.random() < ratio) kept.push(parts[p]);
-      parts = kept;
-    }
-    var buckets = [[], [], []];
-    for (var k = 0; k < parts.length; k++) buckets[parts[k].c].push(parts[k]);
-    this.buckets = buckets;
-
-    // The violet orb sits on the closing period of the wordmark.
-    var lastIdx = text.length - 1;
-    var lastChar = text.charAt(lastIdx);
-    var isPunct = /[.,!?]/.test(lastChar);
-    var prefixW = mctx.measureText(text.slice(0, lastIdx)).width;
-    var lastW = mctx.measureText(lastChar).width;
-    var orbX = isPunct ? cx - tw / 2 + prefixW + lastW * 0.5 : cx + tw / 2 - fs * 0.1;
-    var orbY = cy + fs * 0.02 + (isPunct ? fs * 0.02 : 0);
-    this.orb = this.opts.orb === false ? null : { x: orbX, y: orbY, r: Math.max(4.2, fs * 0.098) };
-
-    this.fontSize = fs;
-    this.animIn = !!animateIn && !reduceMotion;
-    this.startTime = performance.now();
-    this.introStart = this.startTime;
-    return true;
-  };
-
-  ParticleTitle.prototype.frame = function (now) {
-    if (!this.ctx) return;
-    var ctx = this.ctx;
-    var t = (now - this.startTime) / 1000;
-    var intro = (!this.animIn || reduceMotion) ? 1 : clamp((now - this.introStart) / 1150, 0, 1);
-    var ie = easeOut(intro);
-    var R = this.opts.repelR || 95;
-    var push = this.opts.repel || 15;
-    var px0 = this.pointer.x, py0 = this.pointer.y;
-    var active = this.pointer.active && finePointer && !reduceMotion;
-
-    ctx.clearRect(0, 0, this.w, this.h);
+  function paint(from, to, progress, t, scatter = 0, registration = 1) {
+    const a = target(from),
+      b = target(to);
+    const travel = from !== to && from >= 0;
+    const wave = Math.sin(Math.PI * progress);
+    const spread = Math.min(w, h) * 0.52;
+    const density = mix(a.strength, b.strength, progress);
     ctx.globalCompositeOperation = "lighter";
-    for (var b = 0; b < 3; b++) {
-      var arr = this.buckets[b];
-      if (!arr.length) continue;
-      ctx.fillStyle = PARTICLE_COLORS[b];
-      for (var i = 0; i < arr.length; i++) {
-        var p = arr[i];
-        var local = 1;
-        if (ie < 1) {
-          var wv = clamp(ie * 1.55 - (p.x / this.w) * 0.55, 0, 1);
-          local = wv * wv * (3 - 2 * wv);
-          if (local <= 0.004) continue;
-        }
-        var tw = reduceMotion ? 0.86 : 0.64 + 0.36 * Math.sin(t * p.sp + p.ph);
-        var px = p.x + (reduceMotion ? 0 : Math.sin(t * p.sp * 0.9 + p.ph) * p.jr);
-        var py = p.y + (reduceMotion ? 0 : Math.cos(t * p.sp * 0.72 + p.ph * 1.37) * p.jr);
-        if (active) {
-          var dx = px - px0, dy = py - py0, d2 = dx * dx + dy * dy;
-          if (d2 < R * R) {
-            var d = Math.sqrt(d2) || 1;
-            var f = (1 - d / R) * push;
-            px += dx / d * f;
-            py += dy / d * f;
+    for (let i = 0; i < count; i++) {
+      const p = points[i];
+      const f =
+        progress === 0 || progress === 1
+          ? progress
+          : smooth(progress * 1.36 - p.seed * 0.36);
+      const flight = Math.sin(Math.PI * f);
+      const zoom = travel ? 1 + flight * (1 - f) * 1.35 : 1;
+      const dx = mix(a.xs[i], b.xs[i], f),
+        dy = mix(a.ys[i], b.ys[i], f);
+      const row =
+        registration < 1
+          ? Math.round(dy / a.fs / 1.22 + (w < 760 ? 1.5 : 1))
+          : 0;
+      const loose =
+        registration < 1 &&
+        (row + dx / w + 0.5) / (w < 760 ? 4 : 3) > registration &&
+        p.seed > 0.13;
+      const drift = loose ? 1 : Math.max(scatter, flight);
+      const curl = drift ? Math.sin(dx * 0.006 + t * 0.43 + p.y * 2) : 0;
+      let x = w / 2 + dx * zoom + drift * spread * (p.x + 0.38 * curl);
+      let y =
+        mix(a.cy, b.cy, f) + dy * zoom + drift * spread * (p.y - 0.52 * curl);
+      if (!reduced) {
+        x += Math.sin(t + p.phase) * 0.65;
+        y += Math.cos(t * 0.7 + p.phase) * 0.65;
+        if (Math.abs(x - mouseX) < 95 && Math.abs(y - mouseY) < 95) {
+          const d = Math.hypot(x - mouseX, y - mouseY);
+          if (d < 95) {
+            const force = ((1 - d / 95) ** 2 * 19) / (d + 1);
+            x += (x - mouseX) * force;
+            y += (y - mouseY) * force;
           }
         }
-        if (ie < 1) {
-          px += p.ox * (1 - ie) * 0.05;
-          py += p.oy * (1 - ie) * 0.05;
-        }
-        ctx.globalAlpha = Math.min(1, p.a * tw * local);
-        ctx.fillRect(px, py, p.sz, p.sz);
       }
+      const size = p.size + drift * (2 + p.seed * 4);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = clamp(
+        (density *
+          (0.65 + 0.32 * Math.sin(p.phase + t)) *
+          (loose ? 0.035 : 1)) /
+          (1 + drift * drift * 16 + wave * 2),
+      );
+      if (drift > 0.1 && !loose && p.seed > 0.72) {
+        ctx.beginPath();
+        ctx.arc(x, y, size * 0.53, 0, Math.PI * 2);
+        ctx.fill();
+      } else ctx.fillRect(x - size / 2, y - size / 2, size, size);
     }
     ctx.globalCompositeOperation = "source-over";
     ctx.globalAlpha = 1;
+  }
 
-    if (this.orb) {
-      var orb = this.orb;
-      drawOrb(ctx, { x: orb.x, y: orb.y, r: orb.r * (0.72 + 0.28 * ie) }, t);
-    }
-  };
-
-  ParticleTitle.prototype.start = function (animateIn) {
-    if (!this.ctx && !this.canvas) return false;
-    this.stop();
-    if (!this.build(animateIn)) return false;
-    var self = this;
-    this.running = true;
-    this.frame(this.introStart);
-    if (this.canvas.parentNode && this.canvas.parentNode.classList) {
-      this.canvas.parentNode.classList.add("has-canvas");
-    }
-    this.canvas.classList.add("is-drawn");
-    window.addEventListener("pointermove", this._onMove, { passive: true });
-    window.addEventListener("pointerleave", this._onLeave, { passive: true });
-    doc.addEventListener("mouseleave", this._onLeave, { passive: true });
-    if (reduceMotion) {
-      this.running = false;
-      return true;
-    }
-    this._loop = function (now) {
-      if (!self.running) return;
-      self.frame(now);
-      self.raf = window.requestAnimationFrame(self._loop);
-    };
-    this.raf = window.requestAnimationFrame(this._loop);
-    return true;
-  };
-
-  ParticleTitle.prototype.stop = function () {
-    this.running = false;
-    if (this.raf) {
-      window.cancelAnimationFrame(this.raf);
-      this.raf = 0;
-    }
-    window.removeEventListener("pointermove", this._onMove);
-    window.removeEventListener("pointerleave", this._onLeave);
-    doc.removeEventListener("mouseleave", this._onLeave);
-  };
-
-  /* ---------------------------------------------------------------
-     Gate, navigation, views
-     --------------------------------------------------------------- */
-  var gate = $("#gate");
-  var gateCanvas = $("#gateCanvas");
-  var gateName = $("#gateName");
-  var app = $("#app");
-  var enterBtn = $("#enterBtn");
-  var stage = $("#stage");
-  var gateTitle = null;
-  var viewTitles = {};
-  var currentView = "home";
-  var entered = false;
-  var viewEls = {};
-  var navBtns = $$("[data-nav]");
-  var freqTimer = 0;
-
-  function setupTitles() {
-    $$(".view").forEach(function (view) {
-      var name = view.getAttribute("data-view");
-      if (!name) return;
-      viewEls[name] = view;
-      if (name === "home") return;
-      var wrap = $(".ptitle-wrap", view);
-      var canvas = $(".ptitle-canvas", wrap);
-      var heading = $(".ptitle", wrap);
-      if (wrap && canvas && heading) {
-        viewTitles[name] = new ParticleTitle(canvas, heading, {
-          maxWidth: 0.9, heightCap: 0.68, repelR: 80, repel: 12, maxParts: 5200
-        });
+  function requestDraw() {
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+  function draw(now) {
+    frame = 0;
+    const dt = Math.min(100, now - last);
+    last = now;
+    const t = reduced ? 0 : now / 1000;
+    const elapsed = (now - start) / 1000;
+    atmosphere(t);
+    document.body.classList.add("drawn");
+    if (mode === "gate") {
+      paint(-1, -1, 0, t, reduced ? 0 : (1 - smooth(elapsed / 2.3)) ** 2);
+    } else if (mode === "intro") {
+      const phase = elapsed / 3.6;
+      const index = Math.floor(phase);
+      if (index >= intro.length - 1) live(0);
+      else paint(-index - 1, -index - 2, clamp((phase - index) * 1.45), t);
+    } else {
+      const destination = Math.min(end, Math.max(0, scrollY / step));
+      position = reduced
+        ? Math.round(destination)
+        : mix(position, destination, 1 - Math.exp(-dt / 115));
+      if (Math.abs(position - destination) < 0.001 && !reduced)
+        position = destination;
+      const i = Math.floor(position),
+        j = Math.min(i + 1, end),
+        part = position - i;
+      const active = Math.round(position);
+      show(active);
+      const amt = smooth((part - 0.09) / 0.82);
+      const skills = gridIndex;
+      const registration = reduced ? 1 : clamp(position - skills);
+      if (i === skills || active === skills) {
+        $("#registered").textContent =
+          `registered ${Math.round(registration * 100)}%`;
+        $("#meter").style.setProperty("--progress", `${registration * 100}%`);
       }
-    });
-  }
-
-  function setupGateTitle() {
-    if (entered || !gate || !gateCanvas || !gateName || gate.hidden) return;
-    gateTitle = new ParticleTitle(gateCanvas, gateName, {
-      maxWidth: 0.9, grow: 1.18, repelR: 130, repel: 24, maxParts: 9000
-    });
-    gateTitle.start(true);
-  }
-
-  function rememberView(name) {
-    try {
-      var url = location.pathname + location.search + (name === "home" ? "" : "#" + name);
-      window.history.replaceState(null, "", url);
-    } catch (err) { /* file:// or sandboxed contexts */ }
-  }
-
-  function showView(name, options) {
-    if (VIEWS.indexOf(name) === -1) return;
-    var instant = !!(options && options.instant);
-    currentView = name;
-
-    VIEWS.forEach(function (key) {
-      var el = viewEls[key];
-      if (!el) return;
-      var on = key === name;
-      el.classList.toggle("is-active", on);
-      if (on) {
-        el.hidden = false;
-        el.removeAttribute("aria-hidden");
-        el.scrollTop = 0;
+      if (i === 0) {
+        const cloud = 1 - amt;
+        const haze = reduced ? 0.1 : 1 - 0.9 * smooth((elapsed - 1.6) / 3);
+        canvas.style.opacity = String(mix(haze, 1, amt));
+        if (amt > 0 || haze > 0.1) paint(1, 1, 0, t, cloud);
+        else canvas.style.opacity = "1";
+      } else if (i === skills && !reduced) {
+        canvas.style.opacity = "1";
+        paint(i, i, 0, t, 0, registration);
       } else {
-        el.hidden = true;
-        el.setAttribute("aria-hidden", "true");
+        canvas.style.opacity = "1";
+        paint(i, j, amt, t, 0, j === skills && !reduced ? 1 - amt : 1);
       }
-    });
+      const fade = reduced
+        ? 1
+        : 1 - smooth((Math.abs(position - active) - 0.18) / 0.32);
+      const section = sections[scenes[active].station];
+      section.style.opacity = fade;
+      if (!active) {
+        const bio = $(".home-intro");
+        bio.style.transform = `translate(-50%,-50%) scale(${1 + position * 1.6})`;
+        bio.style.filter = `blur(${position * 20}px)`;
+        bio.style.opacity = reduced ? 1 : smooth(elapsed / 0.95);
+      }
+    }
+    if (!reduced) requestDraw();
+  }
 
-    navBtns.forEach(function (btn) {
-      if (btn.getAttribute("data-nav") === name) btn.setAttribute("aria-current", "page");
+  function show(index, force = false) {
+    if (current === index && !force) return;
+    current = index;
+    const { station, beat, text } = scenes[index],
+      id = names[station];
+    $("#title").textContent =
+      station === 3 && beat === 0 && reduced ? "Skills" : text || "Ananya Rao";
+    sections.forEach((section, i) => {
+      section.classList.toggle("is-current", station === i);
+      section.dataset.beat = beat;
+      section.querySelectorAll(".panel").forEach((panel) => {
+        const [lo, hi = lo] = (panel.dataset.beatM || panel.dataset.beat)
+          .split("-")
+          .map(Number);
+        panel.classList.toggle(
+          "is-on",
+          station === i && beat >= lo && beat <= hi,
+        );
+      });
+      section
+        .querySelectorAll("[data-focus]")
+        .forEach((el) =>
+          el.classList.toggle(
+            "active",
+            +el.dataset.focus === (id === "skills" ? beat - 1 : beat),
+          ),
+        );
+    });
+    for (const btn of all("nav [data-nav]")) {
+      if (btn.dataset.nav === id) btn.setAttribute("aria-current", "page");
       else btn.removeAttribute("aria-current");
-    });
-
-    Object.keys(viewTitles).forEach(function (key) {
-      if (key !== name) viewTitles[key].stop();
-    });
-
-    if (name !== "home" && viewTitles[name]) {
-      viewTitles[name].start(!instant);
     }
-    rememberView(name);
+    $(".hud-signal").textContent =
+      `rx ${frequencies[station]} mhz · ${station ? id : "hydrogen line"}`;
+    $("#back").hidden = !station;
+    const grid = id === "skills" && beat <= 1 && !reduced;
+    $("#registered").hidden = $("#meter").hidden = !grid;
+    $(".skills-wrap").hidden = grid;
+    $("#meter").hidden = !grid || beat === 1;
+    $(".scroll-cue").textContent = grid
+      ? beat === 0
+        ? "Scroll to set the grid. Scroll back to break it."
+        : "— Josef Müller-Brockmann · scroll for skills"
+      : index === 0
+        ? w < 760
+          ? "Swipe sideways to tune · drag up to travel"
+          : "← → to tune between frequencies · scroll to travel"
+        : index === end
+          ? "Scroll back to return"
+          : "";
+    const hash = station ? "#" + id : "";
+    if (location.hash !== hash)
+      history.replaceState(
+        null,
+        "",
+        location.pathname + location.search + hash,
+      );
   }
-
-  function startFrequency() {
-    var el = $("#signalFreq");
-    if (!el || reduceMotion || freqTimer) return;
-    var base = 1420.406;
-    freqTimer = window.setInterval(function () {
-      var value = base + (Math.random() - 0.5) * 0.012;
-      el.textContent = value.toFixed(3);
-    }, 1500);
+  function live(index) {
+    mode = "live";
+    start = performance.now();
+    $("#gate").hidden = $("#intro").hidden = $(".skip-link").hidden = true;
+    $("#app").hidden = false;
+    position = index;
+    scrollTo(0, index * step);
+    show(index, true);
+    $("#stage").focus({ preventScroll: true });
+    requestDraw();
   }
-
-  function enter(initialView) {
-    if (entered) return;
-    entered = true;
-
-    if (gate) {
-      gate.classList.add("is-leaving");
-      gate.setAttribute("aria-hidden", "true");
-    }
-    if (gateTitle) gateTitle.stop();
-    window.setTimeout(function () {
-      if (gate) gate.hidden = true;
-    }, 1050);
-
-    if (app) {
-      app.classList.add("is-live");
-      app.setAttribute("aria-hidden", "false");
-    }
-    starfield.start();
-    startFrequency();
-
-    if (initialView && initialView !== currentView) {
-      showView(initialView);
-    } else if (currentView !== "home") {
-      showView(currentView);
-    }
-
-    if (stage) {
-      stage.setAttribute("tabindex", "-1");
-      try { stage.focus({ preventScroll: true }); } catch (err) { stage.focus(); }
-    }
+  function enter() {
+    if (mode !== "gate") return;
+    if (reduced) return live(0);
+    mode = "intro";
+    start = performance.now();
+    $("#gate").hidden = true;
+    $("#intro").hidden = false;
+    $("#skip").focus({ preventScroll: true });
   }
-
-  function readInitialView() {
-    var hash = (location.hash || "").replace(/^#/, "");
-    return VIEWS.indexOf(hash) > 0 ? hash : null;
+  function jump(index) {
+    clearTimeout(settle);
+    index = Math.max(0, Math.min(end, index));
+    if (mode !== "live") return live(index);
+    scrollTo({ top: step * index, behavior: reduced ? "instant" : "smooth" });
   }
-
-  /* ---------------------------------------------------------------
-     Optional ambient sound (brown noise + low drone)
-     --------------------------------------------------------------- */
-  var ambient = (function () {
-    var btn = $("#soundBtn");
-    var label = $("#soundLabel");
-    if (!btn) return { init: function () {} };
-    var audio = null, on = false, offTimer = 0;
-
-    function create() {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return null;
-      var ac = new AC();
-      var master = ac.createGain();
-      master.gain.value = 0;
-      master.connect(ac.destination);
-
-      // brown-ish noise bed
-      var len = Math.floor(ac.sampleRate * 3);
-      var buf = ac.createBuffer(1, len, ac.sampleRate);
-      var d = buf.getChannelData(0), lastV = 0;
-      for (var i = 0; i < len; i++) {
-        var white = Math.random() * 2 - 1;
-        lastV = (lastV + 0.02 * white) / 1.02;
-        d[i] = lastV * 3.2;
+  function tune(direction) {
+    const station = scenes[Math.max(0, current)].station;
+    jump(first(names[(station + direction + names.length) % names.length]));
+  }
+  function advance(direction) {
+    jump(Math.round(scrollY / step) + direction);
+  }
+  let previous = 0;
+  addEventListener(
+    "scroll",
+    () => {
+      if (mode !== "live") return;
+      requestDraw();
+      clearTimeout(settle);
+      // Resolve partial words after a gesture, without interrupting touch drags.
+      const fraction = scrollY / step;
+      const delta = fraction - previous;
+      previous = fraction;
+      const rest = Math.round(fraction);
+      if (!press && Math.abs(fraction - rest) > 0.001) {
+        const forward = delta > 0 && fraction - rest > 0.085;
+        const backward = delta < 0 && rest - fraction > 0.085;
+        settle = setTimeout(
+          () => jump(rest + Number(forward) - Number(backward)),
+          340,
+        );
       }
-      var noise = ac.createBufferSource();
-      noise.buffer = buf;
-      noise.loop = true;
-      var nf = ac.createBiquadFilter();
-      nf.type = "lowpass";
-      nf.frequency.value = 420;
-      nf.Q.value = 0.6;
-      var ng = ac.createGain();
-      ng.gain.value = 0.34;
-      noise.connect(nf);
-      nf.connect(ng);
-      ng.connect(master);
-
-      // low drone
-      var osc1 = ac.createOscillator();
-      osc1.type = "sine";
-      osc1.frequency.value = 55;
-      var g1 = ac.createGain();
-      g1.gain.value = 0.05;
-      osc1.connect(g1);
-      g1.connect(master);
-
-      var osc2 = ac.createOscillator();
-      osc2.type = "sine";
-      osc2.frequency.value = 82.41;
-      var g2 = ac.createGain();
-      g2.gain.value = 0.02;
-      osc2.connect(g2);
-      g2.connect(master);
-
-      var osc3 = ac.createOscillator();
-      osc3.type = "triangle";
-      osc3.frequency.value = 110.3;
-      var lp3 = ac.createBiquadFilter();
-      lp3.type = "lowpass";
-      lp3.frequency.value = 260;
-      var g3 = ac.createGain();
-      g3.gain.value = 0.022;
-      osc3.connect(lp3);
-      lp3.connect(g3);
-      g3.connect(master);
-
-      // slow swells
-      var lfo = ac.createOscillator();
-      lfo.frequency.value = 0.07;
-      var lg = ac.createGain();
-      lg.gain.value = 0.12;
-      lfo.connect(lg);
-      lg.connect(ng.gain);
-
-      var lfo2 = ac.createOscillator();
-      lfo2.frequency.value = 0.05;
-      var lg2 = ac.createGain();
-      lg2.gain.value = 0.7;
-      lfo2.connect(lg2);
-      lg2.connect(osc2.frequency);
-
-      noise.start();
-      osc1.start();
-      osc2.start();
-      osc3.start();
-      lfo.start();
-      lfo2.start();
-      return { ac: ac, master: master };
-    }
-
-    function toggle() {
-      try {
-        if (!audio) audio = create();
-      } catch (err) { audio = null; }
-      if (!audio) {
-        btn.disabled = true;
-        if (label) label.textContent = "sound n/a";
-        return;
+    },
+    { passive: true },
+  );
+  let wheelTime = 0;
+  addEventListener(
+    "wheel",
+    (e) => {
+      if (e.ctrlKey) return;
+      if (mode !== "live") live(0);
+      if (
+        Math.abs(e.deltaX) > Math.abs(e.deltaY) &&
+        Math.abs(e.deltaX) > 15 &&
+        performance.now() - wheelTime > 700
+      ) {
+        tune(Math.sign(e.deltaX));
+        wheelTime = performance.now();
       }
-      on = !on;
-      var now = audio.ac.currentTime;
-      window.clearTimeout(offTimer);
-      if (on) {
-        if (audio.ac.state === "suspended") audio.ac.resume();
-        audio.master.gain.cancelScheduledValues(now);
-        audio.master.gain.setValueAtTime(audio.master.gain.value, now);
-        audio.master.gain.linearRampToValueAtTime(0.32, now + 1.2);
-      } else {
-        audio.master.gain.cancelScheduledValues(now);
-        audio.master.gain.setValueAtTime(audio.master.gain.value, now);
-        audio.master.gain.linearRampToValueAtTime(0, now + 0.5);
-        offTimer = window.setTimeout(function () {
-          if (!on && audio) audio.ac.suspend();
-        }, 700);
+    },
+    { passive: true },
+  );
+  addEventListener(
+    "touchstart",
+    (e) => {
+      clearTimeout(settle);
+      press = e.touches[0];
+      if (mode !== "live" && !e.target.closest("button,a")) live(0);
+    },
+    { passive: true },
+  );
+  addEventListener(
+    "touchend",
+    (e) => {
+      if (!press) return;
+      const dx = press.clientX - e.changedTouches[0].clientX;
+      const dy = press.clientY - e.changedTouches[0].clientY;
+      press = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5)
+        tune(Math.sign(dx));
+      else if (Math.abs(dy) > 15) dispatchEvent(new Event("scroll"));
+    },
+    { passive: true },
+  );
+  addEventListener("touchcancel", () => {
+    press = null;
+  });
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || reduced) return;
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    document.body.style.setProperty(
+      "--pointer",
+      `translate(${mouseX}px,${mouseY}px)`,
+    );
+    document.body.classList.toggle("over-link", !!e.target.closest("button,a"));
+  });
+  document.documentElement.addEventListener("pointerleave", () => {
+    mouseX = mouseY = -500;
+  });
+  addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "Enter" || e.key === " ") {
+      if (e.target.closest("button,a")) return;
+      if (mode === "gate") {
+        e.preventDefault();
+        return enter();
       }
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-      if (label) label.textContent = on ? "sound on" : "sound off";
     }
-
-    return {
-      init: function () { btn.addEventListener("click", toggle); }
+    if (mode === "intro" && ["Escape", "Enter", " "].includes(e.key)) {
+      e.preventDefault();
+      return live(0);
+    }
+    const commands = {
+      ArrowRight: () => tune(1),
+      ArrowLeft: () => tune(-1),
+      Escape: () => jump(0),
+      ArrowDown: () => advance(1),
+      ArrowUp: () => advance(-1),
+      " ": () => advance(e.shiftKey ? -1 : 1),
+      PageDown: () => advance(1),
+      PageUp: () => advance(-1),
+      Home: () => jump(0),
+      End: () => jump(end),
+      m: sound,
     };
-  })();
-
-  /* ---------------------------------------------------------------
-     Wiring + boot
-     --------------------------------------------------------------- */
-  if (enterBtn) enterBtn.addEventListener("click", function () { enter(); });
-
-  var skipLink = $(".skip-link");
-  if (skipLink) {
-    skipLink.addEventListener("click", function (event) {
-      event.preventDefault();
-      enter();
-    });
-  }
-
-  doc.addEventListener("keydown", function (event) {
-    if (entered) return;
-    if (event.key !== "Enter") return;
-    var target = event.target;
-    if (target && target.closest && target.closest("a")) return;
+    if (Object.hasOwn(commands, e.key)) {
+      e.preventDefault();
+      commands[e.key]();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-nav],[data-goto-beat],.skip-link");
+    if (!el) return;
+    e.preventDefault();
+    if (el.dataset.nav) jump(first(el.dataset.nav));
+    else if (el.dataset.gotoBeat)
+      jump(first("work") + Number(el.dataset.gotoBeat));
+    else live(0);
+  });
+  $("#prev").onclick = () => tune(-1);
+  $("#next").onclick = () => tune(1);
+  $("#enterBtn").onclick = enter;
+  $("#skip").onclick = () => live(0);
+  $("#soundEnter").onclick = () => {
+    sound();
     enter();
-  });
-
-  navBtns.forEach(function (btn) {
-    btn.addEventListener("click", function (event) {
-      event.preventDefault();
-      var name = btn.getAttribute("data-nav");
-      if (VIEWS.indexOf(name) === -1) return;
-      if (!entered) enter(name);
-      else showView(name);
-    });
-  });
-
-  var resizeTimer = 0;
-  window.addEventListener("resize", function () {
-    window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(function () {
-      starfield.resize();
-      if (!entered) {
-        if (gate && !gate.classList.contains("is-leaving")) {
-          setupGateTitle();
-        }
-      } else if (currentView !== "home" && viewTitles[currentView]) {
-        viewTitles[currentView].start(false);
+  };
+  $("#soundBtn").onclick = sound;
+  let audio,
+    volume,
+    enabled = false;
+  function sound() {
+    if (!window.AudioContext) return;
+    if (!audio) {
+      audio = new AudioContext();
+      volume = audio.createGain();
+      volume.gain.value = 0;
+      volume.connect(audio.destination);
+      for (const frequency of [55, 82.41, 110.24, 165]) {
+        const tone = audio.createOscillator();
+        tone.frequency.value = frequency;
+        const gain = audio.createGain();
+        gain.gain.value = 0.09;
+        const lfo = audio.createOscillator(),
+          depth = audio.createGain();
+        lfo.frequency.value = frequency / 1400;
+        depth.gain.value = 0.07;
+        lfo.connect(depth).connect(gain.gain);
+        lfo.start();
+        tone.connect(gain).connect(volume);
+        tone.start();
       }
-    }, 160);
+    }
+    enabled = !enabled;
+    if (enabled) audio.resume();
+    volume.gain.setTargetAtTime(enabled ? 0.32 : 0, audio.currentTime, 0.16);
+    $("#soundBtn").setAttribute("aria-pressed", String(enabled));
+    $("#soundLabel").textContent = enabled ? "sound on" : "sound off";
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) audio?.suspend();
+    else if (enabled) audio.resume();
   });
-
-  ambient.init();
-  setupTitles();
-
-  function boot() {
-    var initial = readInitialView();
-    if (initial) {
-      enter(initial);
-      return;
-    }
-    if (!entered) {
-      setupGateTitle();
-    } else if (currentView !== "home" && viewTitles[currentView] && !viewTitles[currentView].running) {
-      viewTitles[currentView].start(true);
-    }
-  }
-
-  function whenFontsReady() {
-    var tasks = [];
-    if (doc.fonts && doc.fonts.ready) tasks.push(doc.fonts.ready.catch(function () {}));
-    if (doc.fonts && doc.fonts.load) {
-      tasks.push(doc.fonts.load('700 100px "CalSans"').catch(function () {}));
-      tasks.push(doc.fonts.load('400 16px "CalSans"').catch(function () {}));
-      tasks.push(doc.fonts.load('400 11px "GeistMono"').catch(function () {}));
-    }
-    if (!tasks.length) {
-      boot();
-      return;
-    }
-    Promise.all(tasks).then(boot, boot);
-  }
-
-  whenFontsReady();
+  addEventListener("hashchange", () => jump(first(location.hash.slice(1))));
+  let resizing;
+  addEventListener("resize", () => {
+    clearTimeout(resizing);
+    resizing = setTimeout(layout, 120);
+  });
+  layout();
+  const initial = first(location.hash.slice(1));
+  if (initial >= 0) live(initial);
+  document.fonts.load("560 100px Cal").then(() => {
+    cache.clear();
+    requestDraw();
+  });
 })();

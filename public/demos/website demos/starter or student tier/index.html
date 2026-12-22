@@ -18,28 +18,32 @@
   <link rel="preload" href="fonts/CalSansVF.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/GeistMonoVF.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
+  <noscript><style>
+    #gate,.skip-link,.hud,.scroll-cue,.hero,.focus-nav,.panel-hint {display:none}
+    #app .stage {position:static; padding:3rem 6vw}
+    #app .station,#app .panel {display:block;position:static;transform:none;opacity:1;margin:2rem auto}
+    .station::before {content:attr(aria-label);font-size:2rem}
+  </style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#app">Skip intro</a>
 
   <!-- Gate: the opening transmission -->
   <div class="gate" id="gate" role="dialog" aria-label="Intro">
-    <canvas class="gate-canvas" id="gateCanvas" aria-hidden="true"></canvas>
-    <h1 class="gate-name" id="gateName">ananya.</h1>
-    <p class="mono gate-sub">incoming transmission</p>
+    <h1 class="gate-name">ananya</h1>
+    <p class="mono gate-sub">incoming transmission<span>_</span></p>
     <div class="gate-actions">
-      <button class="text-btn" id="enterBtn" type="button">Enter</button>
-      <span class="sep" aria-hidden="true">|</span>
-      <a class="text-btn text-btn--dim" href="resume.pdf" download="Ananya-Rao-Resume.pdf">Résumé</a>
+      <button id="soundEnter" type="button">Enter with sound</button>
+      <button id="enterBtn" type="button">Enter in silence</button>
     </div>
-    <p class="mono gate-foot">Best with the lights off.</p>
+    <p class="gate-foot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 18v-6a8 8 0 0 1 16 0v6M4 14h4v6H4zM20 14h-4v6h4z"/></svg>Headphones on. The signal is faint.</p>
   </div>
 
-  <!-- Main stage -->
-  <div class="app" id="app" aria-hidden="true">
-    <canvas class="stars" id="stars" aria-hidden="true"></canvas>
-    <div class="vignette" aria-hidden="true"></div>
-    <div class="grain" aria-hidden="true"></div>
+  <!-- Scroll-driven stage -->
+  <canvas id="fieldCanvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="intro" class="mono" hidden>signal acquired · 12.97° n · 77.59° e<button id="skip">skip</button></div>
+  <div class="app" id="app">
 
     <header class="hud hud--tl">
       <a class="hud-brand" href="#home" data-nav="home">ananya.dev</a>
@@ -55,7 +59,8 @@
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
         </a>
       </div>
-      <span class="hud-signal">rx <span id="signalFreq">1420.406</span> mhz · hydrogen line</span>
+      <span class="hud-signal">rx 1420.406 mhz · hydrogen line</span>
+      <span id="registered" hidden></span>
     </header>
 
     <nav class="hud hud--tr" aria-label="Sections">
@@ -63,158 +68,207 @@
       <button type="button" data-nav="about">About <i aria-hidden="true">◇</i></button>
       <button type="button" data-nav="skills">Skills <i aria-hidden="true">◇</i></button>
       <button type="button" data-nav="contact">Contact <i aria-hidden="true">◇</i></button>
+      <button id="back" class="key" data-nav="home" hidden>esc</button>
     </nav>
 
-    <main class="stage" id="stage">
-      <!-- Home -->
-      <section class="view view--home is-active" data-view="home" aria-label="Intro">
-        <div class="intro">
-          <p class="intro-line">Final-year <strong>interaction design</strong> student in Bengaluru. I turn messy problems into <strong>calm interfaces</strong>, tidy systems and brands that feel human.</p>
-          <p class="intro-line">Looking for a six-month product design internship from January 2027. Before this, <strong>Loop Labs</strong> and a lot of sketchbooks. Signals go out on <a href="https://wa.me/919876543210?text=Hi%20Ananya%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener noreferrer">WhatsApp</a>, <a href="mailto:ananya.rao@example.com">Email</a> and my <a href="resume.pdf" download="Ananya-Rao-Resume.pdf">résumé</a>.</p>
-          <div class="intro-foot">
-            <svg class="squiggle" width="92" height="10" viewBox="0 0 92 10" fill="none" aria-hidden="true"><path d="M1 6.5c6-7 9 3 15-1s8-3 13 1 9-5 14-1 8 2 13-1 9-4 14 0 9 4 15-2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-            <span class="mono">ananya.rao · bengaluru</span>
+    <!-- One pinned stage; scroll progress (not clicks) drives stations and particle words -->
+    <main class="stage" id="stage" tabindex="-1">
+      <h2 id="title" aria-live="polite"></h2>
+      <section class="station station--home" data-station="home" aria-label="Ananya Rao">
+        <div class="station-inner">
+          <div class="panel hero mono" data-beat="1">Interaction design · Bengaluru, India</div>
+          <div class="panel home-intro" data-beat="0">
+            <p>Final-year interaction design student in <strong>Bengaluru.</strong></p>
+            <p>I designed <a href="#work" data-nav="work">Transit</a> for first-time metro riders and worked on onboarding at <strong>Loop Labs</strong>. I’m looking for a six-month internship from January 2027. Reach me on <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer">WhatsApp</a> or <a href="mailto:ananya.rao@example.com">email</a>.</p>
+            <div class="intro-foot">
+              <svg class="squiggle" width="92" height="10" viewBox="0 0 92 10" fill="none" aria-hidden="true"><path d="M1 6.5c6-7 9 3 15-1s8-3 13 1 9-5 14-1 8 2 13-1 9-4 14 0 9 4 15-2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+              <a class="mono" href="resume.pdf" download="Ananya-Rao-Resume.pdf">résumé ↓</a>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Work -->
-      <section class="view" data-view="work" aria-label="Selected work" hidden>
-        <div class="ptitle-wrap">
-          <h2 class="ptitle">Selected work.</h2>
-          <canvas class="ptitle-canvas" data-text="Selected work." aria-hidden="true"></canvas>
-        </div>
-        <div class="project-list">
-          <article class="project-row">
-            <span class="mono project-num">01</span>
-            <div class="project-main">
-              <h3>Transit</h3>
-              <p>A ticket-booking flow for first-time metro riders, cut from nine steps to three with plain-language screens and an offline ticket fallback.</p>
-            </div>
-            <div class="project-side">
-              <span class="mono">2026</span>
-              <span class="mono project-tags">Product design · Figma · Usability testing</span>
+      <!-- Work: 5 beats — Selected work. / Transit. / Kettle & Co. / Spendly. / Sidewalk. -->
+      <section class="station station--work" data-station="work" data-beats="5" aria-label="Selected work">
+        <div class="station-inner">
+          <div class="panel work-overview" data-beat="0">
+            <ol class="project-list" role="list">
+              <li>
+                <a class="project-row" href="#work" data-goto-beat="1">
+                  <span class="mono project-num">01</span>
+                  <span class="project-main">
+                    <span class="project-title">Transit</span>
+                    <span class="project-teaser">Ticket booking for first-time metro riders</span>
+                  </span>
+                  <span class="project-side">
+                    <span class="mono">2026</span>
+                    <span class="mono project-tags">Product design · Figma</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="project-row" href="#work" data-goto-beat="2">
+                  <span class="mono project-num">02</span>
+                  <span class="project-main">
+                    <span class="project-title">Kettle &amp; Co.</span>
+                    <span class="project-teaser">Identity and packaging for a tea room</span>
+                  </span>
+                  <span class="project-side">
+                    <span class="mono">2026</span>
+                    <span class="mono project-tags">Branding · Print</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="project-row" href="#work" data-goto-beat="3">
+                  <span class="mono project-num">03</span>
+                  <span class="project-main">
+                    <span class="project-title">Spendly</span>
+                    <span class="project-teaser">A student budgeting concept</span>
+                  </span>
+                  <span class="project-side">
+                    <span class="mono">2025</span>
+                    <span class="mono project-tags">Mobile UI · Design system</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="project-row" href="#work" data-goto-beat="4">
+                  <span class="mono project-num">04</span>
+                  <span class="project-main">
+                    <span class="project-title">Sidewalk</span>
+                    <span class="project-teaser">A print magazine about walking in Indian cities</span>
+                  </span>
+                  <span class="project-side">
+                    <span class="mono">2025</span>
+                    <span class="mono project-tags">Editorial · InDesign</span>
+                  </span>
+                </a>
+              </li>
+            </ol>
+            <p class="mono panel-hint">Scroll to open each project</p>
+          </div>
+
+          <article class="panel project-focus" data-beat="1">
+            <p class="mono focus-meta"><span>01 / 04</span><span>2026</span><span>Product design · Figma · Usability testing</span></p>
+            <p class="focus-desc">Transit — a ticket-booking flow for first-time metro riders, cut from nine steps to three with plain-language screens and an offline ticket fallback.</p>
+            <div class="focus-nav mono">
+              <button type="button" data-goto-beat="0">← all work</button>
+              <button type="button" data-goto-beat="2">next: Kettle &amp; Co. →</button>
             </div>
           </article>
-          <article class="project-row">
-            <span class="mono project-num">02</span>
-            <div class="project-main">
-              <h3>Kettle &amp; Co.</h3>
-              <p>A warm identity and packaging system for a fictional neighbourhood tea room: wordmark, cups and a modular menu.</p>
-            </div>
-            <div class="project-side">
-              <span class="mono">2026</span>
-              <span class="mono project-tags">Branding · Illustration · Print</span>
+          <article class="panel project-focus" data-beat="2">
+            <p class="mono focus-meta"><span>02 / 04</span><span>2026</span><span>Branding · Illustration · Print</span></p>
+            <p class="focus-desc">Kettle &amp; Co. — a warm identity and packaging system for a fictional neighbourhood tea room: wordmark, cups and a modular menu.</p>
+            <div class="focus-nav mono">
+              <button type="button" data-goto-beat="1">← previous: Transit</button>
+              <button type="button" data-goto-beat="3">next: Spendly →</button>
             </div>
           </article>
-          <article class="project-row">
-            <span class="mono project-num">03</span>
-            <div class="project-main">
-              <h3>Spendly</h3>
-              <p>A student budgeting concept that groups expenses by week and hides nothing behind jargon, with a small design system built around it.</p>
-            </div>
-            <div class="project-side">
-              <span class="mono">2025</span>
-              <span class="mono project-tags">Mobile UI · Design system · Prototyping</span>
+          <article class="panel project-focus" data-beat="3">
+            <p class="mono focus-meta"><span>03 / 04</span><span>2025</span><span>Mobile UI · Design system · Prototyping</span></p>
+            <p class="focus-desc">Spendly — a student budgeting concept that groups expenses by week and hides nothing behind jargon, with a small design system built around it.</p>
+            <div class="focus-nav mono">
+              <button type="button" data-goto-beat="2">← previous: Kettle &amp; Co.</button>
+              <button type="button" data-goto-beat="4">next: Sidewalk →</button>
             </div>
           </article>
-          <article class="project-row">
-            <span class="mono project-num">04</span>
-            <div class="project-main">
-              <h3>Sidewalk</h3>
-              <p>A 40-page print magazine about walking in Indian cities, with a flexible grid, pull-quote style and a two-colour risograph cover.</p>
-            </div>
-            <div class="project-side">
-              <span class="mono">2025</span>
-              <span class="mono project-tags">Editorial · InDesign · Print production</span>
+          <article class="panel project-focus" data-beat="4">
+            <p class="mono focus-meta"><span>04 / 04</span><span>2025</span><span>Editorial · InDesign · Print production</span></p>
+            <p class="focus-desc">Sidewalk — a 40-page print magazine about walking in Indian cities, with a flexible grid, pull-quote style and a two-colour risograph cover.</p>
+            <div class="focus-nav mono">
+              <button type="button" data-goto-beat="3">← previous: Spendly</button>
+              <button type="button" data-goto-beat="0">all work ↑</button>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- About -->
-      <section class="view" data-view="about" aria-label="About" hidden>
-        <div class="ptitle-wrap">
-          <h2 class="ptitle">About.</h2>
-          <canvas class="ptitle-canvas" data-text="About." aria-hidden="true"></canvas>
-        </div>
-        <div class="two-col">
-          <div class="col-copy">
+      <!-- About: 2 beats — About. / Ananya Rao. -->
+      <section class="station station--about" data-station="about" data-beats="2" aria-label="About">
+        <div class="station-inner about-grid">
+          <div class="panel about-copy" data-beat="0-1" data-beat-m="0">
             <p>I'm Ananya, a final-year interaction design student in Bengaluru. I started with a camera and a sketchbook, found my way to interfaces, and stayed for the feeling of making something click for someone.</p>
             <p>Outside class I mentor first-year students in Figma, help run the department design festival, and spend most weekends photographing old shopfronts around Malleshwaram.</p>
-            <p class="about-links">
+          </div>
+          <div class="panel about-list" data-beat="0-1" data-beat-m="1">
+            <dl class="col-list">
+              <div><dt class="mono">Education</dt><dd><b>B.Des, Interaction Design</b><span>Bengaluru Institute of Design · 2023 – 2027</span></dd></div>
+              <div><dt class="mono">Experience</dt><dd><b>UX intern, Loop Labs</b><span>Summer 2026 · Onboarding flows and research notes</span></dd></div>
+              <div><dt class="mono">Beyond the studio</dt><dd><b>Figma peer mentor</b><span>2025 – present · Design festival volunteer</span></dd></div>
+            </dl>
+            <p class="about-links mono">
               <a class="inline-link" href="resume.pdf" download="Ananya-Rao-Resume.pdf">Download résumé</a>
               <span class="sep" aria-hidden="true">|</span>
               <a class="inline-link" href="mailto:ananya.rao@example.com">ananya.rao@example.com</a>
             </p>
           </div>
-          <dl class="col-list">
-            <div><dt class="mono">Education</dt><dd><b>B.Des, Interaction Design</b><span>Bengaluru Institute of Design · 2023 – 2027</span></dd></div>
-            <div><dt class="mono">Experience</dt><dd><b>UX intern, Loop Labs</b><span>Summer 2026 · Onboarding flows and research notes</span></dd></div>
-            <div><dt class="mono">Beyond the studio</dt><dd><b>Figma peer mentor</b><span>2025 – present · Design festival volunteer</span></dd></div>
-          </dl>
         </div>
       </section>
 
-      <!-- Skills -->
-      <section class="view" data-view="skills" aria-label="Skills" hidden>
-        <div class="ptitle-wrap">
-          <h2 class="ptitle">Skills.</h2>
-          <canvas class="ptitle-canvas" data-text="Skills." aria-hidden="true"></canvas>
+      <section class="station station--skills" data-station="skills" aria-label="Skills">
+        <div class="station-inner">
+          <div class="panel skills-wrap" data-beat="0-4">
+            <div class="skills-cols">
+              <div class="skill-col" data-focus="1">
+                <h3 class="mono">Design</h3>
+                <p>Figma, wireframing, Adobe Illustrator, Adobe Photoshop, InDesign</p>
+              </div>
+              <div class="skill-col" data-focus="2">
+                <h3 class="mono">Research</h3>
+                <p>User interviews, prototyping, usability testing, journey mapping, survey design</p>
+              </div>
+              <div class="skill-col" data-focus="3">
+                <h3 class="mono">Making</h3>
+                <p>Design systems, After Effects (learning), HTML and CSS basics, risograph, photography</p>
+              </div>
+            </div>
+            <p class="skills-note mono">Strongest in interface layout and research · levelling up motion and front-end</p>
+          </div>
         </div>
-        <div class="skills-cols">
-          <div class="skill-col">
-            <h3 class="mono">Design</h3>
-            <p>Figma, wireframing, Adobe Illustrator, Adobe Photoshop, InDesign</p>
-          </div>
-          <div class="skill-col">
-            <h3 class="mono">Research</h3>
-            <p>User interviews, prototyping, usability testing, journey mapping, survey design</p>
-          </div>
-          <div class="skill-col">
-            <h3 class="mono">Making</h3>
-            <p>Design systems, After Effects (learning), HTML and CSS basics, risograph, photography</p>
-          </div>
-        </div>
-        <p class="skills-note mono">Strongest in interface layout and research · levelling up motion and front-end</p>
       </section>
 
-      <!-- Contact -->
-      <section class="view" data-view="contact" aria-label="Contact" hidden>
-        <div class="ptitle-wrap">
-          <h2 class="ptitle">Say hello.</h2>
-          <canvas class="ptitle-canvas" data-text="Say hello." aria-hidden="true"></canvas>
-        </div>
-        <div class="contact-body">
-          <p class="contact-lead">Have an internship, a project or a tricky problem? I usually reply within a day. WhatsApp is fastest, email is best for briefs and attachments.</p>
-          <div class="contact-links">
-            <a class="big-link" href="https://wa.me/919876543210?text=Hi%20Ananya%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener noreferrer">
-              <span>WhatsApp</span>
-              <span class="mono">+91 98765 43210</span>
-              <i aria-hidden="true">↗</i>
-            </a>
-            <a class="big-link" href="mailto:ananya.rao@example.com">
-              <span>Email</span>
-              <span class="mono">ananya.rao@example.com</span>
-              <i aria-hidden="true">↗</i>
-            </a>
-            <a class="big-link" href="resume.pdf" download="Ananya-Rao-Resume.pdf">
-              <span>Résumé</span>
-              <span class="mono">PDF · A4 · one page</span>
-              <i aria-hidden="true">↓</i>
-            </a>
+      <!-- Contact: 4 beats — Say hello. / WhatsApp. / Email. / Résumé. -->
+      <section class="station station--contact" data-station="contact" data-beats="4" aria-label="Contact">
+        <div class="station-inner">
+          <div class="panel contact-body" data-beat="0-3">
+            <p class="contact-lead">Have an internship, a project or a tricky problem? I usually reply within a day. WhatsApp is fastest, email is best for briefs and attachments.</p>
+            <div class="contact-links">
+              <a class="big-link" data-focus="1" href="https://wa.me/919876543210?text=Hi%20Ananya%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener noreferrer">
+                <span>WhatsApp</span>
+                <span class="mono">+91 98765 43210</span>
+                <i aria-hidden="true">↗</i>
+              </a>
+              <a class="big-link" data-focus="2" href="mailto:ananya.rao@example.com">
+                <span>Email</span>
+                <span class="mono">ananya.rao@example.com</span>
+                <i aria-hidden="true">↗</i>
+              </a>
+              <a class="big-link" data-focus="3" href="resume.pdf" download="Ananya-Rao-Resume.pdf">
+                <span>Résumé</span>
+                <span class="mono">PDF · A4 · one page</span>
+                <i aria-hidden="true">↓</i>
+              </a>
+            </div>
+            <p class="contact-loc mono">Bengaluru, India · IST (UTC+5:30) · sample details</p>
           </div>
-          <p class="contact-loc mono">Bengaluru, India · IST (UTC+5:30) · sample details</p>
         </div>
       </section>
     </main>
 
-    <footer class="hud hud--bl">
-      <span class="sig-dot" aria-hidden="true"></span>
-      <span class="mono">signal acquired · 12.97° n · 77.59° e</span>
+    <!-- Empty spacer whose height equals the total scroll travel -->
+    <div class="scroll-track" id="scrollTrack" aria-hidden="true"></div>
+
+    <div class="scroll-cue mono" aria-hidden="true"></div>
+    <div id="meter" hidden></div>
+
+    <footer class="hud hud--br">
+      <button class="key" id="prev" aria-label="Previous station">←</button>
+      <span>tune</span>
+      <button class="key" id="next" aria-label="Next station">→</button>
     </footer>
 
-    <div class="hud hud--br">
+    <div class="hud hud--bl">
       <button class="sound-btn mono" id="soundBtn" type="button" aria-pressed="false">
         <span class="sound-label" id="soundLabel">sound off</span>
       </button>
