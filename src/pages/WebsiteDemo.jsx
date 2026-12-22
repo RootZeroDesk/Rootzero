@@ -95,10 +95,16 @@ function Brand() {
 export default function WebsiteDemo() {
   const { type } = useParams();
   useEffect(() => {
+    // Local previews and static hosts without Vercel's /demos/pro rewrite.
+    if (type === "pro") {
+      window.location.replace("/demos/website%20demos/starter%20or%20student%20tier/index.html" + window.location.hash);
+      return;
+    }
     const titles = { starter: "Alex Morgan | Starter / Student demo", creator: "Mira Studio | Pro / Creator demo", brand: "Northline | Custom / Brand demo" };
     document.title = titles[type] || "Website demos | Root Zero";
     window.scrollTo(0, 0);
   }, [type]);
+  if (type === "pro") return null;
   if (type === "starter") return <Starter />;
   if (type === "creator") return <Creator />;
   if (type === "brand") return <Brand />;

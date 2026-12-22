@@ -8,5 +8,8 @@
     { "source": "/why-us.html", "destination": "/why-us", "permanent": true },
     { "source": "/contact.html", "destination": "/contact", "permanent": true }
   ],
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/demos/pro", "destination": "/demos/website%20demos/starter%20or%20student%20tier/index.html" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
 }

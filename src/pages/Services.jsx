@@ -344,7 +344,7 @@ export default function Services() {
                   <span className="eyebrow">Website examples / 01 to 03</span>
                   <h3 className="section-title">See what a site <em>could be.</em></h3>
                 </div>
-                <p>Three examples for the Starter / Student, Pro / Creator and Custom / Brand tiers. The first is a live student portfolio; the other two are fictional concepts that show what each tier could look like.</p>
+                <p>Explore Nandini’s live portfolio, try Ananya’s interactive design portfolio or browse Northline’s studio site. Ananya and Northline are fictional demo projects.</p>
               </div>
               <div className="website-demos__grid">
                 <a className="website-demo-card website-demo-card--portfolio" href="https://nandini-portfolio-bay.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Nandini's portfolio website (Starter / Student example)">
@@ -361,15 +361,19 @@ export default function Services() {
                   <strong className="website-demo-card__price">From ₹999</strong>
                   <p>A focused one-page portfolio: projects, skills, résumé and contact.</p>
                 </a>
-                <a className="website-demo-card website-demo-card--landing" href="/demos/creator" aria-label="Open Pro / Creator website demo">
-                  <div className="website-demo-card__preview">
-                    <span className="website-demo-card__nav">MIRA / STUDIO <span>Work &nbsp; Process</span></span>
-                    <strong>Design for<br /><i>what's next.</i></strong>
-                    <span className="website-demo-card__motif">☀</span>
+                <a className="website-demo-card" href="/demos/pro" target="_blank" rel="noopener noreferrer" aria-label="Open Ananya Rao’s Pro / Creator portfolio demo in a new tab">
+                  <div className="website-demo-card__preview website-demo-card__preview--shot">
+                    <img
+                      src="/demos/ananya-portfolio.jpg"
+                      alt="Ananya’s name formed from cyan particles on a dark background"
+                      width="860"
+                      height="680"
+                      loading="lazy"
+                    />
                   </div>
                   <span className="website-demo-card__meta">02 / Pro · Creator <b>Open demo</b></span>
                   <strong className="website-demo-card__price">From ₹3,999</strong>
-                  <p>A richer portfolio with detailed case studies, custom UI and an enquiry form.</p>
+                  <p>Scroll through Ananya’s projects with animated particles, optional sound and five color themes.</p>
                 </a>
                 <a className="website-demo-card website-demo-card--business" href="/demos/brand" aria-label="Open Custom / Brand website demo">
                   <div className="website-demo-card__preview">
