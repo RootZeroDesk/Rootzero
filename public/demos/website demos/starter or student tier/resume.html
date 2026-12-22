@@ -5,53 +5,202 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Ananya Rao — Résumé</title>
   <style>
+    @font-face {
+      font-family: "CalSans";
+      src: url("fonts/CalSansVF.woff2") format("woff2");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "GeistMono";
+      src: url("fonts/GeistMonoVF.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
     @page { size: A4; margin: 0; }
-    :root { --ink: #12131c; --soft: #3f4254; --muted: #71758c; --line: #dcdde8; --violet: #5b43d6; }
+    :root {
+      --ink: #111018;
+      --body: #34333f;
+      --soft: #4a4957;
+      --muted: #74737f;
+      --line: #d9d8e2;
+      --violet: #6044e8;
+    }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
     body {
-      background: #fff;
+      background: #0a0a10;
       color: var(--ink);
       font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-      font-size: 10.4pt;
+      font-size: 10.2pt;
       line-height: 1.5;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    .screen-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; max-width: 210mm; margin: 0 auto; padding: 12px 17mm; background: #0e1018; color: #f1f2f8; font-size: 12px; }
-    .screen-bar button { padding: 8px 16px; border: 0; border-radius: 999px; background: linear-gradient(100deg, #8f74ff, #2ee6c5); color: #0a0b10; font: inherit; font-weight: 700; cursor: pointer; }
-    @media print { .screen-bar { display: none !important; } }
+    .screen-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 14px 17mm;
+      color: rgba(230, 228, 246, 0.62);
+      font-family: "GeistMono", ui-monospace, Consolas, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+    }
+    .screen-bar b { color: #f1eefc; font-weight: 500; letter-spacing: 0.08em; }
+    .screen-bar button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px 9px 14px;
+      border: 0;
+      border-radius: 999px;
+      background: radial-gradient(circle at 34% 28%, #b7a3ff 0%, #8466ff 42%, #5a3df0 72%, #472cc9 100%);
+      box-shadow: 0 0 22px 3px rgba(126, 98, 255, 0.45);
+      color: #0b0716;
+      font-family: "GeistMono", ui-monospace, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .screen-bar button:hover { filter: brightness(1.08); }
+    @media print {
+      body { background: #fff; }
+      .screen-bar { display: none !important; }
+    }
 
-    .page { width: 210mm; min-height: 297mm; margin: 0 auto; padding: 15mm 17mm 13mm; background: #fff; }
-    header { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
-    h1 { margin: 0; font-size: 27pt; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
-    header .role { margin: 6px 0 0; color: var(--violet); font-size: 8.8pt; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-    header .contact { text-align: right; font-size: 9pt; line-height: 1.65; color: var(--soft); }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 14mm 17mm 12mm;
+      background: #fff;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      padding-bottom: 11px;
+      border-bottom: 2px solid var(--ink);
+    }
+    h1 {
+      margin: 0;
+      font-family: "CalSans", "Segoe UI", system-ui, sans-serif;
+      font-size: 30pt;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 0.95;
+      color: var(--ink);
+    }
+    header .role {
+      margin: 7px 0 0;
+      color: var(--violet);
+      font-family: "GeistMono", ui-monospace, Consolas, monospace;
+      font-size: 8.2pt;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    header .contact {
+      text-align: right;
+      color: var(--soft);
+      font-family: "GeistMono", ui-monospace, Consolas, monospace;
+      font-size: 8.2pt;
+      line-height: 1.75;
+      letter-spacing: 0.01em;
+    }
     header .contact a { color: inherit; text-decoration: none; }
-    .summary { margin: 12px 0 0; color: var(--soft); font-size: 10pt; }
-    section { margin-top: 14px; }
-    h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--violet); font-size: 8.2pt; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-    h2::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg, #8f74ff, #2ee6c5); }
-    .row { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; break-inside: avoid; }
-    .row + .row { margin-top: 9px; }
-    .row h3 { margin: 0; font-size: 10.6pt; font-weight: 700; }
-    .row .when { color: var(--muted); font-size: 9pt; white-space: nowrap; }
+
+    .summary {
+      margin: 11px 0 0;
+      max-width: 172mm;
+      color: var(--soft);
+      font-size: 10pt;
+      line-height: 1.55;
+    }
+    section { margin-top: 13px; }
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 7px;
+      color: var(--violet);
+      font-family: "GeistMono", ui-monospace, Consolas, monospace;
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    h2::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 2.5px solid var(--violet);
+      box-shadow: 0 0 0 1.5px rgba(96, 68, 232, 0.14);
+    }
+    .row { display: grid; grid-template-columns: 1fr auto; gap: 3px 14px; break-inside: avoid; }
+    .row + .row { margin-top: 8px; }
+    .row h3 {
+      margin: 0;
+      font-family: "CalSans", "Segoe UI", system-ui, sans-serif;
+      font-size: 11.2pt;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      color: var(--ink);
+    }
+    .row .when {
+      color: var(--muted);
+      font-family: "GeistMono", ui-monospace, Consolas, monospace;
+      font-size: 8.2pt;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      padding-top: 2px;
+    }
     .row .where { grid-column: 1 / -1; margin: 0; color: var(--soft); font-size: 9.4pt; }
-    .row ul { grid-column: 1 / -1; margin: 3px 0 0; padding-left: 15px; color: var(--soft); font-size: 9.4pt; }
+    .row ul { grid-column: 1 / -1; margin: 3px 0 0; padding-left: 15px; color: var(--soft); font-size: 9.3pt; line-height: 1.5; }
     .row li { margin: 2px 0; }
-    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 18px; }
+    .row li::marker { color: var(--violet); }
+
+    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; }
     .project { break-inside: avoid; }
-    .project h3 { margin: 0; font-size: 10pt; font-weight: 700; }
-    .project span { color: var(--muted); font-size: 8.6pt; }
-    .project p { margin: 2px 0 0; color: var(--soft); font-size: 9.2pt; line-height: 1.45; }
-    .skill-lines { display: grid; gap: 4px; font-size: 9.6pt; color: var(--soft); }
-    .skill-lines b { color: var(--ink); }
+    .project h3 {
+      margin: 0;
+      font-family: "CalSans", "Segoe UI", system-ui, sans-serif;
+      font-size: 10.6pt;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .project h3 span {
+      color: var(--muted);
+      font-family: "GeistMono", ui-monospace, Consolas, monospace;
+      font-size: 8pt;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+    .project p { margin: 2px 0 0; color: var(--soft); font-size: 9.2pt; line-height: 1.47; }
+
+    .skill-lines { display: grid; gap: 4px; font-size: 9.5pt; line-height: 1.5; color: var(--soft); }
+    .skill-lines b {
+      color: var(--ink);
+      font-family: "GeistMono", ui-monospace, Consolas, monospace;
+      font-size: 8.3pt;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
   </style>
 </head>
 <body>
   <div class="screen-bar">
-    <span>Résumé preview. Use the button to download the PDF, or print to PDF from your browser.</span>
-    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+    <span><b>ananya.dev</b> · Résumé preview. Download below or print to PDF from your browser.</span>
+    <button type="button" onclick="window.print()">Save as PDF</button>
   </div>
 
   <main class="page">
@@ -129,9 +278,9 @@
     <section>
       <h2>Skills</h2>
       <div class="skill-lines">
-        <span><b>Design:</b> Figma, wireframing, Adobe Illustrator, Adobe Photoshop, InDesign</span>
-        <span><b>Research:</b> User interviews, prototyping, usability testing, journey mapping, surveys</span>
-        <span><b>Making:</b> Design systems, After Effects (learning), HTML and CSS basics, risograph, photography</span>
+        <span><b>Design</b> &nbsp;Figma, wireframing, Adobe Illustrator, Adobe Photoshop, InDesign</span>
+        <span><b>Research</b> &nbsp;User interviews, prototyping, usability testing, journey mapping, surveys</span>
+        <span><b>Making</b> &nbsp;Design systems, After Effects (learning), HTML and CSS basics, risograph, photography</span>
       </div>
     </section>
 
