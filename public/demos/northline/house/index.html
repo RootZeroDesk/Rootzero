@@ -3,56 +3,69 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aster House ? Northline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="house.css">
 </head>
 <body>
 <header class="top">
   <a class="brand" href="#top"><svg viewBox="0 0 40 40" width="28" aria-hidden="true"><path fill="currentColor" d="M2 38V10l6-6v28zm10 0V4l16 17V8l6-6v34L18 19v13z"/></svg>Northline</a>
   <span>Aster House / Bengaluru</span>
-  <a class="cta" href="/services#website-demos">All demos ?</a>
+  <a class="cta" href="/contact">Enquire ?</a>
 </header>
 <main id="top">
   <section class="intro">
-    <p>Scroll through the house</p>
+    <p class="eyebrow">Scroll through the house</p>
     <h1>A home drawn<br><em>around light.</em></h1>
-    <p class="lede">A family of four in Bengaluru. Six rooms, one continuous plan. Move through the drawing and the finished spaces reveal themselves.</p>
+    <p class="lede">A family of four in Bengaluru. Six rooms, one continuous plan. Scroll to move through the house and watch each room turn from drawing to lived-in space.</p>
+    <div class="hint" aria-hidden="true"><span></span>Scroll to enter</div>
   </section>
+
   <div class="tour" id="tour">
     <div class="sticky">
-      <svg class="plan" viewBox="0 0 1200 700" aria-label="House floor plan">
-        <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#8a7a63" stroke-width=".6"/></pattern></defs>
-        <rect x="60" y="80" width="1080" height="540" fill="url(#grid)" stroke="#6b5b47" stroke-width="3"/>
-        <g fill="none" stroke="#6b5b47" stroke-width="2.5">
-          <path d="M300 80V320M300 430V620M560 80V260M560 360V620M860 80V620M300 320H560M300 430H560M560 320H860M60 320H300M860 320H1140"/>
-          <path d="M315 330h55M385 330h40M575 330h55M645 330h40M875 330h55M945 330h40" stroke-width="1.2" stroke-dasharray="5 4"/>
-        </g>
-        <g font-family='Georgia,serif' font-size="20" fill="#6b5b47">
-          <text x="95" y="130">ENTRY</text><text x="335" y="130">LIVING</text><text x="595" y="130">DINING</text><text x="895" y="130">KITCHEN</text>
-          <text x="335" y="470">BEDROOM</text><text x="895" y="470">GARDEN BATH</text>
-        </g>
-        <g id="rooms">
-          <rect data-room="0" x="62" y="82" width="236" height="236"/>
-          <rect data-room="1" x="302" y="82" width="256" height="236"/>
-          <rect data-room="2" x="562" y="82" width="296" height="236"/>
-          <rect data-room="3" x="862" y="82" width="276" height="236"/>
-          <rect data-room="4" x="302" y="322" width="556" height="296"/>
-          <rect data-room="5" x="862" y="322" width="276" height="296"/>
-        </g>
-        <path id="route" d="M180 200H430V200H710V200H1000V470H580V470H1000" fill="none" stroke="#a64024" stroke-width="3" stroke-dasharray="8 8"/>
-        <circle id="dot" r="9" fill="#a64024"/>
-      </svg>
+      <div class="planWrap">
+        <div class="planHead"><span>Floor plan</span><span id="roomName">Entry</span></div>
+        <svg class="plan" viewBox="0 0 1200 700" aria-label="House floor plan">
+          <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#8a7a63" stroke-width=".7"/></pattern></defs>
+          <rect x="60" y="80" width="1080" height="540" fill="url(#grid)" stroke="#6b5b47" stroke-width="3"/>
+          <g fill="none" stroke="#6b5b47" stroke-width="2.5">
+            <path d="M300 80V320M300 430V620M560 80V260M560 360V620M860 80V620M300 320H560M300 430H560M560 320H860M60 320H300M860 320H1140"/>
+            <path d="M315 330h55M385 330h40M575 330h55M645 330h40M875 330h55M945 330h40" stroke-width="1.2" stroke-dasharray="5 4"/>
+          </g>
+          <g class="labels" font-family='Manrope,sans-serif' font-size="18" fill="#6b5b47" letter-spacing="2">
+            <text x="95" y="130">ENTRY</text><text x="335" y="130">LIVING</text><text x="595" y="130">DINING</text><text x="895" y="130">KITCHEN</text>
+            <text x="335" y="470">BEDROOM</text><text x="895" y="470">GARDEN BATH</text>
+          </g>
+          <g id="rooms">
+            <rect data-room="0" x="62" y="82" width="236" height="236"/>
+            <rect data-room="1" x="302" y="82" width="256" height="236"/>
+            <rect data-room="2" x="562" y="82" width="296" height="236"/>
+            <rect data-room="3" x="862" y="82" width="276" height="236"/>
+            <rect data-room="4" x="302" y="322" width="556" height="296"/>
+            <rect data-room="5" x="862" y="322" width="276" height="296"/>
+          </g>
+          <path id="route" d="M180 200H430V200H710V200H1000V470H580V470H1000" fill="none" stroke="#a64024" stroke-width="3" stroke-dasharray="8 8"/>
+          <g id="walker"><circle r="16" fill="#a6402422" stroke="#a64024"/><circle r="6" fill="#a64024"/></g>
+        </svg>
+        <div class="steps" id="steps"></div>
+      </div>
+
       <figure class="scene">
         <img id="photo" src="entry.webp" alt="Entry hall">
         <img id="sketch" src="entry-plan.webp" alt="" aria-hidden="true">
+        <div class="veil"></div>
         <figcaption>
-          <span id="count">01 / 06</span>
+          <span id="count" class="eyebrow">01 / 06</span>
           <h2 id="title">The entry</h2>
           <p id="note">A low bench, a clay wall, and a view straight through to the living room. Shoes off, shoulders down.</p>
           <p id="mat" class="mat">Limewash, teak, terrazzo</p>
         </figcaption>
+        <div class="progress"><div id="bar"></div></div>
       </figure>
     </div>
   </div>
+
   <section class="end">
     <p class="eyebrow">The full picture</p>
     <h2>Every room<br><em>considered.</em></h2>
