@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 const ROOT = "/services#website-demos";
+const Northline = lazy(() => import("./Northline"));
 
 function DemoBar({ tier, price }) {
   return <div className="sample-banner"><span>ROOT ZERO DEMO / {tier} · {price} · FICTIONAL SAMPLE</span><Link to={ROOT}>← All website demos</Link></div>;
@@ -62,36 +63,6 @@ function Creator() {
   </div>;
 }
 
-const SPACES = [
-  { name: "Aster House", type: "Residential", area: "A light-filled family home", color: "sand" },
-  { name: "Field Notes", type: "Commercial", area: "A new kind of workspace", color: "olive" },
-  { name: "The Courtyard", type: "Residential", area: "Quiet city living", color: "clay" },
-  { name: "Atelier No. 4", type: "Commercial", area: "A studio built for making", color: "stone" },
-];
-
-function Brand() {
-  const [filter, setFilter] = useState("All");
-  const [service, setService] = useState("Residential design");
-  const visible = filter === "All" ? SPACES : SPACES.filter((space) => space.type === filter);
-  const submit = (event) => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    window.location.href = `mailto:studio@northline.example?subject=${encodeURIComponent(`Consultation · ${service}`)}&body=${encodeURIComponent(`Name: ${data.get("name")}\nEmail: ${data.get("email")}\nService: ${service}\nProject: ${data.get("message")}`)}`;
-  };
-  return <div className="sample-site sample-site--brand">
-    <DemoBar tier="Custom / Brand" price="₹5,999–₹8,999+" />
-    <header className="brand-nav"><a href="#top">NORTHLINE <span>INTERIOR STUDIO</span></a><nav aria-label="Business navigation"><a href="#services">Expertise</a><a href="#projects">Projects</a><a href="#studio">Studio</a><a href="#enquire">Enquire</a></nav></header>
-    <main id="top">
-      <section className="brand-hero"><div className="brand-hero__scene" aria-hidden="true"><div className="brand-hero__arch"><span></span></div><div className="brand-hero__plinth"></div><div className="brand-hero__orb"></div></div><div className="brand-hero__copy"><span>CONSIDERED INTERIORS / EST. 2018</span><h1>Space to<br /><em>feel at home.</em></h1><p>Thoughtful interiors for the places we live, work and gather. Designed around life, not the other way around.</p><a href="#projects">Explore our projects </a></div><div className="brand-hero__index">01 / SPACES WITH PURPOSE</div></section>
-      <section className="brand-intro" id="studio"><span>THE STUDIO / NORTHLINE</span><h2>Beautiful is only<br />the <em>beginning.</em></h2><p>We believe great spaces are felt before they're noticed. Our process brings together function, feeling and the details that make a place unmistakably yours.</p></section>
-      <section className="brand-services" id="services"><div className="brand-heading"><span>01 / EXPERTISE</span><h2>How we can help.</h2></div><div className="brand-service-grid"><article><span>01</span><h3>Residential</h3><p>Homes built around the way you actually live, from first plans to finishing touches.</p><a href="#enquire" onClick={() => setService("Residential design")}>Enquire about a home</a></article><article><span>02</span><h3>Commercial</h3><p>Workplaces and hospitality spaces with a clear point of view and room to grow.</p><a href="#enquire" onClick={() => setService("Commercial interiors")}>Discuss a space</a></article><article><span>03</span><h3>Consultation</h3><p>A fresh perspective and practical direction, even if you're not ready for a full redesign.</p><a href="#enquire" onClick={() => setService("Design consultation")}>Book a conversation</a></article></div></section>
-      <section className="brand-projects" id="projects"><div className="brand-heading"><span>02 / SELECTED SPACES</span><h2>Made to be lived in.</h2></div><div className="brand-filters" role="group" aria-label="Filter projects">{["All", "Residential", "Commercial"].map((option) => <button type="button" key={option} className={filter === option ? "is-active" : ""} aria-pressed={filter === option} onClick={() => setFilter(option)}>{option}</button>)}</div><div className="brand-project-grid">{visible.map((space) => <article key={space.name} className={`brand-project brand-project--${space.color}`}><div className="brand-project__art" aria-hidden="true"><i></i><b></b></div><div><span>{space.type}</span><h3>{space.name}</h3><p>{space.area}</p></div></article>)}</div></section>
-      <section className="brand-process"><span>03 / OUR PROCESS</span><h2>From first thought<br />to final detail.</h2><div><article><b>01 / DISCOVER</b><p>We listen, visit and understand what your space needs to become.</p></article><article><b>02 / DESIGN</b><p>We shape ideas into a practical, personal and considered direction.</p></article><article><b>03 / DELIVER</b><p>We coordinate the details and bring the vision into focus.</p></article></div></section>
-      <section className="brand-enquiry" id="enquire"><div><span>04 / START YOUR PROJECT</span><h2>Tell us what<br />you imagine.</h2><p>Share a few details and we'll take the conversation from there.</p></div><form onSubmit={submit}><label>Your name<input name="name" required autoComplete="name" /></label><label>Email address<input name="email" type="email" required autoComplete="email" /></label><label>I'm interested in<select value={service} onChange={(event) => setService(event.target.value)}><option>Residential design</option><option>Commercial interiors</option><option>Design consultation</option></select></label><label>Tell us about the space<textarea name="message" rows="4" required /></label><button type="submit">Open enquiry email</button><p>This sample opens an email draft; it does not send or store submissions. For a custom build with integrations, <Link to="/contact">ask Root Zero</Link></p></form></section>
-    </main><SampleFooter name="NORTHLINE" />
-  </div>;
-}
-
 export default function WebsiteDemo() {
   const { type } = useParams();
   useEffect(() => {
@@ -107,6 +78,6 @@ export default function WebsiteDemo() {
   if (type === "pro") return null;
   if (type === "starter") return <Starter />;
   if (type === "creator") return <Creator />;
-  if (type === "brand") return <Brand />;
+  if (type === "brand") return <Suspense fallback={null}><Northline /></Suspense>;
   return <div className="sample-missing"><p>That demo doesn't exist.</p><Link to={ROOT}>Browse website demos</Link></div>;
 }

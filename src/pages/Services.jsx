@@ -375,15 +375,13 @@ export default function Services() {
                   <strong className="website-demo-card__price">From ₹3,999</strong>
                   <p>Scroll through Ananya’s projects with animated particles, optional sound and five color themes.</p>
                 </a>
-                <a className="website-demo-card website-demo-card--business" href="/demos/brand" aria-label="Open Custom / Brand website demo">
-                  <div className="website-demo-card__preview">
-                    <span className="website-demo-card__nav">NORTHLINE <span>Services &nbsp; Studio</span></span>
-                    <strong>Better spaces.<br /><i>Better living.</i></strong>
-                    <span className="website-demo-card__motif">◒</span>
+                <a className="website-demo-card" href="/demos/brand" target="_blank" rel="noopener noreferrer" aria-label="Open Northline’s Custom / Brand website demo in a new tab">
+                  <div className="website-demo-card__preview website-demo-card__preview--shot">
+                    <img src="/demos/northline/preview.webp" width="960" height="600" loading="lazy" alt="Northline’s Aster House interior with a sliding sketch overlay" />
                   </div>
                   <span className="website-demo-card__meta">03 / Custom · Brand <b>Open demo</b></span>
                   <strong className="website-demo-card__price">From ₹5,999</strong>
-                  <p>A bespoke business presence with services, project filtering and a tailored enquiry flow.</p>
+                  <p>Compare sketches with finished rooms, save a mood board and build a project brief with Northline.</p>
                 </a>
               </div>
             </div>
