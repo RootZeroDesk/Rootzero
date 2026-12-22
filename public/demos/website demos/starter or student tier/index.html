@@ -3,6 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Vercel serves this folder at a slashless URL (trailingSlash: false), so relative
+       assets and links must resolve against the folder path explicitly. -->
+  <base id="siteBase" href="/demos/website%20demos/starter%20or%20student%20tier/" />
+  <script>
+    if (location.protocol === "file:") {
+      document.getElementById("siteBase").setAttribute("href", new URL("./", location.href).href);
+    }
+  </script>
   <title>Ananya Rao — Interaction design student</title>
   <meta name="description" content="A transmission from Ananya Rao, an interaction design student in Bengaluru. Calm interfaces, tidy systems and human brands." />
   <meta name="theme-color" content="#05050a" />
