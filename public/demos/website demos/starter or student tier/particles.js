@@ -27,6 +27,7 @@ function createParticleLayer(base) {
     precision highp float;
     attribute vec2 origin, destination;
     attribute vec4 seed;
+    uniform vec3 accent, previous, ripple;
     uniform vec2 viewport, cursor, centres, power;
     uniform float time, blend, wind, depth, opacity, ratio, registration, rowCount, spacing, lift, scan;
     varying vec4 light;
@@ -85,10 +86,14 @@ function createParticleLayer(base) {
       float coverage = 1.-smoothstep(keep*.82,keep,seed.x);
       float gain = mix(3.6,6.5, smoothstep(.12,.46,depth));
       intensity *= coverage * mix(1.,gain,travel*travel*travel);
-      vec3 tint = mix(vec3(.96,.96,1.),vec3(.53,.6,1.),smoothstep(.5,1.,seed.y));
-      tint = mix(tint,vec3(1.,.69,.48),step(.94,seed.w)*.64);
-      tint *= mix(vec3(1.),vec3(.87,.91,1.12),blur);
-      tint = mix(tint,vec3(.47,.33,1.),fold);
+      vec2 ray = p-ripple.xy;
+      float d = length(ray)-ripple.z;
+      float front = 1.-smoothstep(0.,95.,abs(d));
+      vec3 hue = mix(accent,previous,smoothstep(-65.,65.,d));
+      p += ray/max(1.,length(ray))*front*(4.+seed.w*13.);
+      vec3 tint = mix(vec3(.98),hue,.20+.8*smoothstep(.34,1.,seed.y));
+      tint = mix(tint,hue,max(max(fold,.55*blur),front));
+      intensity *= 1.+front*1.6;
       intensity *= 1.-.94*fold;
       light = vec4(tint, intensity);
       gl_PointSize = diameter*ratio*(1.+.55*blur);
@@ -165,8 +170,16 @@ function createParticleLayer(base) {
         Float32Array.from({ length: count * 4 }, () => Math.random()),
       );
     },
-    clear(t, x, y) {
+    clear(t, x, y, theme, wave) {
       gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform3fv(uniforms.accent, theme.rgb);
+      gl.uniform3fv(uniforms.previous, (wave?.previous || theme).rgb);
+      gl.uniform3f(
+        uniforms.ripple,
+        (wave?.x || 0) - innerWidth / 2,
+        (wave?.y || 0) - innerHeight / 2,
+        wave?.radius ?? -200,
+      );
       gl.uniform1f(uniforms.time, t);
       gl.uniform2f(uniforms.cursor, x, y);
     },

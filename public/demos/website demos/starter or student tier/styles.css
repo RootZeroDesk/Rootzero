@@ -29,10 +29,30 @@ html {
 ::-webkit-scrollbar {
   display: none;
 }
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #67e8f9;
+}
+@property --space {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #030708;
+}
+html {
+  transition:
+    --accent 1.15s ease,
+    --space 1.25s ease;
+}
 body {
   margin: 0;
-  background: radial-gradient(ellipse at 54% 44%, #070810, #020304 75%) fixed;
-  color: #aaa9b2;
+  background: radial-gradient(
+      ellipse at 54% 44%,
+      color-mix(in srgb, var(--accent) 5%, var(--space)),
+      var(--space) 75%
+    )
+    fixed;
+  color: color-mix(in srgb, var(--accent) 15%, #acacb2);
   font:
     400 16px/1.53 Cal,
     sans-serif;
@@ -57,10 +77,10 @@ a:hover,
 button[aria-current],
 .active {
   color: white;
-  text-shadow: 0 0 10px #c3baffaa;
+  text-shadow: 0 0 10px var(--accent);
 }
 :focus-visible {
-  outline: 1px solid #b6a7ff;
+  outline: 1px solid var(--accent);
   outline-offset: 5px;
 }
 p,
@@ -221,7 +241,7 @@ ol {
   background: white;
   width: 5px;
   height: 5px;
-  box-shadow: 0 0 7px 2px #c6bcff;
+  box-shadow: 0 0 7px 2px var(--accent);
 }
 .hud--br,
 .hud--bl {
@@ -242,7 +262,7 @@ ol {
   color: #b5b4bd;
 }
 .key:hover {
-  border-color: #b7aaff80;
+  border-color: var(--accent);
 }
 .sound-btn:before {
   content: "";
@@ -250,7 +270,7 @@ ol {
   width: 30px;
   height: 7px;
   margin-right: 8px;
-  background: #aeacb8;
+  background: var(--accent);
   clip-path: polygon(
     0 40%,
     25% 30%,
@@ -307,7 +327,7 @@ ol {
   width: var(--progress);
   height: 1px;
   background: white;
-  box-shadow: 0 0 8px #cac3ff;
+  box-shadow: 0 0 8px var(--accent);
 }
 .stage {
   outline: 0;
@@ -387,7 +407,7 @@ ol {
 }
 .project-row:hover,
 .big-link:hover {
-  background: #9380ff0d;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
 }
 .project-main {
   flex: 1;
@@ -439,7 +459,7 @@ ol {
 .skill-col h3,
 .project-num,
 .big-link i {
-  color: #b6aaff;
+  color: var(--accent);
 }
 .skills-cols {
   display: grid;
@@ -453,7 +473,7 @@ ol {
   margin-bottom: 9px;
 }
 .active {
-  border-color: #c2b6ff;
+  border-color: var(--accent);
 }
 .big-link span:first-child {
   flex: 1;
@@ -602,19 +622,115 @@ ol {
     height: 4px;
     background: #f7f9ff;
     box-shadow:
-      0 0 5px 1px #e4e9ff,
-      0 0 14px 4px #b8c7ff66;
+      0 0 5px 1px var(--accent),
+      0 0 14px 4px color-mix(in srgb, var(--accent) 40%, transparent);
     border-radius: 50%;
     pointer-events: none;
     mix-blend-mode: screen;
   }
   body.over-link .cursor-grain {
-    background: #ac94ff;
-    box-shadow: 0 0 7px 2px #7954ff;
+    background: var(--accent);
+    box-shadow: 0 0 7px 2px var(--accent);
   }
   body.tracking,
   body.tracking :is(button, a) {
     cursor: none;
+  }
+}
+.gate-sub span,
+.hud-brand:hover,
+.panel a:hover {
+  color: var(--accent);
+}
+body > #themes {
+  position: fixed;
+  top: var(--y);
+  right: var(--x);
+  z-index: 5;
+}
+#themeToggle,
+#palette button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+#themeToggle {
+  min-height: 36px;
+  padding: 0 9px;
+  color: #c4c5cb;
+}
+#themes i {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 28%,
+    white,
+    var(--swatch, var(--accent)) 45%,
+    var(--space) 125%
+  );
+  box-shadow: 0 0 12px
+    color-mix(in srgb, var(--swatch, var(--accent)) 55%, transparent);
+}
+#themeToggle i {
+  outline: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
+  outline-offset: 3px;
+}
+#palette {
+  overscroll-behavior: contain;
+  position: fixed;
+  left: var(--x);
+  bottom: calc(var(--y) + 44px);
+  padding: 7px;
+  width: min(242px, 90vw);
+  max-height: calc(100dvh - 100px);
+  overflow: auto;
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  border-radius: 17px;
+  backdrop-filter: blur(22px);
+  background: color-mix(in srgb, var(--space) 88%, transparent);
+  box-shadow:
+    0 16px 55px #0009,
+    inset 0 1px 0 #ffffff12;
+  animation: openPalette 0.32s ease-out;
+}
+body > #themes #palette {
+  top: calc(var(--y) + 44px);
+  right: var(--x);
+  left: auto;
+  bottom: auto;
+}
+#palette button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 10px;
+  color: #d1d2d9;
+  font-size: 12px;
+}
+#palette button:hover,
+#palette button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--swatch) 10%, transparent);
+  color: var(--swatch);
+  text-shadow: none;
+}
+#palette button[aria-pressed="true"]:after {
+  content: "✓";
+  margin-left: auto;
+}
+@keyframes openPalette {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(5px);
+  }
+}
+@media (max-width: 440px) {
+  .hud #themeToggle span {
+    display: none;
+  }
+  .hud--bl {
+    gap: 7px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

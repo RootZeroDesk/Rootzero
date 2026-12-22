@@ -7,6 +7,104 @@
   const mix = (a, b, t) => a + (b - a) * t;
   const random = Math.random;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const themes = $("#themes"),
+    toggle = $("#themeToggle"),
+    palette = $("#palette");
+  const colors = [
+    ["Obsidian + Cyan", "#030708", "#67e8f9"],
+    ["Midnight + Lavender", "#080610", "#b69cff"],
+    ["Carbon + Amber", "#090704", "#ffb454"],
+    ["Black + Champagne", "#080807", "#e8d5ac"],
+    ["Deep Ocean + Mint", "#030b0d", "#5ef2c2"],
+  ].map(([name, space, accent]) => ({
+    name,
+    space,
+    accent,
+    rgb: accent
+      .slice(1)
+      .match(/../g)
+      .map((v) => parseInt(v, 16) / 255),
+  }));
+  const preference = "ananya.theme";
+  let theme, wave;
+  function choose(next) {
+    if (theme === next) return;
+    if (theme && !reduced) {
+      const box = toggle.querySelector("i").getBoundingClientRect();
+      const x = box.left + box.width / 2,
+        y = box.top + box.height / 2;
+      wave = {
+        x,
+        y,
+        previous: theme,
+        start: performance.now(),
+        reach:
+          Math.hypot(
+            Math.max(x, innerWidth - x),
+            Math.max(y, innerHeight - y),
+          ) + 180,
+      };
+    }
+    theme = next;
+    document.documentElement.style.setProperty("--accent", theme.accent);
+    document.documentElement.style.setProperty("--space", theme.space);
+    $('meta[name="theme-color"]').content = theme.space;
+    toggle.title = `Theme: ${theme.name}`;
+    toggle.setAttribute("aria-label", toggle.title);
+    colors.forEach((item, i) =>
+      palette.children[i].setAttribute("aria-pressed", String(item === theme)),
+    );
+  }
+  function menu(open) {
+    palette.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open)
+      palette
+        .querySelector('[aria-pressed="true"]')
+        .focus({ preventScroll: true });
+  }
+  colors.forEach((item) => {
+    const option = document.createElement("button");
+    option.style.setProperty("--swatch", item.accent);
+    option.append(document.createElement("i"), item.name);
+    option.onclick = () => {
+      choose(item);
+      try {
+        localStorage.setItem(preference, item.name);
+      } catch {}
+      menu(false);
+      toggle.focus({ preventScroll: true });
+      requestDraw();
+    };
+    palette.append(option);
+  });
+  let saved;
+  try {
+    saved = localStorage.getItem(preference);
+  } catch {}
+  choose(colors.find((c) => c.name === saved) || colors[0]);
+  themes.hidden = false;
+  toggle.onclick = () => menu(palette.hidden);
+  for (const event of ["pointerdown", "focusin"])
+    document.addEventListener(event, (e) => {
+      if (!themes.contains(e.target)) menu(false);
+    });
+  themes.onkeydown = (e) => {
+    if (palette.hidden) return;
+    e.stopPropagation();
+    if (e.key === "Escape") {
+      menu(false);
+      toggle.focus({ preventScroll: true });
+    }
+    if (e.key.startsWith("Arrow")) {
+      e.preventDefault();
+      const step = ["ArrowDown", "ArrowRight"].includes(e.key) ? 1 : -1;
+      const options = [...palette.children];
+      options[
+        (options.indexOf(e.target) + step + options.length) % options.length
+      ].focus();
+    }
+  };
   const canvas = $("#fieldCanvas"),
     ctx = canvas.getContext("2d");
   const mask = document.createElement("canvas");
@@ -120,7 +218,7 @@
         seed: random(),
         phase: angle,
         size: 0.65 + random() ** 3 * 1.65,
-        color: i % 10 < 7 ? "#eeeefe" : i % 10 < 9 ? "#959aff" : "#ffcfb9",
+        tinted: i % 10 >= 6,
       };
     });
     stars = Array.from({ length: Math.min(3200, (w * h) / 370) }, () => [
@@ -258,9 +356,34 @@
   }
 
   function atmosphere(t) {
-    gpu?.clear(t, mouseX - w / 2, mouseY - h / 2);
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "#b1b4eb";
+    if (wave) {
+      const phase = clamp((performance.now() - wave.start) / 1550);
+      wave.radius = wave.reach * (1 - (1 - phase) ** 1.65);
+      if (phase === 1) wave = null;
+    }
+    gpu?.clear(t, mouseX - w / 2, mouseY - h / 2, theme, wave);
+    if (wave) {
+      const { x, y, radius: r } = wave;
+      const halo = ctx.createRadialGradient(x, y, 0, x, y, r + 150);
+      for (const [offset, alpha] of [
+        [-270, "00"],
+        [-65, "15"],
+        [-8, "32"],
+        [0, "50"],
+        [5, "28"],
+        [50, "0c"],
+        [150, "00"],
+      ]) {
+        halo.addColorStop(
+          clamp((r + offset) / (r + 150)),
+          theme.accent + alpha,
+        );
+      }
+      ctx.fillStyle = halo;
+      ctx.fillRect(0, 0, w, h);
+    }
+    ctx.fillStyle = theme.accent;
     for (const [x, y, z, a] of stars) {
       const depth = (z + position * 0.37) % 1;
       const magnification = 0.85 + depth ** 3 * 1.9;
@@ -268,14 +391,19 @@
       ctx.globalAlpha =
         ((0.03 + a * 0.18) * Math.min(1, depth * 10, (1 - depth) * 10)) /
         (size * 1.3);
+      const px =
+        w / 2 + (x - 0.5) * w * magnification + Math.sin(t * 0.2 + y * 30) * 10;
+      const py =
+        h / 2 + (((y * h + t * (2 + z * 7)) % h) - h / 2) * magnification;
+      if (wave) {
+        const d = Math.hypot(px - wave.x, py - wave.y) - wave.radius;
+        ctx.fillStyle = d > 0 ? wave.previous.accent : theme.accent;
+        ctx.globalAlpha = clamp(
+          ctx.globalAlpha + a * a * smooth(1 - Math.abs(d) / 100),
+        );
+      }
       ctx.beginPath();
-      ctx.arc(
-        w / 2 + (x - 0.5) * w * magnification + Math.sin(t * 0.2 + y * 30) * 10,
-        h / 2 + (((y * h + t * (2 + z * 7)) % h) - h / 2) * magnification,
-        size,
-        0,
-        Math.PI * 2,
-      );
+      ctx.arc(px, py, size, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.globalAlpha = 1;
@@ -374,7 +502,12 @@
         Math.abs(depth) * 19;
       const focus = smooth(Math.abs(depth) / 0.24);
       if (p.seed > 1 - focus * 0.8) continue;
-      ctx.fillStyle = fold > 0.5 ? "#9f8aff" : p.color;
+      const outside =
+        wave && (x - wave.x) ** 2 + (y - wave.y) ** 2 > wave.radius ** 2;
+      ctx.fillStyle =
+        fold > 0.5 || p.tinted
+          ? (outside ? wave.previous : theme).accent
+          : "#f5f5fa";
       ctx.globalAlpha = clamp(
         (density *
           (0.65 + 0.32 * Math.sin(p.phase + t)) *
@@ -754,6 +887,8 @@
       );
   }
   function live(index, formation = 2.2) {
+    menu(false);
+    $(".hud--bl").append(themes);
     mode = "live";
     if (!reduced && index === 0 && formation) {
       arrival = {
@@ -824,7 +959,7 @@
   addEventListener(
     "wheel",
     (e) => {
-      if (e.ctrlKey) return;
+      if (e.ctrlKey || themes.contains(e.target)) return;
       if (mode !== "live") {
         live(0);
         if (e.cancelable) e.preventDefault();
@@ -844,7 +979,7 @@
   addEventListener(
     "touchstart",
     (e) => {
-      press = e.touches[0];
+      press = themes.contains(e.target) ? null : e.touches[0];
     },
     { passive: true },
   );
