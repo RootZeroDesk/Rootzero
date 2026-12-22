@@ -31,7 +31,7 @@ html {
 }
 body {
   margin: 0;
-  background: radial-gradient(ellipse at 54% 44%, #0c0b16, #050507 70%) fixed;
+  background: radial-gradient(ellipse at 54% 44%, #070810, #020304 75%) fixed;
   color: #aaa9b2;
   font:
     400 16px/1.53 Cal,
@@ -593,33 +593,27 @@ ol {
   }
 }
 @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  body:hover:after {
-    content: "";
+  .cursor-grain {
     position: fixed;
     z-index: 12;
-    top: -3px;
-    left: -3px;
-    width: 6px;
-    height: 6px;
-    transform: var(--pointer, translate(-50px, -50px));
-    background: #e0dcff;
-    box-shadow: 0 0 10px 3px #a893ff;
+    top: -2px;
+    left: -2px;
+    width: 4px;
+    height: 4px;
+    background: #f7f9ff;
+    box-shadow:
+      0 0 5px 1px #e4e9ff,
+      0 0 14px 4px #b8c7ff66;
     border-radius: 50%;
     pointer-events: none;
+    mix-blend-mode: screen;
   }
-  body.over-link:hover:after {
-    width: 26px;
-    height: 26px;
-    top: -13px;
-    left: -13px;
-    border: 2px dotted #9774ff;
-    background: transparent;
-    box-shadow:
-      0 0 14px #8151ff,
-      inset 0 0 9px #8151ff;
+  body.over-link .cursor-grain {
+    background: #ac94ff;
+    box-shadow: 0 0 7px 2px #7954ff;
   }
-  body[style*="--pointer"],
-  body[style*="--pointer"] :is(button, a) {
+  body.tracking,
+  body.tracking :is(button, a) {
     cursor: none;
   }
 }

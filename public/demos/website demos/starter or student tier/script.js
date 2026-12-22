@@ -11,6 +11,14 @@
     ctx = canvas.getContext("2d");
   const mask = document.createElement("canvas");
   const ink = mask.getContext("2d", { willReadFrequently: true });
+  let gpu;
+  if (!reduced) {
+    try {
+      gpu = createParticleLayer(canvas);
+    } catch (error) {
+      console.warn("Using Canvas particles", error);
+    }
+  }
   const sections = all(".station");
   const names = sections.map((s) => s.dataset.station);
   const frequencies = [
@@ -47,7 +55,7 @@
   const end = scenes.length - 1;
   let w,
     h,
-    step,
+    stops,
     count,
     points,
     stars,
@@ -57,26 +65,49 @@
     start = performance.now();
   let last = 0,
     frame = 0,
-    settle,
+    shortcut,
     press,
     mouseX = -500,
     mouseY = -500;
   const cache = new Map();
   const gridIndex = first("skills");
+  const offsets = [0, -0.12, 0.12, -0.06, 0.09];
+  const bio = $(".home-intro");
+  const introTiming = [
+    // formation, hold, dissolution, pause (seconds)
+    [3, 1.6, 2.2, 0],
+    [2.4, 2.2, 2.2, 0],
+    [2.4, 1.6, 2.2, 0.7],
+    [2.4, 2, 2.2, 0],
+  ];
+  let revealDuration = 0;
+  function scrollPosition() {
+    const next = stops.findIndex((y) => y > scrollY);
+    if (next < 0) return end;
+    if (!next) return 0;
+    return (
+      next - 1 + (scrollY - stops[next - 1]) / (stops[next] - stops[next - 1])
+    );
+  }
   history.scrollRestoration = "manual";
   $("#app").hidden = true;
 
   function layout() {
     w = innerWidth;
     h = innerHeight;
-    step = Math.round(Math.min(850, Math.max(360, h * 0.82)));
-    $("#scrollTrack").style.height = `${h + step * end}px`;
+    const touch = matchMedia("(pointer: coarse)").matches;
+    const step = touch ? 523 : 1045;
+    stops = [0];
+    for (let i = 0; i < end; i++)
+      stops.push(stops[i] + (i === gridIndex ? (touch ? 900 : 2400) : step));
+    $("#scrollTrack").style.height = `${h + stops[end]}px`;
     const ratio = Math.min(devicePixelRatio, 1.6);
     canvas.width = Math.round(w * ratio);
     canvas.height = Math.round(h * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    count = w < 760 ? 8500 : 20500;
-    points = Array.from({ length: count }, (_, i) => {
+    count = gpu ? (w < 768 ? 22000 : 52000) : w < 760 ? 8500 : 20500;
+    gpu?.reset(w, h, count);
+    points = Array.from({ length: gpu ? 0 : count }, (_, i) => {
       const angle = random() * Math.PI * 2;
       const r = random() ** 2;
       return {
@@ -96,10 +127,38 @@
     ]);
     cache.clear();
     if (mode === "live") {
-      scrollTo(0, Math.round(position * step));
+      const i = Math.floor(position);
+      scrollTo(0, mix(stops[i], stops[Math.min(end, i + 1)], position - i));
       show(Math.round(position), true);
     }
     requestDraw();
+  }
+
+  // Use the actual line breaks of the selectable bio for the particle reveal.
+  function rasterBio() {
+    mask.width = w;
+    mask.height = h;
+    const transform = bio.style.transform;
+    bio.style.transform = "translate(-50%,-50%)";
+    ink.textAlign = "left";
+    ink.textBaseline = "middle";
+    ink.fillStyle = "white";
+    const range = document.createRange();
+    for (const paragraph of bio.querySelectorAll("p")) {
+      const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        const style = getComputedStyle(node.parentElement);
+        ink.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        for (const match of node.data.matchAll(/\S+/g)) {
+          range.setStart(node, match.index);
+          range.setEnd(node, match.index + match[0].length);
+          const box = range.getBoundingClientRect();
+          ink.fillText(match[0], box.left, box.top + box.height / 2);
+        }
+      }
+    }
+    bio.style.transform = transform;
   }
 
   // Rasterize each target once. A stable index connects each particle to
@@ -117,6 +176,12 @@
         ? "One must learn how\nto use the grid; it is\nan art that requires\npractice."
         : scene.text;
     const project = scene?.station === 1 && scene.beat > 0;
+    const skill = scene?.station === 3 && scene.beat > 1;
+    const offset = project
+      ? offsets[scene.beat]
+      : skill
+        ? offsets[scene.beat - 1]
+        : 0;
     const center = opening
       ? key === -1
         ? w < 760
@@ -134,7 +199,7 @@
       h * (key === -1 ? 0.16 : grid ? 0.08 : opening ? 0.19 : 0.145),
       (w * (w < 760 ? 0.85 : 0.78) * 100) /
         Math.max(1, ...lines.map((l) => ink.measureText(l).width)),
-      project ? w * 0.16 : 220,
+      project ? Math.min(150, w * (w < 768 ? 0.16 : 0.1)) : 220,
     );
     mask.width = Math.ceil(w);
     mask.height = Math.ceil(fs * (lines.length + 0.55));
@@ -149,22 +214,39 @@
         mask.height / 2 + (i - (lines.length - 1) / 2) * fs * 1.22,
       ),
     );
+    if (key === 0) {
+      // A direct return from another station may need the hidden bio as
+      // a destination before it becomes the visible panel.
+      const section = sections[0];
+      const wasCurrent = section.classList.contains("is-current");
+      const wasVisible = bio.classList.contains("is-on");
+      section.classList.add("is-current");
+      bio.classList.add("is-on");
+      rasterBio();
+      section.classList.toggle("is-current", wasCurrent);
+      bio.classList.toggle("is-on", wasVisible);
+    }
     const pixels = ink.getImageData(0, 0, mask.width, mask.height).data;
     const valid = [];
     for (let i = 3; i < pixels.length; i += 4)
       if (pixels[i] > 100) valid.push((i - 3) / 4);
-    const xs = new Float32Array(count),
-      ys = new Float32Array(count);
+    const coords = new Float32Array(count * 2);
     for (let i = 0; i < count; i++) {
       const pixel = valid[Math.floor(random() * valid.length)] || 0;
-      xs[i] = (pixel % mask.width) + random() - mask.width / 2;
-      ys[i] = Math.floor(pixel / mask.width) + random() - mask.height / 2;
+      coords[i * 2] =
+        (pixel % mask.width) +
+        random() -
+        mask.width / 2 +
+        offset * w * (w < 768 ? 0.68 : 1);
+      coords[i * 2 + 1] =
+        Math.floor(pixel / mask.width) + random() - mask.height / 2;
     }
     const result = {
-      xs,
-      ys,
-      cy: center * h,
-      strength: clamp((valid.length / count) * 0.54) + 0.09,
+      coords,
+      cy: key === 0 ? h / 2 : center * h,
+      strength: gpu
+        ? Math.min(1.42, 0.15 + (valid.length / count) * 1.5)
+        : clamp((valid.length / count) * 0.54) + 0.09,
       fs,
     };
     cache.set(key, result);
@@ -172,16 +254,20 @@
   }
 
   function atmosphere(t) {
+    gpu?.clear(t, mouseX - w / 2, mouseY - h / 2);
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = "#b1b4eb";
     for (const [x, y, z, a] of stars) {
-      const depth = (z + position * 0.135) % 1;
+      const depth = (z + position * 0.37) % 1;
+      const magnification = 0.85 + depth ** 3 * 1.9;
       const size = 0.55 + depth ** 4 * 4;
-      ctx.globalAlpha = (0.03 + a * 0.18) / (size * 1.3);
+      ctx.globalAlpha =
+        ((0.03 + a * 0.18) * Math.min(1, depth * 10, (1 - depth) * 10)) /
+        (size * 1.3);
       ctx.beginPath();
       ctx.arc(
-        (x * w + Math.sin(t * 0.2 + y * 30) * 10 + w) % w,
-        (y * h + t * (2 + depth * 7)) % h,
+        w / 2 + (x - 0.5) * w * magnification + Math.sin(t * 0.2 + y * 30) * 10,
+        h / 2 + (((y * h + t * (2 + z * 7)) % h) - h / 2) * magnification,
         size,
         0,
         Math.PI * 2,
@@ -191,11 +277,34 @@
     ctx.globalAlpha = 1;
   }
 
-  function paint(from, to, progress, t, scatter = 0, registration = 1) {
+  function paint(
+    from,
+    to,
+    progress,
+    t,
+    scatter = 0,
+    registration = 1,
+    depth = 0,
+    opacity = 1,
+  ) {
+    if (opacity < 0.001) return;
     const a = target(from),
       b = target(to);
-    const travel = from !== to && from >= 0;
-    const wave = Math.sin(Math.PI * progress);
+    // Move elevated headings into the centre of the tunnel as their
+    // supporting copy fades, keeping passing letters away from the HUD.
+    const lift = smooth((Math.abs(depth) - 0.08) / 0.32);
+    if (gpu)
+      return gpu.draw(a, b, {
+        blend: progress,
+        wind: scatter,
+        registration,
+        depth,
+        opacity,
+        lift,
+        spacing: a.fs * 1.22,
+        rowCount: w < 760 ? 4 : 3,
+      });
+    const zoom = 1 / Math.max(0.13, 1 - depth);
     const spread = Math.min(w, h) * 0.52;
     const density = mix(a.strength, b.strength, progress);
     ctx.globalCompositeOperation = "lighter";
@@ -204,24 +313,30 @@
       const f =
         progress === 0 || progress === 1
           ? progress
-          : smooth(progress * 1.36 - p.seed * 0.36);
-      const flight = Math.sin(Math.PI * f);
-      const zoom = travel ? 1 + flight * (1 - f) * 1.35 : 1;
-      const dx = mix(a.xs[i], b.xs[i], f),
-        dy = mix(a.ys[i], b.ys[i], f);
+          : smooth(progress * 1.6 - p.seed * 0.6);
+      const dx = mix(a.coords[2 * i], b.coords[2 * i], f),
+        dy = mix(a.coords[2 * i + 1], b.coords[2 * i + 1], f);
       const row =
         registration < 1
           ? Math.round(dy / a.fs / 1.22 + (w < 760 ? 1.5 : 1))
           : 0;
+      const order = (row + dx / w + 0.5) / (w < 760 ? 4 : 3);
       const loose =
-        registration < 1 &&
-        (row + dx / w + 0.5) / (w < 760 ? 4 : 3) > registration &&
-        p.seed > 0.13;
-      const drift = loose ? 1 : Math.max(scatter, flight);
+        registration < 1 && p.seed > 0.13
+          ? smooth((order - registration + 0.01) / 0.09)
+          : 0;
+      const drift = Math.max(
+        loose,
+        smooth(
+          scatter * 1.8 - 0.8 * (0.5 + (dx / w) * 0.62 + (p.seed - 0.5) * 0.35),
+        ),
+      );
       const curl = drift ? Math.sin(dx * 0.006 + t * 0.43 + p.y * 2) : 0;
       let x = w / 2 + dx * zoom + drift * spread * (p.x + 0.38 * curl);
       let y =
-        mix(a.cy, b.cy, f) + dy * zoom + drift * spread * (p.y - 0.52 * curl);
+        h / 2 +
+        (mix(mix(a.cy, b.cy, f), h * 0.46, lift) - h / 2 + dy) * zoom +
+        drift * spread * (p.y - 0.52 * curl);
       if (!reduced) {
         x += Math.sin(t + p.phase) * 0.65;
         y += Math.cos(t * 0.7 + p.phase) * 0.65;
@@ -234,15 +349,22 @@
           }
         }
       }
-      const size = p.size + drift * (2 + p.seed * 4);
+      const size =
+        p.size * Math.min(2, zoom) +
+        drift * (2 + p.seed * 4) +
+        Math.abs(depth) * 19;
+      const focus = smooth(Math.abs(depth) / 0.24);
+      if (p.seed > 1 - focus * 0.8) continue;
       ctx.fillStyle = p.color;
       ctx.globalAlpha = clamp(
         (density *
           (0.65 + 0.32 * Math.sin(p.phase + t)) *
-          (loose ? 0.035 : 1)) /
-          (1 + drift * drift * 16 + wave * 2),
+          mix(1, 0.035, loose) *
+          opacity *
+          mix(1, depth > 0 ? 5 : 0.7, focus)) /
+          (1 + drift * drift * 16 + depth * depth * 85),
       );
-      if (drift > 0.1 && !loose && p.seed > 0.72) {
+      if (Math.abs(depth) > 0.08 || (drift > 0.1 && !loose && p.seed > 0.72)) {
         ctx.beginPath();
         ctx.arc(x, y, size * 0.53, 0, Math.PI * 2);
         ctx.fill();
@@ -255,65 +377,147 @@
   function requestDraw() {
     if (!frame) frame = requestAnimationFrame(draw);
   }
+  function playIntro(elapsed, t) {
+    // Release the gate, let the cloud drift, then assemble each phrase.
+    if (elapsed < 3) return paint(-1, -1, 0, t, smooth(elapsed / 1.2));
+    let local = elapsed - 3;
+    for (const [index, [form, hold, release, pause]] of introTiming.entries()) {
+      const length = form + hold + release + pause;
+      if (local < length) {
+        const progress = clamp(local / form);
+        const gust =
+          local < form
+            ? 1 - smooth(progress)
+            : smooth((local - form - hold) / release);
+        return paint(-1 - index, -2 - index, progress, t, gust);
+      }
+      local -= length;
+    }
+    live(0, 2.8);
+  }
+
+  function revealBio(elapsed, t) {
+    const formation = clamp(elapsed / revealDuration);
+    const release = smooth((elapsed - revealDuration - 0.4) / 1.8);
+    const fade = smooth((elapsed - revealDuration - 0.3) / 0.8);
+    bio.style.opacity = fade;
+    bio.style.pointerEvents = fade > 0.5 ? "auto" : "none";
+    paint(0, 0, 0, t, 1 - smooth(formation) + release, 1, 0, 1 - 0.75 * fade);
+    $(".scroll-cue").style.opacity = fade;
+    if (release === 1) revealDuration = 0;
+  }
+
+  function renderTravel(t) {
+    const skills = gridIndex;
+    const registration = clamp(position - skills);
+    const inGrid = position >= skills && position <= skills + 1;
+    const active =
+      inGrid && registration < 0.995 ? skills : Math.round(position);
+    show(active);
+    const section = sections[scenes[active].station];
+    const separation = Math.abs(position - active);
+    section.style.opacity =
+      reduced || inGrid ? 1 : 1 - smooth((separation - 0.16) / 0.24);
+    section.inert = !reduced && !inGrid && separation > 0.39;
+    if (reduced) {
+      if (active) paint(active, active, 0, t);
+      return;
+    }
+    if (active === skills || active === skills + 1) {
+      $("#registered").textContent =
+        `registered ${Math.round(registration * 100)}%`;
+      $("#meter").style.setProperty("--progress", `${registration * 100}%`);
+    }
+    if (!active) {
+      const fade = 1 - smooth(position / 0.46);
+      bio.style.transform = `translate(-50%,-50%) scale(${1 / (1 - position)})`;
+      bio.style.filter = `blur(${position * 28}px)`;
+      bio.style.opacity = fade;
+      bio.style.pointerEvents = fade > 0.5 ? "auto" : "none";
+      $(".scroll-cue").style.opacity = fade;
+    } else $(".scroll-cue").style.opacity = 1;
+
+    // Adjacent words occupy different focal planes. The camera passes
+    // through the front one while the next comes into focus behind it.
+    const near = Math.floor(position);
+    if (inGrid) return paint(skills, skills, 0, t, 0, registration);
+    for (let key = Math.min(end, near + 1); key >= Math.max(1, near); key--) {
+      const distance = position - key;
+      const depth = distance * (distance > 0 ? 0.98 : 0.91);
+      const visibility =
+        distance > 0
+          ? 1 - smooth((distance - 0.32) / 0.5)
+          : smooth((distance + 1) / 0.78);
+      paint(key, key, 0, t, 0, key === skills ? 0 : 1, depth, visibility);
+    }
+  }
+
+  function renderShortcut(now, t) {
+    const { from, to, began } = shortcut;
+    const elapsed = (now - began) / 1000;
+    const leaving = elapsed < 1;
+    const progress = clamp((elapsed - 1) / 2.4);
+    const key = leaving ? from : to;
+    position = key;
+    show(key);
+    const section = sections[scenes[key].station];
+    section.inert = false;
+    section.style.opacity = leaving
+      ? 1 - smooth(elapsed / 0.75)
+      : smooth((progress - 0.52) / 0.48);
+    if (!key) {
+      bio.style.transform = "translate(-50%,-50%)";
+      bio.style.filter = "none";
+      bio.style.opacity = 1;
+      bio.style.pointerEvents = "auto";
+    }
+    if (key === gridIndex || key === gridIndex + 1) {
+      const percent = key === gridIndex ? "0%" : "100%";
+      $("#registered").textContent = `registered ${percent}`;
+      $("#meter").style.setProperty("--progress", percent);
+    }
+    $(".scroll-cue").style.opacity = section.style.opacity;
+    // Do not fly through unrelated stations on a navigation shortcut.
+    const gust = leaving ? smooth(elapsed) : 1 - smooth(progress);
+    paint(
+      from,
+      to,
+      progress,
+      t,
+      gust,
+      key === gridIndex ? 0 : 1,
+      0,
+      key ? 1 : gust,
+    );
+    if (progress === 1) shortcut = null;
+  }
+
   function draw(now) {
     frame = 0;
-    const dt = Math.min(100, now - last);
+    const dt = Math.max(0, Math.min(100, now - last));
     last = now;
     const t = reduced ? 0 : now / 1000;
-    const elapsed = (now - start) / 1000;
+    const elapsed = Math.max(0, now - start) / 1000;
+    if (trail.length) drawTrail(dt, t);
     atmosphere(t);
     document.body.classList.add("drawn");
     if (mode === "gate") {
-      paint(-1, -1, 0, t, reduced ? 0 : (1 - smooth(elapsed / 2.3)) ** 2);
+      paint(-1, -1, 0, t, reduced ? 0 : 1 - smooth(elapsed / 2.8));
     } else if (mode === "intro") {
-      const phase = elapsed / 3.6;
-      const index = Math.floor(phase);
-      if (index >= intro.length - 1) live(0);
-      else paint(-index - 1, -index - 2, clamp((phase - index) * 1.45), t);
+      playIntro(elapsed, t);
+    } else if (shortcut) {
+      renderShortcut(now, t);
+    } else if (revealDuration && scrollY === 0) {
+      revealBio(elapsed, t);
     } else {
-      const destination = Math.min(end, Math.max(0, scrollY / step));
+      revealDuration = 0;
+      const destination = scrollPosition();
       position = reduced
         ? Math.round(destination)
-        : mix(position, destination, 1 - Math.exp(-dt / 115));
+        : mix(position, destination, 1 - Math.exp(-dt * 0.0032));
       if (Math.abs(position - destination) < 0.001 && !reduced)
         position = destination;
-      const i = Math.floor(position),
-        j = Math.min(i + 1, end),
-        part = position - i;
-      const active = Math.round(position);
-      show(active);
-      const amt = smooth((part - 0.09) / 0.82);
-      const skills = gridIndex;
-      const registration = reduced ? 1 : clamp(position - skills);
-      if (i === skills || active === skills) {
-        $("#registered").textContent =
-          `registered ${Math.round(registration * 100)}%`;
-        $("#meter").style.setProperty("--progress", `${registration * 100}%`);
-      }
-      if (i === 0) {
-        const cloud = 1 - amt;
-        const haze = reduced ? 0.1 : 1 - 0.9 * smooth((elapsed - 1.6) / 3);
-        canvas.style.opacity = String(mix(haze, 1, amt));
-        if (amt > 0 || haze > 0.1) paint(1, 1, 0, t, cloud);
-        else canvas.style.opacity = "1";
-      } else if (i === skills && !reduced) {
-        canvas.style.opacity = "1";
-        paint(i, i, 0, t, 0, registration);
-      } else {
-        canvas.style.opacity = "1";
-        paint(i, j, amt, t, 0, j === skills && !reduced ? 1 - amt : 1);
-      }
-      const fade = reduced
-        ? 1
-        : 1 - smooth((Math.abs(position - active) - 0.18) / 0.32);
-      const section = sections[scenes[active].station];
-      section.style.opacity = fade;
-      if (!active) {
-        const bio = $(".home-intro");
-        bio.style.transform = `translate(-50%,-50%) scale(${1 + position * 1.6})`;
-        bio.style.filter = `blur(${position * 20}px)`;
-        bio.style.opacity = reduced ? 1 : smooth(elapsed / 0.95);
-      }
+      renderTravel(t);
     }
     if (!reduced) requestDraw();
   }
@@ -376,13 +580,14 @@
         location.pathname + location.search + hash,
       );
   }
-  function live(index) {
+  function live(index, formation = 0) {
     mode = "live";
+    revealDuration = reduced ? 0 : formation;
     start = performance.now();
     $("#gate").hidden = $("#intro").hidden = $(".skip-link").hidden = true;
     $("#app").hidden = false;
     position = index;
-    scrollTo(0, index * step);
+    scrollTo(0, stops[index]);
     show(index, true);
     $("#stage").focus({ preventScroll: true });
     requestDraw();
@@ -396,39 +601,34 @@
     $("#intro").hidden = false;
     $("#skip").focus({ preventScroll: true });
   }
-  function jump(index) {
-    clearTimeout(settle);
+  function jump(index, transition = true) {
     index = Math.max(0, Math.min(end, index));
     if (mode !== "live") return live(index);
-    scrollTo({ top: step * index, behavior: reduced ? "instant" : "smooth" });
+    revealDuration = 0;
+    shortcut =
+      transition && !reduced && index !== current
+        ? { from: current, to: index, began: performance.now() }
+        : null;
+    if (!shortcut && Math.abs(index - position) > 1.5) position = index;
+    scrollTo({ top: stops[index], behavior: "instant" });
+    requestDraw();
   }
   function tune(direction) {
     const station = scenes[Math.max(0, current)].station;
     jump(first(names[(station + direction + names.length) % names.length]));
   }
   function advance(direction) {
-    jump(Math.round(scrollY / step) + direction);
+    jump(Math.round(scrollPosition()) + direction, false);
   }
-  let previous = 0;
   addEventListener(
     "scroll",
     () => {
       if (mode !== "live") return;
-      requestDraw();
-      clearTimeout(settle);
-      // Resolve partial words after a gesture, without interrupting touch drags.
-      const fraction = scrollY / step;
-      const delta = fraction - previous;
-      previous = fraction;
-      const rest = Math.round(fraction);
-      if (!press && Math.abs(fraction - rest) > 0.001) {
-        const forward = delta > 0 && fraction - rest > 0.085;
-        const backward = delta < 0 && rest - fraction > 0.085;
-        settle = setTimeout(
-          () => jump(rest + Number(forward) - Number(backward)),
-          340,
-        );
+      if (shortcut && Math.abs(scrollY - stops[shortcut.to]) > 1) {
+        position = shortcut.to;
+        shortcut = null;
       }
+      requestDraw();
     },
     { passive: true },
   );
@@ -452,7 +652,6 @@
   addEventListener(
     "touchstart",
     (e) => {
-      clearTimeout(settle);
       press = e.touches[0];
       if (mode !== "live" && !e.target.closest("button,a")) live(0);
     },
@@ -467,25 +666,59 @@
       press = null;
       if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5)
         tune(Math.sign(dx));
-      else if (Math.abs(dy) > 15) dispatchEvent(new Event("scroll"));
     },
     { passive: true },
   );
   addEventListener("touchcancel", () => {
     press = null;
   });
+  const trail = [];
+  let orbit = 0;
+  function drawTrail(dt, t) {
+    orbit = mix(
+      orbit,
+      Number(document.body.classList.contains("over-link")),
+      1 - Math.exp(-dt / 110),
+    );
+    trail.forEach((grain, i) => {
+      const phase = i * 2.4 + t;
+      const radius = i === 0 ? 0 : orbit * 15 + (1 - orbit) * 2.3;
+      const ease = i === 0 ? 1 : 1 - Math.exp(-dt / (24 + i * 7));
+      grain.x = mix(grain.x, mouseX + radius * Math.cos(phase), ease);
+      grain.y = mix(grain.y, mouseY + radius * Math.sin(phase), ease);
+      grain.el.style.transform = `translate3d(${grain.x}px,${grain.y}px,0) scale(${grain.size})`;
+    });
+  }
   addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse" || reduced) return;
+    if (
+      e.pointerType !== "mouse" ||
+      reduced ||
+      !matchMedia("(pointer:fine)").matches
+    )
+      return;
     mouseX = e.clientX;
     mouseY = e.clientY;
-    document.body.style.setProperty(
-      "--pointer",
-      `translate(${mouseX}px,${mouseY}px)`,
-    );
+    if (!trail.length) {
+      for (let i = 0; i < 20; i++) {
+        const el = document.createElement("span");
+        el.className = "cursor-grain";
+        el.style.opacity = i === 0 ? 1 : 0.55 - i * 0.025;
+        document.body.append(el);
+        trail.push({
+          x: mouseX,
+          y: mouseY,
+          el,
+          size: i === 0 ? 1 : 0.45 + random() * 0.55,
+        });
+      }
+      document.body.classList.add("tracking");
+    }
     document.body.classList.toggle("over-link", !!e.target.closest("button,a"));
   });
   document.documentElement.addEventListener("pointerleave", () => {
     mouseX = mouseY = -500;
+    for (const grain of trail.splice(0)) grain.el.remove();
+    document.body.classList.remove("tracking", "over-link");
   });
   addEventListener("keydown", (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -498,7 +731,7 @@
     }
     if (mode === "intro" && ["Escape", "Enter", " "].includes(e.key)) {
       e.preventDefault();
-      return live(0);
+      return live(0, 2);
     }
     const commands = {
       ArrowRight: () => tune(1),
@@ -523,14 +756,15 @@
     if (!el) return;
     e.preventDefault();
     if (el.dataset.nav) jump(first(el.dataset.nav));
-    else if (el.dataset.gotoBeat)
-      jump(first("work") + Number(el.dataset.gotoBeat));
-    else live(0);
+    else if (el.dataset.gotoBeat) {
+      const project = first("work") + Number(el.dataset.gotoBeat);
+      jump(project, Math.abs(current - project) > 1);
+    } else live(0);
   });
   $("#prev").onclick = () => tune(-1);
   $("#next").onclick = () => tune(1);
   $("#enterBtn").onclick = enter;
-  $("#skip").onclick = () => live(0);
+  $("#skip").onclick = () => live(0, 2);
   $("#soundEnter").onclick = () => {
     sound();
     enter();
