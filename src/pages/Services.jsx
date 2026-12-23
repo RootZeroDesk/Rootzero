@@ -375,13 +375,13 @@ export default function Services() {
                   <strong className="website-demo-card__price">From ₹3,999</strong>
                   <p>Scroll through Ananya’s projects with animated particles, optional sound and five color themes.</p>
                 </a>
-                <a className="website-demo-card" href="/demos/brand" target="_blank" rel="noopener noreferrer" aria-label="Open Northline’s Custom / Brand website demo in a new tab">
+                <a className="website-demo-card" href="/demos/aster-house" target="_blank" rel="noopener noreferrer" aria-label="Enter Aster House, Northline’s Custom / Brand website demo, in a new tab">
                   <div className="website-demo-card__preview website-demo-card__preview--shot">
-                    <img src="/demos/northline/preview.webp" width="960" height="600" loading="lazy" alt="Northline’s Aster House interior with a sliding sketch overlay" />
+                    <img src="/demos/northline/house/preview.webp" width="960" height="600" loading="lazy" alt="Aster House in 3D, viewed from above its entry garden" />
                   </div>
                   <span className="website-demo-card__meta">03 / Custom · Brand <b>Open demo</b></span>
                   <strong className="website-demo-card__price">From ₹5,999</strong>
-                  <p>Compare sketches with finished rooms, save a mood board and build a project brief with Northline.</p>
+                  <p>Walk through Aster House in 3D, then visit Northline’s studio to save rooms and build a project brief.</p>
                 </a>
               </div>
             </div>

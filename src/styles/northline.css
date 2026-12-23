@@ -742,3 +742,4 @@ html:has(.nl dialog[open]) {
     font-size: 20px;
   }
 }
+.nl-tour-link{display:inline-block;pointer-events:auto;background:#faf4e7;color:#382b20;padding:10px 16px;margin-bottom:12px;font-weight:700}

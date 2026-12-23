@@ -586,6 +586,7 @@ export default function Northline() {
                 {room.type} &nbsp; / &nbsp; {room.city}, India
               </small>
               <h1>{room.name}</h1>
+              {room.id === "aster" && <a className="nl-tour-link" href="/demos/aster-house">Walk through in 3D ↗</a>}
               <button onClick={() => open(room)}>
                 View project <span>↗</span>
               </button>

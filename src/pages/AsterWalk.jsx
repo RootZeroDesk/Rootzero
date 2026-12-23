@@ -1,0 +1,226 @@
+import { useEffect, useRef, useState } from "react";
+import "../styles/aster-walk.css";
+
+const guide = "/demos/northline/house/";
+const chapters = [
+  [
+    0,
+    "Exterior",
+    "Aster House",
+    "A single-storey courtyard home in Bengaluru. Follow the afternoon light from the street to the water garden.",
+    "Lime plaster / teak screens",
+    "entry",
+  ],
+  [
+    2,
+    "Threshold",
+    "Under the canopy",
+    "A deep timber canopy shades the south door. The entrance stays open to the living room beyond.",
+    "Sawn teak / clay render",
+    "entry",
+  ],
+  [
+    4,
+    "Living",
+    "A low horizon",
+    "The sofa sits below the framed prints. A low oak table leaves the sightline clear from the entrance.",
+    "Saddle leather / woven wool",
+    "living",
+  ],
+  [
+    6,
+    "Dining",
+    "Six at the table",
+    "Two pendants bring the light down to the tabletop. The chairs slip under the edge to keep the passage clear.",
+    "Oiled oak / brushed brass",
+    "dining",
+  ],
+  [
+    8,
+    "Kitchen",
+    "The working edge",
+    "A stone island faces the dining room. Ribbed oak breaks up its long front; open shelves keep everyday pieces within reach.",
+    "Limestone / fluted oak",
+    "kitchen",
+  ],
+  [
+    10,
+    "Bedroom",
+    "The quiet wing",
+    "A plaster partition screens the bed from the gallery. Bedside lamps cast light beneath the continuous timber headboard.",
+    "Walnut / linen / olive cotton",
+    "bedroom",
+  ],
+  [
+    12,
+    "Bath",
+    "Behind the screen",
+    "The bath sits in a deep niche off the bedroom gallery, with planting along its sheltered edge.",
+    "Honed stone / earthenware",
+    "garden",
+  ],
+  [
+    16,
+    "Court",
+    "Sky, framed",
+    "Step out beneath the slatted pergola. A narrow path crosses the shallow pool and ends at the trees.",
+    "Timber / still water",
+    "garden",
+  ],
+];
+const fraction = (i) => chapters[i][0] / 16;
+const nearest = (t) =>
+  chapters.reduce(
+    (best, _, i) =>
+      Math.abs(t - fraction(i)) < Math.abs(t - fraction(best)) ? i : best,
+    0,
+  );
+export default function AsterWalk() {
+  const [active, setActive] = useState(0),
+    [ready, setReady] = useState(false);
+  const canvas = useRef(null),
+    page = useRef(null),
+    progress = useRef(null);
+  const [, short, title, copy, materials, img] = chapters[active];
+  useEffect(() => {
+    document.title = "Aster House — A spatial study by Northline";
+    const el = canvas.current,
+      media = matchMedia("(prefers-reduced-motion: reduce)");
+    let disposed = false,
+      model,
+      frame = 0,
+      last = -1;
+    function draw() {
+      frame = 0;
+      const span = page.current.offsetHeight - el.parentElement.offsetHeight;
+      const t = Math.min(
+        1,
+        Math.max(
+          0,
+          -page.current.getBoundingClientRect().top / Math.max(1, span),
+        ),
+      );
+      const i = nearest(t);
+      setActive(i);
+      progress.current.style.transform = `scaleX(${t})`;
+      const point = media.matches ? fraction(i) : t;
+      if (point !== last) model?.render(point);
+      last = point;
+    }
+    function redraw() {
+      if (!frame) frame = requestAnimationFrame(draw);
+    }
+    function resize() {
+      last = -1;
+      redraw();
+    }
+    function lost() {
+      model?.dispose();
+      model = null;
+      setReady(false);
+    }
+    import("./asterModel")
+      .then(({ mountHouse }) => {
+        if (disposed) return;
+        model = mountHouse(el);
+        last = -1;
+        draw();
+        setReady(true);
+      })
+      .catch(() => {
+        if (!disposed) setReady(false);
+      });
+    el.addEventListener("webglcontextlost", lost);
+    addEventListener("scroll", redraw, { passive: true });
+    addEventListener("resize", resize);
+    media.addEventListener("change", resize);
+    redraw();
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(frame);
+      model?.dispose();
+      el.removeEventListener("webglcontextlost", lost);
+      removeEventListener("scroll", redraw);
+      removeEventListener("resize", resize);
+      media.removeEventListener("change", resize);
+    };
+  }, []);
+  function go(i) {
+    const el = page.current;
+    scrollTo({
+      top:
+        scrollY +
+        el.getBoundingClientRect().top +
+        fraction(i) *
+          (el.offsetHeight - canvas.current.parentElement.offsetHeight),
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
+  }
+  return (
+    <main className="aw" ref={page}>
+      <div className="aw-screen">
+        {!ready && (
+          <img className="aw-photo" src={guide + img + ".webp"} alt="" />
+        )}
+        <canvas
+          ref={canvas}
+          style={{ opacity: ready ? 1 : 0 }}
+          role="img"
+          aria-label={`Architectural model of Aster House: ${short}`}
+        />
+        <div className="aw-shade" />
+        <header>
+          <a className="aw-brand" href="/demos/brand">
+            ◩ Northline
+          </a>
+          <span>FIELD STUDIES &nbsp; / &nbsp; Nº 01</span>
+          <a href="/demos/brand">Studio & projects ↗</a>
+        </header>
+        <div className="aw-index">
+          NL—01 &nbsp; / &nbsp; BENGALURU, IN{" "}
+          <span>12°58′ N &nbsp; 77°35′ E</span>
+        </div>
+        <div className="aw-caption" key={active}>
+          <small>
+            {String(active + 1).padStart(2, "0")} / 08 &emsp; {short} study
+          </small>
+          {active === 0 ? <h1>{title}</h1> : <h2>{title}</h2>}
+          <p>{copy}</p>
+          {active === 0 ? (
+            <button onClick={() => go(1)}>
+              Scroll to enter <b>↓</b>
+            </button>
+          ) : active === 7 ? (
+            <a href="/demos/brand">Visit the studio ↗</a>
+          ) : (
+            <em>{materials}</em>
+          )}
+        </div>
+        <footer>
+          <strong>
+            HOUSE WALK <span>/ 01</span>
+          </strong>
+          <nav aria-label="Jump to room">
+            {chapters.map((c, i) => (
+              <button
+                key={c[1]}
+                aria-current={i === active ? "step" : undefined}
+                onClick={() => go(i)}
+                aria-label={`Go to ${c[1]}`}
+              >
+                <i />
+                {c[1]}
+              </button>
+            ))}
+          </nav>
+          <a href={guide + "index.html"}>Room guide ↗</a>
+          <div className="aw-progress">
+            <i ref={progress} />
+          </div>
+        </footer>
+      </div>
+    </main>
+  );
+}

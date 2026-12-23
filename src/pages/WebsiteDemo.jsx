@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 
 const ROOT = "/services#website-demos";
 const Northline = lazy(() => import("./Northline"));
+const AsterWalk = lazy(() => import("./AsterWalk"));
 
 function DemoBar({ tier, price }) {
   return <div className="sample-banner"><span>ROOT ZERO DEMO / {tier} · {price} · FICTIONAL SAMPLE</span><Link to={ROOT}>← All website demos</Link></div>;
@@ -71,7 +72,7 @@ export default function WebsiteDemo() {
       window.location.replace("/demos/website%20demos/starter%20or%20student%20tier/index.html" + window.location.hash);
       return;
     }
-    const titles = { starter: "Alex Morgan | Starter / Student demo", creator: "Mira Studio | Pro / Creator demo", brand: "Northline | Custom / Brand demo" };
+    const titles = { starter: "Alex Morgan | Starter / Student demo", creator: "Mira Studio | Pro / Creator demo", brand: "Northline | Custom / Brand demo", "aster-house": "Aster House — Northline" };
     document.title = titles[type] || "Website demos | Root Zero";
     window.scrollTo(0, 0);
   }, [type]);
@@ -79,5 +80,6 @@ export default function WebsiteDemo() {
   if (type === "starter") return <Starter />;
   if (type === "creator") return <Creator />;
   if (type === "brand") return <Suspense fallback={null}><Northline /></Suspense>;
+  if (type === "aster-house") return <Suspense fallback={null}><AsterWalk /></Suspense>;
   return <div className="sample-missing"><p>That demo doesn't exist.</p><Link to={ROOT}>Browse website demos</Link></div>;
 }
