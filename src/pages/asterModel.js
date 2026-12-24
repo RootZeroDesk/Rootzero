@@ -1,4 +1,5 @@
 import * as T from "three";
+import { layoutLightmap } from "./asterAtlas.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -24,7 +25,7 @@ export function mountHouse(canvas, invalidate) {
   scene.fog = new T.FogExp2("#d7d6ce", 0.006);
   const camera = new T.PerspectiveCamera(54, 1, 0.035, 190);
   scene.add(new T.HemisphereLight("#e8efff", "#9e7955", 0.72));
-  const sun = new T.DirectionalLight("#fff1d6", 3.0);
+  const sun = new T.DirectionalLight("#fff6e9", 3.65);
   sun.position.set(-14, 9.5, 11);
   sun.castShadow = true;
   Object.assign(sun.shadow.camera, {
@@ -104,11 +105,10 @@ export function mountHouse(canvas, invalidate) {
     }
     textures.push(tex);
     tex.mapping = T.EquirectangularReflectionMapping;
-    scene.environment = scene.background = tex;
-    scene.environmentIntensity = 0.68;
-    scene.backgroundIntensity = 0.85;
-    scene.backgroundBlurriness = 0.012;
-    scene.backgroundRotation.y = scene.environmentRotation.y = 2.15;
+    scene.environment = tex;
+    scene.environmentIntensity = 0.89;
+    scene.environmentRotation.y = 2.15;
+    scene.background = new T.Color("#c4dcfa");
     invalidate();
   });
   const material = (color, options = {}) => {
@@ -141,10 +141,10 @@ export function mountHouse(canvas, invalidate) {
     walnut = surface("oak", "#ac805e", 1.75, 0.49, 0.55);
   const plaster = surface("plaster", "#fff9ef", 2.3, 0.9, 0.26),
     limestone = surface("stone", "#fff9eb", 2.2, 0.56, 0.48);
-  const clay = surface("plaster", "#c78064", 1.9, 0.85, 0.42),
+  const clay = surface("plaster", "#e5d5bd", 1.9, 0.85, 0.42),
     linen = surface("linen", "#efe7db", 0.7, 0.95, 0.65);
   const olive = surface("linen", "#858775", 0.58, 0.94, 0.55),
-    iron = material("#36372f"),
+    iron = material("#222326"),
     brass = material("#ae8a50", { metalness: 0.46 });
   const rug = surface("linen", "#c4b49d", 0.48, 0.96, 0.85),
     white = material("#fbf4e6");
@@ -159,7 +159,7 @@ export function mountHouse(canvas, invalidate) {
     point.position.set(x, y, z);
     scene.add(point);
   };
-  const lawn = surface("lawn", "#e6edcb", 2.8, 0.96, 0.77);
+  const lawn = surface("lawn", "#b7eb97", 2.8, 0.96, 0.77);
   const glass = material("#d3e9e6", {
     transparent: true,
     opacity: 0.13,
@@ -168,9 +168,6 @@ export function mountHouse(canvas, invalidate) {
     metalness: 0.6,
     depthWrite: false,
   });
-  const leaves = ["#69734d", "#859069", "#535f41", "#92956e"].map((c) =>
-    material(c),
-  );
   const cube = new T.BoxGeometry(),
     cushion = new RoundedBoxGeometry(1, 1, 1, 2, 0.13);
   const drum = new T.CylinderGeometry(0.5, 0.5, 1, 32),
@@ -207,6 +204,14 @@ export function mountHouse(canvas, invalidate) {
   const box = (...args) => shape(cube, ...args);
   const round = (...args) => shape(cushion, ...args);
   const cyl = (...args) => shape(drum, ...args);
+  function turned(mat, x, y, z, profile, depth = 1) {
+    const geometry = new T.LatheGeometry(
+      profile.map(([r, h]) => new T.Vector2(r, h)),
+      64,
+    );
+    shape(geometry, mat, x, y, z, 1, 1, depth);
+    geometry.dispose();
+  }
   const treeImages = ["canopy.webp", "jacaranda.webp"].map((file) => {
     const mat = new T.MeshStandardMaterial({
       map: surfaceImage(file, true),
@@ -230,28 +235,10 @@ export function mountHouse(canvas, invalidate) {
     scene.add(card);
     billboards.push(card);
   }
-  function plant(x, z, s) {
-    cyl(clay, x, 0.18 * s, z, 0.43 * s, 0.36 * s, 0.43 * s);
-    for (let i = 0; i < 10; i++) {
-      const a = i * 2.4;
-      shape(
-        pebble,
-        leaves[i % 4],
-        x + Math.cos(a) * s * 0.18,
-        s * (0.52 + rand() * 0.27),
-        z + Math.sin(a) * s * 0.18,
-        s * 0.24,
-        s * 0.59,
-        s * 0.18,
-        a,
-        0.38,
-      );
-    }
-  }
   function windowFrame(x, z, width, turn = false) {
     const beam = (u, y, w, h) =>
       box(
-        walnut,
+        iron,
         x + (turn ? 0 : u),
         y,
         z + (turn ? u : 0),
@@ -265,7 +252,7 @@ export function mountHouse(canvas, invalidate) {
     box(glass, x, 1.6, z, turn ? 0.016 : width, 2.72, turn ? width : 0.016);
   }
   // Garden plinth, step stones and shadow-catching ground.
-  box(lawn, 0, -0.59, 0, 65, 0.3, 65);
+  box(lawn, 0, -0.59, 0, 100, 0.3, 100);
   box(lawn, 0, -0.43, -0.9, 26, 0.13, 23);
   // Dry-jointed paving, a gravel margin and weathered coping.
   for (let i = 0; i < 8; i++)
@@ -298,8 +285,8 @@ export function mountHouse(canvas, invalidate) {
   }
   for (const x of [-8.8, -1.15, 5.3, 8.72])
     box(walnut, x, 1.55, 6.13, 0.16, 3.15, 0.26);
-  box(clay, -7.7, 1.6, 5.94, 2.6, 3.2, 0.22);
-  box(plaster, -2.15, 1.6, 5.94, 2.8, 3.2, 0.22);
+  box(oak, -7.7, 1.6, 5.94, 2.6, 3.2, 0.22);
+  box(oak, -2.15, 1.6, 5.94, 2.8, 3.2, 0.22);
   windowFrame(2.45, 5.94, 6.35);
   for (let i = 0; i < 24; i++)
     box(oak, 5.75 + i * 0.138, 1.58, 5.98, 0.075, 3.16, 0.28);
@@ -324,10 +311,37 @@ export function mountHouse(canvas, invalidate) {
   box(limestone, 0, 3.38, 0, 18.27, 0.06, 12.27);
   for (const x of [-9.23, 9.23]) box(plaster, x, 3.48, 0, 0.18, 0.25, 12.62);
   for (const z of [-6.23, 6.23]) box(plaster, 0, 3.48, z, 18.65, 0.25, 0.16);
-  box(walnut, 0, 3.13, 0, 18.35, 0.08, 12.3);
-  // Recessed roof lantern and entrance canopy.
-  box(clay, -5.2, 3.54, -1.7, 5.2, 0.43, 5);
-  box(limestone, -5.2, 3.79, -1.7, 5.5, 0.12, 5.3);
+  box(plaster, 0, 3.13, 0, 18.35, 0.08, 12.3);
+  // Recessed upper pavilion and projecting timber terrace.
+  const charred = surface("oak", "#32353c", 2.4, 0.53, 0.6);
+  box(charred, -4.62, 4.96, 1.94, 8.45, 3.15, 7.9);
+  box(iron, -4.62, 6.56, 1.94, 8.61, 0.1, 8.04);
+  const tinted = material("#283340", { metalness: 0.74, roughness: 0.095 });
+  box(tinted, -4.62, 4.96, 5.917, 7.65, 2.48, 0.045);
+  for (let i = 0; i <= 32; i++)
+    box(
+      iron,
+      -8.46 + i * 0.24,
+      4.96,
+      6.01,
+      i % 4 === 0 ? 0.065 : 0.024,
+      2.55,
+      i % 4 === 0 ? 0.28 : 0.13,
+    );
+  for (const y of [3.67, 6.25]) box(iron, -4.62, y, 6.02, 7.83, 0.09, 0.36);
+  for (let i = 0; i < 32; i++)
+    box(iron, -0.389, 4.96, -1.88 + i * 0.246, 0.045, 3.12, 0.028);
+  box(oak, 4.09, 3.29, 7.43, 10.24, 0.52, 2.78);
+  box(iron, 4.09, 3.57, 7.43, 10.3, 0.052, 2.85);
+  box(plaster, 4.09, 3.02, 7.45, 10.06, 0.04, 2.59);
+  for (const x of [-0.93, 9.09]) box(iron, x, 1.5, 8.7, 0.106, 3.1, 0.106);
+  for (let i = 0; i < 20; i++)
+    box(oak, 4.09, -0.065, 6.08 + i * 0.14, 10.26, 0.155, 0.136);
+  tree(-7.9, 9.2, 8.9);
+  // Keep the far planting beyond the camera's approach, including portrait.
+  for (let i = 0; i < 22; i++)
+    tree(-24 + i * 2.5, 39 + Math.sin(i) * 2, 7 + 3 * Math.cos(i * 1.7));
+  for (let i = 0; i < 9; i++) tree(26, 8 + i * 3, 7 + 2 * Math.sin(i));
   box(oak, -5, 2.95, 6.63, 3.25, 0.14, 1.85);
   for (let i = 0; i < 14; i++)
     box(walnut, -6.52 + i * 0.235, 2.81, 6.64, 0.075, 0.14, 1.8);
@@ -341,7 +355,17 @@ export function mountHouse(canvas, invalidate) {
   box(rug, -4.25, 0.065, 2.45, 5.5, 0.055, 3.8);
   for (const z of [0.75, 0.84, 4.06, 4.15])
     box(olive, -4.25, 0.095, z, 5.45, 0.006, 0.023);
-  placeProp("sofa.glb", [[-4.55, 0.09, 0.65, "x", 3.55, 0]]);
+  const saddle = surface("linen", "#c78a5d", 0.42, 0.69, 0.18);
+  round(walnut, -4.55, 0.265, 0.65, 3.6, 0.24, 1.16);
+  round(saddle, -4.55, 0.67, 0.175, 3.54, 0.84, 0.28);
+  for (const x of [-6.19, -2.91])
+    round(saddle, x, 0.517, 0.65, 0.314, 0.69, 1.21);
+  for (const x of [-5.54, -4.55, -3.56]) {
+    round(saddle, x, 0.459, 0.763, 0.977, 0.22, 0.94);
+    round(saddle, x, 0.862, 0.402, 0.972, 0.64, 0.285);
+  }
+  for (const x of [-6.03, -3.07])
+    for (const z of [0.24, 1.06]) cyl(iron, x, 0.123, z, 0.063, 0.102, 0.063);
   cyl(oak, -4.25, 0.43, 2.3, 1.57, 0.12, 1.15);
   cyl(walnut, -4.25, 0.24, 2.3, 0.65, 0.36, 0.47);
   box(olive, -4.55, 0.53, 2.3, 0.46, 0.05, 0.32, -0.18);
@@ -350,19 +374,31 @@ export function mountHouse(canvas, invalidate) {
     [3, 0.93, 2.61, "y", 0.38, 2],
     [8.48, 2.14, -1.3, "y", 0.28, 0.7],
   ]);
-  for (let i = 0; i < 3; i++) {
-    box(walnut, -6 + i * 1.35, 1.96, -0.43, 1, 0.99, 0.065);
-    box(linen, -6 + i * 1.35, 1.96, -0.38, 0.91, 0.9, 0.025);
+  for (let i = 0; i < 12; i++) {
+    const x = -5.48 + (i % 4) * 0.62,
+      y = 2.62 - Math.floor(i / 4) * 0.56;
+    box(iron, x, y, -0.43, 0.595, 0.538, 0.065);
+    box(white, x, y, -0.398, 0.566, 0.509, 0.011);
     const print = material("#f7efdf", {
       map: surfaceImage("print-" + i + ".webp", true),
       roughness: 0.98,
     });
-    box(print, -6 + i * 1.35, 1.96, -0.356, 0.71, 0.7, 0.008);
+    box(print, x, y, -0.388, 0.359, 0.304, 0.005);
+    if (i < 3) {
+      const center = -4.14 + i * 0.84;
+      box(oak, center, 2.19, -5.788, 0.76, 0.94, 0.065);
+      box(white, center, 2.19, -5.75, 0.72, 0.9, 0.015);
+      box(print, center, 2.19, -5.735, 0.56, 0.68, 0.008);
+    }
   }
   placeProp("plant.glb", [
-    [-7.65, 0.03, 0.8, "y", 1.83, 1],
+    [-7.65, 0.03, 0.8, "y", 1.39, 1],
+    [-2.49, 0.03, -0.04, "y", 0.89, 2],
+    [-0.68, 0.03, -4.61, "y", 1.07, 0.9],
     [-8.3, 0.03, -5.45, "y", 1.2, 2.5],
-    [4.4, -0.2, -9.8, "y", 1.8, 0],
+    [5.75, -0.36, -9.64, "y", 1.35, 0],
+    [8.42, 1.15, -3.54, "y", 0.66, 0.2],
+    [5.76, 1.02, -2.59, "y", 0.53, 1.4],
   ]);
   placeProp("chair.glb", [[-6.95, 0.09, 3.42, "y", 1.07, 2.1]], (m) => {
     if (m.name.includes("Mango")) m.color.set("#82745e");
@@ -398,8 +434,25 @@ export function mountHouse(canvas, invalidate) {
   }
   for (const x of [1.97, 4.03])
     for (const z of [2.23, 2.98]) {
-      cyl(white, x, 0.944, z, 0.34, 0.023, 0.34);
-      cyl(limestone, x, 0.958, z, 0.25, 0.012, 0.25);
+      turned(white, x, 0.932, z, [
+        [0, 0],
+        [0.096, 0],
+        [0.166, 0.026],
+        [0.168, 0.032],
+        [0.16, 0.032],
+        [0.096, 0.009],
+        [0, 0.009],
+      ]);
+      turned(ceramic, x, 0.942, z, [
+        [0, 0],
+        [0.053, 0],
+        [0.102, 0.048],
+        [0.104, 0.059],
+        [0.098, 0.059],
+        [0.075, 0.024],
+        [0.041, 0.009],
+        [0, 0.009],
+      ]);
       box(brass, x + 0.24, 0.95, z, 0.025, 0.018, 0.27);
       cyl(glass, x - 0.26, 1.002, z, 0.11, 0.14, 0.11);
     }
@@ -408,11 +461,39 @@ export function mountHouse(canvas, invalidate) {
   box(limestone, 6.8, 0.95, -2.55, 2.91, 0.14, 1.15);
   for (let i = 0; i < 26; i++)
     box(walnut, 5.46 + i * 0.105, 0.47, -2.016, 0.022, 0.84, 0.025);
-  box(iron, 7.35, 1.025, -2.55, 0.66, 0.018, 0.42);
+  round(iron, 7.35, 1.025, -2.55, 0.66, 0.018, 0.42);
+  round(walnut, 6.38, 1.043, -2.48, 0.52, 0.044, 0.37, -0.17);
+  turned(ceramic, 6.38, 1.065, -2.48, [
+    [0, 0],
+    [0.074, 0],
+    [0.14, 0.038],
+    [0.165, 0.089],
+    [0.156, 0.09],
+    [0.128, 0.05],
+    [0.062, 0.014],
+    [0, 0.014],
+  ]);
+  const citrus = material("#bf731b", { roughness: 0.74 });
+  for (const [dx, dy, dz] of [
+    [0, 0, 0.055],
+    [-0.06, 0, -0.037],
+    [0.053, 0, -0.044],
+    [0.012, 0.073, -0.01],
+  ])
+    shape(
+      pebble,
+      citrus,
+      6.38 + dx,
+      1.144 + dy,
+      -2.48 + dz,
+      0.108,
+      0.102,
+      0.105,
+    );
   cyl(brass, 7.35, 1.23, -2.84, 0.04, 0.41, 0.04);
   box(brass, 7.35, 1.41, -2.75, 0.04, 0.04, 0.19);
   for (let i = 0; i < 6; i++) {
-    box(oak, 8.52, 0.53, -4.97 + i * 0.85, 0.64, 1.03, 0.83);
+    box(white, 8.52, 0.53, -4.97 + i * 0.85, 0.64, 1.03, 0.83);
     box(brass, 8.18, 0.78, -4.97 + i * 0.85, 0.03, 0.04, 0.32);
   }
   box(limestone, 8.49, 1.09, -2.83, 0.77, 0.12, 5.2);
@@ -424,7 +505,19 @@ export function mountHouse(canvas, invalidate) {
   }
   box(lamp, 8.45, 2.036, -2.53, 0.05, 0.012, 4);
   warmLight(7.99, 1.86, -2.53, 8, 3);
-  plant(5.75, -2.56, 0.33);
+  for (let i = 0; i < 3; i++) {
+    const z = -2.9 + i * 0.205,
+      h = 0.26 - i * 0.045;
+    turned(ceramic, 8.54, 1.15, z, [
+      [0, 0],
+      [0.073, 0],
+      [0.081, 0.012],
+      [0.081, h - 0.02],
+      [0.072, h],
+      [0, h],
+    ]);
+    cyl(walnut, 8.54, 1.16 + h, z, 0.145, 0.02, 0.145);
+  }
   // Bedroom to the west and sheltered bath at its far end.
   box(rug, -3.3, 0.06, -3.87, 3.9, 0.045, 3.55);
   round(walnut, -3.3, 0.3, -4.21, 2.65, 0.46, 2.9);
@@ -458,6 +551,10 @@ export function mountHouse(canvas, invalidate) {
     );
   }
   pillow.computeVertexNormals();
+  shape(pillow, linen, -5.69, 0.826, 0.714, 0.63, 0.63, 0.26, 0.45, -0.28);
+  shape(pillow, olive, -3.45, 0.81, 0.68, 0.58, 0.61, 0.24, -0.32, 0.24);
+  shape(pillow, linen, -3.81, 0.768, 0.797, 0.54, 0.49, 0.25, -0.18, -0.14);
+  shape(pillow, saddle, -3.27, 0.982, -4.63, 0.64, 0.43, 0.26, 0.04, -0.09);
   for (const x of [-3.78, -2.84])
     shape(
       pillow,
@@ -487,8 +584,30 @@ export function mountHouse(canvas, invalidate) {
   textile.computeVertexNormals();
   shape(textile, olive, -3.3, 0.91, -3.45, 1, 1, 1);
   textile.dispose();
-  round(limestone, -7.57, 0.4, -4.35, 1.5, 0.78, 2.32);
-  round(water, -7.57, 0.795, -4.35, 1.19, 0.035, 1.94);
+  turned(
+    white,
+    -7.57,
+    0.03,
+    -4.35,
+    [
+      [0, 0],
+      [0.45, 0],
+      [0.47, 0.04],
+      [0.54, 0.12],
+      [0.63, 0.35],
+      [0.694, 0.7],
+      [0.7, 0.758],
+      [0.694, 0.77],
+      [0.657, 0.77],
+      [0.65, 0.755],
+      [0.59, 0.39],
+      [0.49, 0.18],
+      [0.4, 0.12],
+      [0, 0.12],
+    ],
+    1.59,
+  );
+  cyl(water, -7.57, 0.688, -4.35, 1.265, 0.012, 2.01);
   box(oak, -7.54, 0.83, -4.65, 1.62, 0.055, 0.28);
   for (let i = 0; i < 3; i++)
     round(linen, -6.99, 0.91 + i * 0.095, -4.63, 0.45, 0.09, 0.24, i * 0.05);
@@ -549,14 +668,64 @@ export function mountHouse(canvas, invalidate) {
   frond.dispose();
   box(walnut, 3.93, 0.39, -9.43, 2.06, 0.13, 0.52);
   for (const x of [3.18, 4.68]) box(limestone, x, 0.15, -9.43, 0.22, 0.4, 0.45);
+  const opaque = [...batches].filter(
+    ([mat]) => !mat.transparent && !mat.alphaTest,
+  );
+  layoutLightmap(opaque.flatMap(([, parts]) => parts));
+  const litMaterials = opaque.map(([mat]) => mat);
+  const daylight = loader.load(base + "daylight.webp", (map) => {
+    if (disposed) return;
+    for (const mat of litMaterials) {
+      mat.aoMap = map;
+      mat.needsUpdate = true;
+    }
+  });
+  daylight.flipY = false;
+  daylight.channel = 1;
+  daylight.generateMipmaps = false;
+  daylight.minFilter = T.LinearFilter;
+  textures.push(daylight);
+  // Only curved parts use the second bake. Rectangular faces already have
+  // per-pixel lighting from the atlas; their vertex colors stay white.
+  const curved = [];
+  let vertices = 0;
   for (const [mat, parts] of batches) {
     const geo = mergeGeometries(parts);
+    if (litMaterials.includes(mat)) {
+      const count = geo.attributes.position.count;
+      const spans = [];
+      let local = 0;
+      for (const part of parts) {
+        const n = part.attributes.position.count;
+        if (n !== 36) spans.push([local, n]);
+        local += n;
+      }
+      if (spans.length)
+        curved.push({ geo, mat, spans, start: vertices, count });
+      vertices += count;
+    }
     const mesh = new T.Mesh(geo, mat);
     mesh.castShadow = mat !== glass;
     mesh.receiveShadow = true;
     scene.add(mesh);
     parts.forEach((p) => p.dispose());
   }
+  new T.FileLoader(manager)
+    .setResponseType("arraybuffer")
+    .load(base + "shade.bin", (buffer) => {
+      if (disposed || buffer.byteLength !== vertices) return;
+      const shade = new Uint8Array(buffer);
+      for (const { geo, mat, spans, start, count } of curved) {
+        const rgb = new Uint8Array(count * 3).fill(255);
+        for (const [offset, length] of spans) {
+          for (let i = offset; i < offset + length; i++)
+            rgb.fill(shade[start + i], 3 * i, 3 * i + 3);
+        }
+        geo.setAttribute("color", new T.BufferAttribute(rgb, 3, true));
+        mat.vertexColors = true;
+        mat.needsUpdate = true;
+      }
+    });
   [cube, cushion, drum, pebble].forEach((g) => g.dispose());
   // Broad, feathered contact shadows on the receiving surfaces. One shared
   // texture keeps the indirect shadow pass inexpensive on mobile GPUs.
@@ -586,6 +755,8 @@ export function mountHouse(canvas, invalidate) {
     scene.add(mesh);
   }
   shadow(-4.55, 0.093, 0.69, 5.45, 2.5);
+  shadow(-5.69, 0.57, 0.72, 0.84, 0.54);
+  shadow(-3.65, 0.57, 0.78, 1.22, 0.67);
   shadow(-4.25, 0.093, 2.3, 2.3, 1.8);
   shadow(-6.83, 0.093, 3.38, 1.72, 1.45);
   shadow(-7.65, 0.025, 0.8, 1.48, 1.3);
@@ -602,7 +773,7 @@ export function mountHouse(canvas, invalidate) {
   // Even-numbered route points are stops; odd points guide the camera
   // around furniture and through real openings, rather than through walls.
   const positions = [
-    [12.8, 6.35, 19.6],
+    [8.2, 2.32, 22.1],
     [-5, 3.8, 14],
     [-5, 1.66, 7.65],
     [-5.3, 1.62, 4.65],
@@ -618,10 +789,10 @@ export function mountHouse(canvas, invalidate) {
     [-5.5, 1.65, -2.4],
     [-1.2, 1.65, -2.12],
     [1.4, 1.65, -4.42],
-    [1.65, 1.65, -7.15],
+    [1.58, 1.59, -6.29],
   ];
   const targets = [
-    [0, 1.5, 1.2],
+    [0, 2.41, 4.5],
     [-5, 1.55, 2],
     [-4.5, 1.25, 0.5],
     [-4.5, 1.08, 0.3],
@@ -637,7 +808,7 @@ export function mountHouse(canvas, invalidate) {
     [-3.4, 1.45, -2.4],
     [1.6, 1.4, -4],
     [2, 1.4, -8.3],
-    [3.2, 1, -9.8],
+    [2.55, 0.86, -9.8],
   ];
   const curve = (v) =>
     new T.CatmullRomCurve3(v.map((p) => new T.Vector3(...p)));
@@ -655,7 +826,8 @@ export function mountHouse(canvas, invalidate) {
     )
       renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = w < h ? 70 : 54;
+    const wide = T.MathUtils.smoothstep(at, 0.48, 0.62);
+    camera.fov = w < h ? 70 + wide * 6 : 54 + wide * 11;
     camera.updateProjectionMatrix();
     route.getPoint(at, eye);
     look.getPoint(at, aim);
@@ -675,7 +847,7 @@ export function mountHouse(canvas, invalidate) {
     const indoor =
       T.MathUtils.smoothstep(at, 0.08, 0.19) *
       (1 - T.MathUtils.smoothstep(at, 0.88, 1));
-    renderer.toneMappingExposure = 1.04 + 0.25 * indoor;
+    renderer.toneMappingExposure = 1.02 + 0.48 * indoor;
     renderer.render(scene, camera);
   }
   return {

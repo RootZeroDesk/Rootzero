@@ -7,7 +7,7 @@ const chapters = [
     0,
     "Exterior",
     "Aster House",
-    "A single-storey courtyard home in Bengaluru. Follow the afternoon light from the street to the water garden.",
+    "A courtyard home in Bengaluru. Follow the afternoon light from the front lawn to the water garden.",
     "Lime plaster / teak screens",
     "exterior",
   ],
@@ -88,8 +88,8 @@ const nearest = (t) =>
 export default function AsterWalk() {
   const [active, setActive] = useState(0),
     [ready, setReady] = useState(false);
-  const [photos,setPhotos]=useState(false);
-  const showPhotos=photos||!ready;
+  const [photos, setPhotos] = useState(false);
+  const showPhotos = photos || !ready;
   const canvas = useRef(null),
     page = useRef(null),
     progress = useRef(null);
@@ -180,7 +180,14 @@ export default function AsterWalk() {
           role="img"
           aria-label={`Architectural model of Aster House: ${short}`}
         />
-        {showPhotos && <img key={img} className="aw-photo" src={guide+img+".webp"} alt={references[active]} />}
+        {showPhotos && (
+          <img
+            key={img}
+            className="aw-photo"
+            src={guide + img + ".webp"}
+            alt={references[active]}
+          />
+        )}
         <div className="aw-shade" />
         <header>
           <a className="aw-brand" href="/demos/brand">
@@ -193,15 +200,22 @@ export default function AsterWalk() {
           NL—01 &nbsp; / &nbsp; BENGALURU, IN{" "}
           <span>12°58′ N &nbsp; 77°35′ E</span>
         </div>
-        {ready&&<button className="aw-mode" aria-pressed={photos} onClick={()=>setPhotos(!photos)}>
-          {photos?"Return to 3D":"Photo references"} ↗
-        </button>}
+        {ready && (
+          <button
+            className="aw-mode"
+            aria-pressed={photos}
+            onClick={() => setPhotos(!photos)}
+          >
+            {photos ? "Return to 3D" : "Photo references"} ↗
+          </button>
+        )}
         <div className="aw-caption" key={active}>
           <small>
-            {String(active + 1).padStart(2, "0")} / 08 &emsp; {showPhotos?"Design reference · "+short:short+" study"}
+            {String(active + 1).padStart(2, "0")} / 08 &emsp;{" "}
+            {showPhotos ? "Design reference · " + short : short + " study"}
           </small>
           {active === 0 ? <h1>{title}</h1> : <h2>{title}</h2>}
-          <p>{showPhotos?references[active]:copy}</p>
+          <p>{showPhotos ? references[active] : copy}</p>
           {active === 0 ? (
             <button onClick={() => go(1)}>
               Scroll to enter <b>↓</b>
@@ -209,7 +223,9 @@ export default function AsterWalk() {
           ) : active === 7 ? (
             <a href="/demos/brand">Visit the studio ↗</a>
           ) : (
-            <em>{showPhotos?"Reference photography · Unsplash":materials}</em>
+            <em>
+              {showPhotos ? "Reference photography · Unsplash" : materials}
+            </em>
           )}
         </div>
         <footer>

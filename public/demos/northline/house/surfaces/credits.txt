@@ -1,9 +1,5 @@
 Aster House — asset credits
 
-Sheen Wood Leather Sofa: original by Fran Calvente (2021, CC0), improvements
-by Eric Chadwick © 2024 Darmstadt Graphics Group GmbH (CC BY 4.0).
-https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SheenWoodLeatherSofa
-https://creativecommons.org/licenses/by/4.0/
 Sheen Chair: Eric Chadwick © 2020 Wayfair, LLC (CC0).
 https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SheenChair
 Furniture textures resized and recompressed, chair recolored in the scene.
@@ -21,7 +17,7 @@ https://polyhaven.com/a/tree_small_02
 https://polyhaven.com/a/jacaranda_tree
 Textures resized and color adjusted; models repacked; tree previews used as cutouts.
 
-Wall prints adapted from the Grove, Slate and Field photos in ../../sources.txt.
+Wall prints adapted from the Grove, Slate, Field, Linen, Supper and Aster photos in ../../sources.txt.
 
 Reference photography: Unsplash, https://unsplash.com/license
 exterior: https://images.unsplash.com/photo-1600607688969-a5bfcd646154
