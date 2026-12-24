@@ -9,7 +9,7 @@ const chapters = [
     "Aster House",
     "A single-storey courtyard home in Bengaluru. Follow the afternoon light from the street to the water garden.",
     "Lime plaster / teak screens",
-    "entry",
+    "exterior",
   ],
   [
     2,
@@ -65,8 +65,18 @@ const chapters = [
     "Sky, framed",
     "Step out beneath the slatted pergola. A narrow path crosses the shallow pool and ends at the trees.",
     "Timber / still water",
-    "garden",
+    "court",
   ],
+];
+const references = [
+  "A mature tree shades a sheltered lawn between two wings of a home.",
+  "A corner window frames the trees beyond a timber-lined sitting area.",
+  "Leather, linen and oak pick up the warm light from tall windows.",
+  "A dark dining table anchors an open plan beside a timber screen.",
+  "White cabinetry reflects daylight across a generous island.",
+  "A timber ceiling and a low bed keep the view to the trees open.",
+  "A freestanding bath sits in soft light beside a stone vanity.",
+  "A shaded deck opens onto the lawn beneath a canopy of leaves.",
 ];
 const fraction = (i) => chapters[i][0] / 16;
 const nearest = (t) =>
@@ -78,6 +88,8 @@ const nearest = (t) =>
 export default function AsterWalk() {
   const [active, setActive] = useState(0),
     [ready, setReady] = useState(false);
+  const [photos,setPhotos]=useState(false);
+  const showPhotos=photos||!ready;
   const canvas = useRef(null),
     page = useRef(null),
     progress = useRef(null);
@@ -122,7 +134,7 @@ export default function AsterWalk() {
     import("./asterModel")
       .then(({ mountHouse }) => {
         if (disposed) return;
-        model = mountHouse(el);
+        model = mountHouse(el, resize);
         last = -1;
         draw();
         setReady(true);
@@ -161,15 +173,14 @@ export default function AsterWalk() {
   return (
     <main className="aw" ref={page}>
       <div className="aw-screen">
-        {!ready && (
-          <img className="aw-photo" src={guide + img + ".webp"} alt="" />
-        )}
         <canvas
           ref={canvas}
           style={{ opacity: ready ? 1 : 0 }}
+          aria-hidden={showPhotos}
           role="img"
           aria-label={`Architectural model of Aster House: ${short}`}
         />
+        {showPhotos && <img key={img} className="aw-photo" src={guide+img+".webp"} alt={references[active]} />}
         <div className="aw-shade" />
         <header>
           <a className="aw-brand" href="/demos/brand">
@@ -182,12 +193,15 @@ export default function AsterWalk() {
           NL—01 &nbsp; / &nbsp; BENGALURU, IN{" "}
           <span>12°58′ N &nbsp; 77°35′ E</span>
         </div>
+        {ready&&<button className="aw-mode" aria-pressed={photos} onClick={()=>setPhotos(!photos)}>
+          {photos?"Return to 3D":"Photo references"} ↗
+        </button>}
         <div className="aw-caption" key={active}>
           <small>
-            {String(active + 1).padStart(2, "0")} / 08 &emsp; {short} study
+            {String(active + 1).padStart(2, "0")} / 08 &emsp; {showPhotos?"Design reference · "+short:short+" study"}
           </small>
           {active === 0 ? <h1>{title}</h1> : <h2>{title}</h2>}
-          <p>{copy}</p>
+          <p>{showPhotos?references[active]:copy}</p>
           {active === 0 ? (
             <button onClick={() => go(1)}>
               Scroll to enter <b>↓</b>
@@ -195,13 +209,17 @@ export default function AsterWalk() {
           ) : active === 7 ? (
             <a href="/demos/brand">Visit the studio ↗</a>
           ) : (
-            <em>{materials}</em>
+            <em>{showPhotos?"Reference photography · Unsplash":materials}</em>
           )}
         </div>
         <footer>
-          <strong>
-            HOUSE WALK <span>/ 01</span>
-          </strong>
+          <a
+            href={guide + "surfaces/credits.txt"}
+            target="_blank"
+            rel="noreferrer"
+          >
+            3D credits ↗
+          </a>
           <nav aria-label="Jump to room">
             {chapters.map((c, i) => (
               <button

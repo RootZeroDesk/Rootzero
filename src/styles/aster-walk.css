@@ -75,6 +75,14 @@
   margin-left: 18px;
   color: #685f52;
 }
+.aw-mode {
+  position:absolute;top:82px;right:3vw;background:#f8f3e7f5;
+  color:#32281f;font-size:12px;font-weight:700;padding:10px 15px;cursor:pointer;
+}
+@media(prefers-reduced-motion:no-preference){
+  .aw-photo{animation:reference-in .72s ease-out}
+  @keyframes reference-in{from{opacity:0;transform:scale(1.045)}}
+}
 .aw-caption {
   position: absolute;
   bottom: 94px;
@@ -173,7 +181,7 @@
   }
 }
 @media (max-width: 850px) {
-  .aw footer strong {
+  .aw footer a:first-child {
     display: none;
   }
   .aw footer nav {
@@ -191,6 +199,8 @@
     top: 68px;
     left: 16px;
   }
+  .aw-index span{display:none}
+  .aw-mode{top:68px;right:12px;font-size:10px;padding:7px 8px}
   .aw-caption {
     bottom: 93px;
   }

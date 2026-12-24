@@ -1,0 +1,31 @@
+Aster House — asset credits
+
+Sheen Wood Leather Sofa: original by Fran Calvente (2021, CC0), improvements
+by Eric Chadwick © 2024 Darmstadt Graphics Group GmbH (CC BY 4.0).
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SheenWoodLeatherSofa
+https://creativecommons.org/licenses/by/4.0/
+Sheen Chair: Eric Chadwick © 2020 Wayfair, LLC (CC0).
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SheenChair
+Furniture textures resized and recompressed, chair recolored in the scene.
+
+Poly Haven — https://polyhaven.com/license (CC0)
+https://polyhaven.com/a/oak_veneer_01
+https://polyhaven.com/a/marble_01
+https://polyhaven.com/a/rough_linen
+https://polyhaven.com/a/white_plaster_02
+https://polyhaven.com/a/leafy_grass
+https://polyhaven.com/a/spruit_sunrise
+https://polyhaven.com/a/potted_plant_04
+https://polyhaven.com/a/ceramic_vase_03
+https://polyhaven.com/a/tree_small_02
+https://polyhaven.com/a/jacaranda_tree
+Textures resized and color adjusted; models repacked; tree previews used as cutouts.
+
+Wall prints adapted from the Grove, Slate and Field photos in ../../sources.txt.
+
+Reference photography: Unsplash, https://unsplash.com/license
+exterior: https://images.unsplash.com/photo-1600607688969-a5bfcd646154
+court: https://images.unsplash.com/photo-1600607688960-e095ff83135c
+garden: https://images.unsplash.com/photo-1620626011761-996317b8d101
+kitchen: https://images.unsplash.com/photo-1556912172-45b7abe8b7e1
+bedroom: https://images.unsplash.com/photo-1600566753051-f0b89df2dd90
