@@ -23,16 +23,16 @@ const chapters = [
     4,
     "Living",
     "A low horizon",
-    "The sofa sits below the framed prints. A low oak table leaves the sightline clear from the entrance.",
-    "Saddle leather / woven wool",
+    "A low stone table sits in front of the sofa. The TV hangs above a floating oak console across the room.",
+    "Limestone / woven wool",
     "living",
   ],
   [
     6,
     "Dining",
     "Six at the table",
-    "Two pendants bring the light down to the tabletop. The chairs slip under the edge to keep the passage clear.",
-    "Oiled oak / brushed brass",
+    "Six upholstered chairs follow the curve of an oval limestone table. Two fluted walnut bases leave room for knees.",
+    "Limestone / walnut / linen",
     "dining",
   ],
   [
@@ -55,7 +55,7 @@ const chapters = [
     12,
     "Bath",
     "Behind the screen",
-    "The bath sits in a deep niche off the bedroom gallery, with planting along its sheltered edge.",
+    "A freestanding bath and wall-hung toilet share a sheltered alcove beneath the garden window.",
     "Honed stone / earthenware",
     "garden",
   ],
@@ -89,6 +89,7 @@ export default function AsterWalk() {
   const [active, setActive] = useState(0),
     [ready, setReady] = useState(false);
   const [photos, setPhotos] = useState(false);
+  const [tvView, setTvView] = useState(false);
   const showPhotos = photos || !ready;
   const canvas = useRef(null),
     page = useRef(null),
@@ -112,10 +113,12 @@ export default function AsterWalk() {
           -page.current.getBoundingClientRect().top / Math.max(1, span),
         ),
       );
-      const i = nearest(t);
+      const tv = t >= 4.65 / 16 && t < 5.5 / 16;
+      const i = tv ? 2 : nearest(t);
+      setTvView(tv);
       setActive(i);
       progress.current.style.transform = `scaleX(${t})`;
-      const point = media.matches ? fraction(i) : t;
+      const point = media.matches ? (tv ? 5 / 16 : fraction(i)) : t;
       if (point !== last) model?.render(point);
       last = point;
     }
@@ -157,14 +160,13 @@ export default function AsterWalk() {
       media.removeEventListener("change", resize);
     };
   }, []);
-  function go(i) {
+  function go(i, target = fraction(i)) {
     const el = page.current;
     scrollTo({
       top:
         scrollY +
         el.getBoundingClientRect().top +
-        fraction(i) *
-          (el.offsetHeight - canvas.current.parentElement.offsetHeight),
+        target * (el.offsetHeight - canvas.current.parentElement.offsetHeight),
       behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
         ? "instant"
         : "smooth",
@@ -219,6 +221,10 @@ export default function AsterWalk() {
           {active === 0 ? (
             <button onClick={() => go(1)}>
               Scroll to enter <b>↓</b>
+            </button>
+          ) : active === 2 && !showPhotos ? (
+            <button onClick={() => go(2, tvView ? fraction(2) : 5 / 16)}>
+              {tvView ? "Face the sofa" : "View TV wall"} ↻
             </button>
           ) : active === 7 ? (
             <a href="/demos/brand">Visit the studio ↗</a>

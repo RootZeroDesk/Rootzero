@@ -54,40 +54,71 @@ export function furnish({
     );
     add(g, mat, ...start.lerp(end, 0.5).toArray());
   }
-  // Steam-bent back rails, angled spindles and tapered legs.
-  for (const x of [1.9, 3, 4.1])
+  // Upholstered shells curve around each diner. The two end pairs turn
+  // inward to follow the elliptical perimeter of the stone top.
+  for (const x of [1.98, 3, 4.02])
     for (const d of [-1, 1]) {
-      const z = 2.6 + d * 0.93;
-      cyl(walnut, x, 0.49, z, 0.522, 0.048, 0.49);
-      cyl(rug, x, 0.532, z, 0.5, 0.055, 0.47);
+      const z = 2.6 + d * (x === 3 ? 1.01 : 0.833);
+      const tilt = (x - 3) * 0.28;
+      const local = (u, y, v) => [
+        x + u * cos(tilt) + v * sin(tilt),
+        y,
+        z + d * (v * cos(tilt) - u * sin(tilt)),
+      ];
+      const seat = new T.SphereGeometry(1, 32, 14);
+      const pos = seat.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const soften = (t) => Math.sign(t) * pow(abs(t), 0.68);
+        pos.setXYZ(
+          i,
+          ...local(
+            d * 0.309 * soften(pos.getX(i)),
+            0.54 + 0.068 * soften(pos.getY(i)),
+            0.282 * soften(pos.getZ(i)),
+          ),
+        );
+      }
+      seat.computeVertexNormals();
+      add(seat, linen);
       for (const a of [-1, 1])
         for (const b of [-1, 1])
           leg(
-            walnut,
-            [x + a * 0.202, 0.08, z + b * 0.205],
-            [x + a * 0.147, 0.49, z + b * 0.14],
-            0.014,
-            0.024,
+            iron,
+            local(a * 0.226, 0.08, b * 0.208),
+            local(a * 0.179, 0.527, b * 0.165),
+            0.015,
+            0.023,
           );
-      const rail = (a, y) => [
-        x + 0.285 * sin(a),
-        y,
-        z + d * (0.297 * cos(a) - 0.028),
-      ];
-      for (const y of [0.935, 0.972])
-        pipe(
-          walnut,
-          [-1.39, -0.92, -0.45, 0, 0.45, 0.92, 1.39].map((a) => rail(a, y)),
-          0.024,
+      const shell = new T.SphereGeometry(1, 40, 22);
+      const p = shell.attributes.position;
+      for (let i = 0; i < p.count; i++) {
+        const soften = (t) => Math.sign(t) * pow(abs(t), 0.42);
+        const a = soften(p.getX(i)) * 1.48,
+          v = soften(p.getY(i)),
+          r = 0.3 + 0.049 * soften(p.getZ(i));
+        p.setXYZ(
+          i,
+          ...local(
+            d * r * sin(a),
+            0.79 + 0.245 * v - 0.157 * pow(abs(a) / 1.48, 2) * (v + 1) * 0.5,
+            r * cos(a) + 0.039 * v,
+          ),
         );
-      for (const a of [-1.23, -0.84, -0.42, 0, 0.42, 0.84, 1.23])
-        leg(
-          walnut,
-          [x + 0.218 * sin(a), 0.507, z + d * 0.206 * cos(a)],
-          rail(a, 0.939),
-          0.011,
-          0.009,
-        );
+      }
+      shell.computeVertexNormals();
+      add(shell, linen);
+      pipe(
+        rug,
+        Array.from({ length: 25 }, (_, i) => {
+          const a = (i / 12 - 1) * 1.42;
+          return local(
+            0.302 * sin(a),
+            1.035 - 0.157 * (a / 1.48) ** 2,
+            0.302 * cos(a) + 0.039,
+          );
+        }),
+        0.004,
+      );
     }
   // Sewn pillow panels taper into a piped perimeter. Wrinkles concentrate
   // around the corners and fade into the centre of the stuffing.

@@ -373,12 +373,27 @@ export function mountHouse(canvas, invalidate) {
     iron,
     white,
   });
-  cyl(oak, -4.25, 0.43, 2.3, 1.57, 0.12, 1.15);
-  cyl(walnut, -4.25, 0.24, 2.3, 0.65, 0.36, 0.47);
+  turned(
+    limestone,
+    -4.25,
+    0.43,
+    2.3,
+    [
+      [0, 0],
+      [0.745, 0],
+      [0.79, 0.025],
+      [0.79, 0.053],
+      [0.78, 0.06],
+      [0, 0.06],
+    ],
+    0.74,
+  );
+  for (const x of [-4.64, -3.86])
+    cyl(walnut, x, 0.262, 2.3, 0.315, 0.337, 0.58);
   box(olive, -4.55, 0.53, 2.3, 0.46, 0.05, 0.32, -0.18);
   placeProp("vase.glb", [
     [-4.08, 0.49, 2.15, "y", 0.31, 0.4],
-    [3, 0.93, 2.61, "y", 0.38, 2],
+    [-1.13, 0.606, 5.57, "y", 0.28, 2],
     [8.48, 2.14, -1.3, "y", 0.28, 0.7],
   ]);
   for (let i = 0; i < 12; i++) {
@@ -415,10 +430,76 @@ export function mountHouse(canvas, invalidate) {
   cyl(brass, -2.06, 0.81, 0.19, 0.032, 1.48, 0.032);
   cyl(linen, -2.06, 1.63, 0.19, 0.63, 0.31, 0.63);
   warmLight(-2.06, 1.49, 0.19, 3, 4.1);
+  // The south media wall sits beside the open doorway, facing the sofa.
+  box(walnut, -2.15, 0.433, 5.593, 2.55, 0.334, 0.443);
+  for (let i = 0; i < 4; i++)
+    box(oak, -3.1025 + i * 0.635, 0.433, 5.36, 0.626, 0.319, 0.023);
+  box(limestone, -2.15, 0.604, 5.59, 2.56, 0.022, 0.452);
+  box(iron, -2.15, 1.496, 5.745, 1.968, 1.124, 0.083);
+  const screen = material("#0b1119", {
+    roughness: 0.46,
+    metalness: 1,
+    envMapIntensity: 0.25,
+    emissive: "#070a10",
+  });
+  box(screen, -2.15, 1.5, 5.699, 1.932, 1.087, 0.012);
+  round(iron, -2.15, 0.658, 5.54, 1.18, 0.082, 0.112);
+  box(lamp, -2.15, 0.942, 5.697, 0.023, 0.004, 0.006);
+  for (let i = 0; i < 3; i++)
+    box(
+      i === 1 ? olive : linen,
+      -3.09,
+      0.639 + i * 0.047,
+      5.565,
+      0.384,
+      0.046,
+      0.254,
+      0.085 * i,
+    );
+  warmLight(-2.15, 0.23, 5.64, 0.47, 1.95);
   // Dining table and six curved-back chairs.
   box(rug, 3.05, 0.055, 2.65, 4.6, 0.05, 3);
-  round(walnut, 3, 0.899, 2.6, 3.25, 0.062, 1.28);
-  for (const x of [1.93, 4.07]) cyl(walnut, x, 0.474, 2.6, 0.48, 0.788, 0.65);
+  turned(
+    limestone,
+    3,
+    0.858,
+    2.6,
+    [
+      [0, 0],
+      [1.59, 0],
+      [1.694, 0.036],
+      [1.7, 0.06],
+      [1.689, 0.072],
+      [0, 0.072],
+    ],
+    0.458,
+  );
+  for (const x of [2.28, 3.72]) {
+    cyl(walnut, x, 0.47, 2.6, 0.515, 0.78, 0.59);
+    cyl(brass, x, 0.106, 2.6, 0.553, 0.052, 0.628);
+    for (let i = 0; i < 32; i++) {
+      const angle = (i * Math.PI) / 16;
+      cyl(
+        walnut,
+        x + 0.253 * Math.cos(angle),
+        0.494,
+        2.6 + 0.292 * Math.sin(angle),
+        0.047,
+        0.727,
+        0.047,
+      );
+    }
+  }
+  turned(olive, 3, 0.931, 2.6, [
+    [0, 0],
+    [0.088, 0],
+    [0.125, 0.02],
+    [0.21, 0.094],
+    [0.21, 0.105],
+    [0.196, 0.105],
+    [0.115, 0.042],
+    [0, 0.03],
+  ]);
   for (const x of [2.3, 3.7]) {
     cyl(iron, x, 2.82, 2.6, 0.014, 0.58, 0.014);
     cyl(brass, x, 2.45, 2.6, 0.56, 0.17, 0.56);
@@ -430,8 +511,9 @@ export function mountHouse(canvas, invalidate) {
     const x = i < 12 ? -0.72 + i * 0.074 : 4.72 + (i - 12) * 0.073;
     cyl(linen, x, 1.56, 5.72 + Math.cos(i * 1.8) * 0.043, 0.125, 3.02, 0.115);
   }
-  for (const x of [1.97, 4.03])
-    for (const z of [2.23, 2.98]) {
+  for (const x of [2.035, 3, 3.965])
+    for (const d of [-1, 1]) {
+      const z = 2.6 + d * (x === 3 ? 0.492 : 0.348);
       turned(white, x, 0.932, z, [
         [0, 0],
         [0.096, 0],
@@ -451,8 +533,9 @@ export function mountHouse(canvas, invalidate) {
         [0.041, 0.009],
         [0, 0.009],
       ]);
-      box(brass, x + 0.24, 0.95, z, 0.025, 0.018, 0.27);
-      cyl(glass, x - 0.26, 1.002, z, 0.11, 0.14, 0.11);
+      round(linen, x + 0.224, 0.939, z, 0.079, 0.016, 0.225);
+      box(brass, x + 0.224, 0.952, z, 0.014, 0.009, 0.212);
+      cyl(glass, x - 0.232, 1.002, z - d * 0.112, 0.089, 0.14, 0.089);
     }
   // Kitchen island: panelled fronts, waterfall stone, sink and tap.
   box(oak, 6.8, 0.47, -2.55, 2.78, 0.88, 1.04);
@@ -577,6 +660,66 @@ export function mountHouse(canvas, invalidate) {
     1.59,
   );
   cyl(water, -7.57, 0.688, -4.35, 1.265, 0.012, 2.01);
+  // Wall-hung WC, concealed cistern, flush plate and porcelain seat.
+  const porcelain = material("#faf9f5", { roughness: 0.18 });
+  box(limestone, -6.38, 0.581, -5.702, 0.973, 1.112, 0.245);
+  box(oak, -6.38, 1.151, -5.68, 1, 0.035, 0.315);
+  round(iron, -6.38, 1.046, -5.57, 0.244, 0.143, 0.024);
+  for (const [dx, r] of [
+    [-0.049, 0.04],
+    [0.053, 0.028],
+  ]) {
+    const button = new T.CylinderGeometry(r, r, 0.016, 32);
+    button.rotateX(Math.PI / 2);
+    shape(button, brass, -6.38 + dx, 1.046, -5.553, 1, 1, 1);
+    button.dispose();
+  }
+  round(porcelain, -6.38, 0.313, -5.466, 0.367, 0.291, 0.264);
+  turned(
+    porcelain,
+    -6.38,
+    0.166,
+    -5.302,
+    [
+      [0, 0],
+      [0.113, 0],
+      [0.152, 0.038],
+      [0.184, 0.126],
+      [0.19, 0.254],
+      [0.182, 0.275],
+      [0.14, 0.275],
+      [0.126, 0.19],
+      [0.09, 0.121],
+      [0, 0.108],
+    ],
+    1.39,
+  );
+  turned(
+    porcelain,
+    -6.38,
+    0.449,
+    -5.302,
+    [
+      [0.14, 0],
+      [0.19, 0],
+      [0.192, 0.024],
+      [0.183, 0.038],
+      [0.143, 0.038],
+      [0.136, 0.025],
+      [0.14, 0],
+    ],
+    1.39,
+  );
+  cyl(water, -6.38, 0.307, -5.302, 0.179, 0.008, 0.234);
+  const lid = new T.CylinderGeometry(0.188, 0.188, 0.026, 48);
+  lid.scale(1, 1, 1.335).rotateX(1.42);
+  shape(lid, porcelain, -6.38, 0.705, -5.518, 1, 1, 1);
+  lid.dispose();
+  box(brass, -5.979, 0.724, -5.021, 0.184, 0.022, 0.023);
+  const roll = new T.CylinderGeometry(0.065, 0.065, 0.109, 32);
+  roll.rotateZ(Math.PI / 2);
+  shape(roll, white, -6.013, 0.724, -5.021, 1, 1, 1);
+  roll.dispose();
   box(oak, -7.54, 0.83, -4.65, 1.62, 0.055, 0.28);
   for (let i = 0; i < 3; i++)
     round(linen, -6.99, 0.91 + i * 0.095, -4.63, 0.45, 0.09, 0.24, i * 0.05);
@@ -735,7 +878,8 @@ export function mountHouse(canvas, invalidate) {
   shadow(-7.57, 0.025, -4.35, 2.8, 3.4);
   shadow(6.8, 0.025, -2.55, 4.46, 2.34);
   shadow(-4.08, 0.49, 2.15, 0.46, 0.36);
-  shadow(3, 0.93, 2.61, 0.74, 0.48);
+  shadow(3, 0.93, 2.61, 0.48, 0.38);
+  shadow(-6.38, 0.025, -5.29, 0.75, 0.93);
   for (const card of billboards)
     shadow(card.position.x, -0.364, card.position.z, 5, 4);
   renderer.shadowMap.needsUpdate = true;
@@ -747,14 +891,14 @@ export function mountHouse(canvas, invalidate) {
     [-5, 1.66, 7.65],
     [-5.3, 1.62, 4.65],
     [-1.05, 1.62, 4.15],
-    [0.15, 1.65, 3.3],
+    [-2.42, 1.49, 2.46],
     [0.42, 1.62, 0.48],
     [3.8, 1.65, 0.35],
     [4.85, 1.63, -0.24],
     [3, 1.65, -1.75],
     [-1, 1.65, -2],
     [-4.8, 1.65, -2],
-    [-6.75, 1.65, -2.88],
+    [-6.51, 1.56, -2.755],
     [-5.5, 1.65, -2.4],
     [-1.2, 1.65, -2.12],
     [1.4, 1.65, -4.42],
@@ -766,14 +910,14 @@ export function mountHouse(canvas, invalidate) {
     [-4.5, 1.25, 0.5],
     [-4.5, 1.08, 0.3],
     [-5, 1.1, 0.55],
-    [1.95, 1.24, 2.8],
+    [-2.15, 1.31, 5.75],
     [3.4, 1.17, 2.65],
     [6.7, 1.16, -2.5],
     [7.9, 1.28, -2.9],
     [-1.4, 1.16, -2.8],
     [-3.55, 1.05, -4.9],
     [-6.9, 1.1, -3.8],
-    [-7.8, 1.04, -4.99],
+    [-6.98, 0.875, -5.03],
     [-3.4, 1.45, -2.4],
     [1.6, 1.4, -4],
     [2, 1.4, -8.3],
