@@ -1,4 +1,5 @@
 import * as T from "three";
+import { furnish } from "./asterFurnishings.js";
 import { layoutLightmap } from "./asterAtlas.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
@@ -187,6 +188,10 @@ export function mountHouse(canvas, invalidate) {
     if (tile) {
       const { position, normal, uv } = copy.attributes;
       for (let i = 0; i < uv.count; i++) {
+        if (mesh.userData.fabric) {
+          uv.setXY(i, uv.getX(i) / tile, uv.getY(i) / tile);
+          continue;
+        }
         const nx = Math.abs(normal.getX(i)),
           ny = Math.abs(normal.getY(i)),
           nz = Math.abs(normal.getZ(i));
@@ -356,16 +361,18 @@ export function mountHouse(canvas, invalidate) {
   for (const z of [0.75, 0.84, 4.06, 4.15])
     box(olive, -4.25, 0.095, z, 5.45, 0.006, 0.023);
   const saddle = surface("linen", "#c78a5d", 0.42, 0.69, 0.18);
-  round(walnut, -4.55, 0.265, 0.65, 3.6, 0.24, 1.16);
-  round(saddle, -4.55, 0.67, 0.175, 3.54, 0.84, 0.28);
-  for (const x of [-6.19, -2.91])
-    round(saddle, x, 0.517, 0.65, 0.314, 0.69, 1.21);
-  for (const x of [-5.54, -4.55, -3.56]) {
-    round(saddle, x, 0.459, 0.763, 0.977, 0.22, 0.94);
-    round(saddle, x, 0.862, 0.402, 0.972, 0.64, 0.285);
-  }
-  for (const x of [-6.03, -3.07])
-    for (const z of [0.24, 1.06]) cyl(iron, x, 0.123, z, 0.063, 0.102, 0.063);
+  furnish({
+    shape,
+    round,
+    cyl,
+    walnut,
+    linen,
+    olive,
+    rug,
+    saddle,
+    iron,
+    white,
+  });
   cyl(oak, -4.25, 0.43, 2.3, 1.57, 0.12, 1.15);
   cyl(walnut, -4.25, 0.24, 2.3, 0.65, 0.36, 0.47);
   box(olive, -4.55, 0.53, 2.3, 0.46, 0.05, 0.32, -0.18);
@@ -410,17 +417,8 @@ export function mountHouse(canvas, invalidate) {
   warmLight(-2.06, 1.49, 0.19, 3, 4.1);
   // Dining table and six curved-back chairs.
   box(rug, 3.05, 0.055, 2.65, 4.6, 0.05, 3);
-  round(oak, 3, 0.86, 2.6, 3.25, 0.14, 1.28);
-  for (const x of [1.93, 4.07]) box(walnut, x, 0.43, 2.6, 0.19, 0.82, 0.91);
-  for (const x of [1.9, 3, 4.1])
-    for (const d of [-1, 1]) {
-      const z = 2.6 + d * 0.99;
-      round(olive, x, 0.49, z, 0.55, 0.12, 0.53);
-      round(oak, x, 0.76, z + d * 0.25, 0.55, 0.49, 0.09);
-      for (const dx of [-0.2, 0.2])
-        for (const dz of [-0.18, 0.18])
-          box(walnut, x + dx, 0.25, z + dz, 0.046, 0.48, 0.046);
-    }
+  round(walnut, 3, 0.899, 2.6, 3.25, 0.062, 1.28);
+  for (const x of [1.93, 4.07]) cyl(walnut, x, 0.474, 2.6, 0.48, 0.788, 0.65);
   for (const x of [2.3, 3.7]) {
     cyl(iron, x, 2.82, 2.6, 0.014, 0.58, 0.014);
     cyl(brass, x, 2.45, 2.6, 0.56, 0.17, 0.56);
@@ -520,70 +518,41 @@ export function mountHouse(canvas, invalidate) {
   }
   // Bedroom to the west and sheltered bath at its far end.
   box(rug, -3.3, 0.06, -3.87, 3.9, 0.045, 3.55);
-  round(walnut, -3.3, 0.3, -4.21, 2.65, 0.46, 2.9);
-  round(linen, -3.3, 0.59, -4.21, 2.59, 0.24, 2.85);
-  round(olive, -3.3, 0.74, -3.62, 2.61, 0.12, 1.5);
   box(oak, -3.3, 0.85, -5.67, 3.72, 1.45, 0.12);
-  for (const x of [-3.97, -2.65])
-    round(white, x, 0.79, -5.18, 0.94, 0.21, 0.51);
   for (const x of [-5.28, -1.34]) {
-    cyl(walnut, x, 0.38, -5.19, 0.65, 0.65, 0.65);
-    cyl(brass, x, 0.86, -5.19, 0.05, 0.33, 0.05);
-    cyl(linen, x, 1.1, -5.19, 0.38, 0.34, 0.38);
+    cyl(walnut, x, 0.678, -5.19, 0.66, 0.054, 0.66);
+    for (const a of [0, 2.094, 4.189])
+      cyl(
+        walnut,
+        x + 0.245 * Math.sin(a),
+        0.34,
+        -5.19 + 0.245 * Math.cos(a),
+        0.042,
+        0.63,
+        0.042,
+      );
+    turned(ceramic, x, 0.705, -5.19, [
+      [0, 0],
+      [0.078, 0],
+      [0.104, 0.04],
+      [0.11, 0.105],
+      [0.082, 0.166],
+      [0.044, 0.19],
+      [0.038, 0.239],
+      [0, 0.239],
+    ]);
+    cyl(brass, x, 0.958, -5.19, 0.029, 0.095, 0.029);
+    turned(lamp, x, 0.969, -5.19, [
+      [0, 0],
+      [0.188, 0],
+      [0.131, 0.239],
+      [0, 0.239],
+    ]);
+    cyl(brass, x, 0.971, -5.19, 0.378, 0.008, 0.378);
   }
   for (const x of [-5.28, -1.34]) warmLight(x, 1.19, -5.12, 2.3, 3.5);
   for (let i = 0; i < 23; i++)
-    box(walnut, -4.89 + i * 0.144, 1.12, -5.596, 0.015, 1.02, 0.015);
-  round(linen, -3.32, 0.815, -3.31, 2.63, 0.12, 0.53);
-  const pillow = new T.SphereGeometry(0.5, 32, 18);
-  const points = pillow.attributes.position;
-  for (let i = 0; i < points.count; i++) {
-    const soft = (n) => Math.sign(n) * Math.pow(Math.abs(n) * 2, 0.55) * 0.5;
-    const x = soft(points.getX(i)),
-      y = soft(points.getY(i)),
-      z = soft(points.getZ(i));
-    points.setXYZ(
-      i,
-      x,
-      y,
-      z * (1 - 0.32 * Math.exp(-20 * (x * x + y * y))) +
-        0.012 * Math.sin(x * 29) * Math.abs(y),
-    );
-  }
-  pillow.computeVertexNormals();
-  shape(pillow, linen, -5.69, 0.826, 0.714, 0.63, 0.63, 0.26, 0.45, -0.28);
-  shape(pillow, olive, -3.45, 0.81, 0.68, 0.58, 0.61, 0.24, -0.32, 0.24);
-  shape(pillow, linen, -3.81, 0.768, 0.797, 0.54, 0.49, 0.25, -0.18, -0.14);
-  shape(pillow, saddle, -3.27, 0.982, -4.63, 0.64, 0.43, 0.26, 0.04, -0.09);
-  for (const x of [-3.78, -2.84])
-    shape(
-      pillow,
-      rug,
-      x,
-      0.94,
-      -4.86,
-      0.96,
-      0.54,
-      0.32,
-      0.12,
-      x < -3.5 ? 0.06 : -0.08,
-    );
-  pillow.dispose();
-  const textile = new T.PlaneGeometry(2.76, 1.31, 56, 36);
-  textile.rotateX(-Math.PI / 2);
-  const threads = textile.attributes.position;
-  for (let i = 0; i < threads.count; i++) {
-    const x = threads.getX(i),
-      z = threads.getZ(i);
-    const ripple =
-      0.014 * Math.sin(x * 14 + z * 3) +
-      0.01 * Math.cos(9 * z - x * 6) +
-      0.008 * Math.sin(25 * x + z * 5);
-    threads.setY(i, ripple - Math.max(0, Math.abs(x) - 1.23) * 1.6);
-  }
-  textile.computeVertexNormals();
-  shape(textile, olive, -3.3, 0.91, -3.45, 1, 1, 1);
-  textile.dispose();
+    box(walnut, -4.89 + i * 0.144, 1.095, -5.596, 0.015, 0.96, 0.015);
   turned(
     white,
     -7.57,
@@ -755,8 +724,8 @@ export function mountHouse(canvas, invalidate) {
     scene.add(mesh);
   }
   shadow(-4.55, 0.093, 0.69, 5.45, 2.5);
-  shadow(-5.69, 0.57, 0.72, 0.84, 0.54);
-  shadow(-3.65, 0.57, 0.78, 1.22, 0.67);
+  shadow(-5.69, 0.533, 0.72, 0.84, 0.54);
+  shadow(-3.65, 0.533, 0.78, 1.22, 0.67);
   shadow(-4.25, 0.093, 2.3, 2.3, 1.8);
   shadow(-6.83, 0.093, 3.38, 1.72, 1.45);
   shadow(-7.65, 0.025, 0.8, 1.48, 1.3);

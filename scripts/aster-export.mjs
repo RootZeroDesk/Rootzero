@@ -2,6 +2,7 @@
 // creating a WebGL context. Run from the repo root before aster-bake.py.
 import { readFileSync, writeFileSync } from "node:fs";
 import * as T from "three";
+import { furnish } from "../src/pages/asterFurnishings.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { layoutLightmap } from "../src/pages/asterAtlas.js";
 const source = readFileSync("src/pages/asterModel.js", "utf8");
@@ -19,6 +20,7 @@ const collect = new Function(
   "RoundedBoxGeometry",
   "GLTFLoader",
   "HDRLoader",
+  "furnish",
   `
   const renderer={capabilities:{getMaxAnisotropy:()=>1}},scene=new T.Scene();
   ${source.slice(start, end)}
@@ -30,6 +32,7 @@ const parts = collect(
   RoundedBoxGeometry,
   Stub,
   Stub,
+  furnish,
 );
 const charts = layoutLightmap(parts).map(({ uv, i, ...chart }) => chart);
 const triangles = parts.map((g) =>
