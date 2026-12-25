@@ -58,6 +58,22 @@ function Comparison({ category: c }) {
             </tr>
           </thead>
           <tbody>
+            {c.id === "resumes" && (
+              <tr>
+                <th scope="row">Sample resume</th>
+                {c.plans.map(([name]) => (
+                  <td key={name}>
+                    <a
+                      className="studio-link"
+                      aria-label={`View ${name} sample`}
+                      href={`/demos?show=resumes&sample=${name.toLowerCase()}#gallery`}
+                    >
+                      View ↗
+                    </a>
+                  </td>
+                ))}
+              </tr>
+            )}
             {rows.map(([feature, ...cells]) => (
               <tr key={feature}>
                 <th scope="row">{feature}</th>

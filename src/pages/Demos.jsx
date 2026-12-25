@@ -2,6 +2,7 @@ import { useSearchParams } from "react-router-dom";
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import StudioHero from "../components/StudioHero";
+import ResumeSamples from "../components/ResumeSamples";
 
 const filters = {
   all: "All demos",
@@ -42,10 +43,10 @@ const projects = [
   ],
   [
     "resumes",
-    "Alex Morgan",
-    "See how a design student describes two college projects on a single page.",
-    null,
-    "/demos/alex-morgan-resume.html",
+    "Meera Nair",
+    "Compare three applications for the same electrical testing role.",
+    "resumes/Meera-Nair-professional.webp",
+    "/demos?show=resumes#gallery",
   ],
   [
     "business",
@@ -67,7 +68,7 @@ const disciplines = {
   "Northline Studio": "Studio website",
   Nandini: "Design portfolio",
   "Ananya Rao": "Interactive portfolio",
-  "Alex Morgan": "Student resume",
+  "Meera Nair": "Resume comparison",
   "Aster House": "3D walkthrough",
   "Northline on Instagram": "Social media",
 };
@@ -114,6 +115,7 @@ function useGalleryMotion(filter) {
   const firstVisit = useRef(true);
   useLayoutEffect(() => {
     const root = gallery.current;
+    if (!root) return;
     const initial = firstVisit.current;
     firstVisit.current = false;
     const media = gsap.matchMedia();
@@ -294,69 +296,67 @@ export default function Demos() {
             </button>
           ))}
         </div>
-        <div
-          ref={gallery}
-          className="studio-gallery"
-          key={filter}
-          data-count={visible.length}
-        >
-          {visible.map(([type, name, description, image, url]) => {
-            const preview = image ? (
-              <img loading="lazy" src={`/demos/${image}`} alt="" />
-            ) : (
-              <div className="studio-document">
-                <div>
-                  <b>Alex Morgan</b>Product Design Student
-                  <hr />
-                  PROJECTS<h4>Campus Connect</h4>Mapped the steps students take
-                  to find events on campus.<h4>Green Routes</h4>Designed a route
-                  planner with accessibility in mind.
-                </div>
-              </div>
-            );
-            return (
-              <article key={name}>
-                <div className="demo-label">
-                  <span>{disciplines[name]}</span>
-                </div>
-                {url ? (
-                  <a
-                    aria-label={`Open ${name} demo in a new tab`}
-                    className="studio-preview"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    href={url}
-                  >
-                    {preview}
-                  </a>
-                ) : (
-                  <div className="studio-preview">{preview}</div>
-                )}
-                <div className="studio-caption">
-                  <h2>{name}</h2>
-                </div>
-                <p>{description}</p>
-                <div className="demo-actions">
+        {filter === "resumes" ? (
+          <ResumeSamples />
+        ) : (
+          <div
+            ref={gallery}
+            className="studio-gallery"
+            key={filter}
+            data-count={visible.length}
+          >
+            {visible.map(([type, name, description, image, url]) => {
+              const preview = (
+                <img loading="lazy" src={`/demos/${image}`} alt="" />
+              );
+              return (
+                <article key={name} data-category={type}>
+                  <div className="demo-label">
+                    <span>{disciplines[name]}</span>
+                  </div>
                   {url ? (
                     <a
+                      aria-label={`Open ${name} demo in a new tab`}
+                      className="studio-preview"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="studio-link"
                       href={url}
                     >
-                      {type === "resumes" ? "Read resume" : "Open demo"} ↗
+                      {preview}
                     </a>
                   ) : (
-                    <SocialSample />
+                    <div className="studio-preview">{preview}</div>
                   )}
-                  <a className="studio-link" href={`/pricing?service=${type}`}>
-                    View plans ↗
-                  </a>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                  <div className="studio-caption">
+                    <h2>{name}</h2>
+                  </div>
+                  <p>{description}</p>
+                  <div className="demo-actions">
+                    {url ? (
+                      <a
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="studio-link"
+                        href={url}
+                      >
+                        {type === "resumes" ? "Compare resumes" : "Open demo"}{" "}
+                        ↗
+                      </a>
+                    ) : (
+                      <SocialSample />
+                    )}
+                    <a
+                      className="studio-link"
+                      href={`/pricing?service=${type}`}
+                    >
+                      View plans ↗
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </div>
     </>
   );
