@@ -43,9 +43,9 @@ const projects = [
   ],
   [
     "resumes",
-    "Meera Nair",
-    "Compare three applications for the same electrical testing role.",
-    "resumes/Meera-Nair-professional.webp",
+    "Three resume samples",
+    "Compare a cleaned fresher draft, a one-job rewrite and a two-page professional set.",
+    "resumes/Aditya-Varma-quality-1.webp",
     "/demos?show=resumes#gallery",
   ],
   [
@@ -68,7 +68,7 @@ const disciplines = {
   "Northline Studio": "Studio website",
   Nandini: "Design portfolio",
   "Ananya Rao": "Interactive portfolio",
-  "Meera Nair": "Resume comparison",
+  "Three resume samples": "Resume samples",
   "Aster House": "3D walkthrough",
   "Northline on Instagram": "Social media",
 };
@@ -278,9 +278,8 @@ export default function Demos() {
           ["Compare plans ↗", "/pricing"],
         ]}
       >
-        Try a circuit simulation, walk through a house or read a student’s
-        resume. These examples use fictional profiles and sample project
-        details.
+        Try a circuit simulation, walk through a house or read sample resumes.
+        These examples use fictional profiles and sample project details.
       </StudioHero>
       <div className="studio-page" id="gallery">
         <div className="studio-filters" role="group" aria-label="Filter demos">

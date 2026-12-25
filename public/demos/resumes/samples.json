@@ -2,15 +2,15 @@
   "fresher": [
     [
       "name",
-      "Meera Nair"
+      "Harsha Vardhan"
     ],
     [
       "contact",
-      "Nellore, Andhra Pradesh    /    meera.nair@example.com"
+      "Guntur, Andhra Pradesh    /    harsha.vardhan@example.com"
     ],
     [
       "role",
-      "Graduate Trainee, Electrical Testing"
+      "B.Com (Computer Applications) Graduate"
     ],
     [
       "section",
@@ -18,23 +18,23 @@
     ],
     [
       "title",
-      "B.Tech in Electrical and Electronics Engineering"
+      "B.Com (Computer Applications)"
     ],
     [
       "body",
-      "Pennar College of Engineering, Nellore    /    2022 to 2026    /    CGPA 8.2 out of 10"
+      "Sree Ramachandra Degree College, Guntur / 2022 to 2025 / CGPA 7.9 out of 10"
     ],
     [
       "body",
-      "Coursework: Electrical Machines, Power Electronics, Measurements and Control Systems."
+      "Coursework: Financial Accounting, Business Statistics, Income Tax, Computer Applications and Business Law."
     ],
     [
       "body",
-      "Intermediate (MPC), Vasavi Junior College, Nellore / 2020 to 2022 / 93.1%"
+      "Intermediate (MEC), St. Ann’s Junior College, Guntur / 2020 to 2022 / 86.7%"
     ],
     [
       "body",
-      "SSC, St. Mary’s High School, Nellore / 2020 / 89.6%"
+      "SSC, Nirmala High School, Guntur / 2020 / 88.2%"
     ],
     [
       "section",
@@ -42,15 +42,15 @@
     ],
     [
       "title",
-      "Electrical intern, Delta Motor Works, Nellore    /    June 2025"
+      "Accounts intern, Sri Krishna & Associates, Guntur / April 2024 to May 2024"
     ],
     [
       "body",
-      "Worked with the motor testing team for four weeks. Helped record current readings and maintained an Excel sheet for eight induction motors."
+      "Worked with a small accounting firm during the summer break. Entered purchase invoices and payment entries in Tally and checked the totals against the day book."
     ],
     [
       "body",
-      "Checked the motor serial numbers against the job cards. Entered the readings for each phase in separate columns and kept a second set of columns for repeat tests."
+      "Matched bank entries against the cash book for two client accounts and marked the differences for the accountant to check."
     ],
     [
       "section",
@@ -58,27 +58,19 @@
     ],
     [
       "title",
-      "Buck converter    /    Final year project, 2026"
+      "GST invoice register in Excel / Computer lab project, 2024"
     ],
     [
       "body",
-      "Worked in a team of three on a 12 V to 5 V converter. Used Simulink to check the output voltage at different loads and prepared graphs for our report. Presented the plot showing what happened when the load current doubled."
+      "Maintained a practice register of 40 sales and purchase invoices in Excel. Used formulas to total CGST and SGST and checked the totals against the invoice copies."
     ],
     [
       "title",
-      "RC low pass filter    /    Electronics lab, 2025"
+      "Tally practice set / Computer lab, 2024"
     ],
     [
       "body",
-      "Built an RC filter on a breadboard. Used an oscilloscope to measure the input and output at different frequencies and compared the readings with the calculated values."
-    ],
-    [
-      "title",
-      "Bridge rectifier    /    Power electronics lab, 2025"
-    ],
-    [
-      "body",
-      "Assembled a bridge rectifier with four diodes. Compared the output on the oscilloscope with and without a filter capacitor. Saved the two traces for the lab record."
+      "Entered a practice set of sales, purchase and payment vouchers in Tally. Prepared the trial balance and matched it with the answer sheet given by our lecturer."
     ],
     [
       "section",
@@ -86,7 +78,7 @@
     ],
     [
       "body",
-      "MATLAB, Simulink and Excel. Bench oscilloscope and digital multimeter."
+      "Tally, MS Excel, Word and PowerPoint."
     ],
     [
       "body",
@@ -116,7 +108,7 @@
     ],
     [
       "title",
-      "Electrical intern, Delta Motor Works, Nellore    /    June 2025"
+      "Electrical intern, Delta Motor Works, Nellore / June 2025"
     ],
     [
       "bullet",
@@ -132,11 +124,11 @@
     ],
     [
       "title",
-      "RC low pass filter    /    Electronics lab, 2025"
+      "RC low pass filter / Electronics lab, 2025"
     ],
     [
       "bullet",
-      "Built a filter with a 1 kΩ resistor and a 1 µF capacitor. Measured both channels on the same scope at 50, 100 and 300 Hz."
+      "Built a filter with a 1 kΩ resistor and a 1 µF capacitor. Measured both channels on the same oscilloscope at 50, 100 and 300 Hz."
     ],
     [
       "bullet",
@@ -144,7 +136,7 @@
     ],
     [
       "title",
-      "Buck converter    /    Final year project, 2026"
+      "Buck converter / Final year project, 2026"
     ],
     [
       "bullet",
@@ -152,7 +144,7 @@
     ],
     [
       "title",
-      "Bridge rectifier    /    Power electronics lab, 2025"
+      "Bridge rectifier / Power electronics lab, 2025"
     ],
     [
       "bullet",
@@ -160,7 +152,7 @@
     ],
     [
       "bullet",
-      "Added a filter capacitor and captured a second trace at the same load and scope settings so the change in ripple was easy to see."
+      "Added a filter capacitor and captured a second trace at the same load and scope settings to compare the ripple."
     ],
     [
       "section",
@@ -172,7 +164,7 @@
     ],
     [
       "body",
-      "Pennar College of Engineering, Nellore    /    2022 to 2026    /    CGPA 8.2 out of 10"
+      "Pennar College of Engineering, Nellore / 2022 to 2026 / CGPA 8.2 out of 10"
     ],
     [
       "body",
@@ -202,67 +194,95 @@
   "premium": [
     [
       "name",
-      "Meera Nair"
+      "Aditya Varma"
     ],
     [
       "contact",
-      "Nellore, Andhra Pradesh    /    meera.nair@example.com"
+      "Visakhapatnam, Andhra Pradesh    /    aditya.varma@example.com    /    +91 98480 00000"
     ],
     [
       "role",
-      "Graduate Trainee, Electrical Testing"
+      "Quality Engineer, Machined Components"
+    ],
+    [
+      "body",
+      "Mechanical engineer with four years and four months of experience across quality and design. Inspect incoming machined parts with a vernier caliper, micrometer and height gauge, and prepare first-article inspection reports. Looking for a quality role that covers inspection planning and supplier follow-up."
     ],
     [
       "section",
-      "Test bench experience"
+      "Experience"
     ],
     [
       "title",
-      "Electrical intern, Delta Motor Works, Nellore    /    June 2025"
-    ],
-    [
-      "body",
-      "Spent four weeks in the motor test shop, preparing an Excel test sheet for each motor and checking it against the job card."
+      "Quality Engineer, Deccan Auto Components, Visakhapatnam / March 2024 to present"
     ],
     [
       "bullet",
-      "Logged no load current for eight induction motors under supervision. Recorded the motor serial number and a separate reading for each phase."
+      "Inspect incoming machined brackets and shafts against drawing dimensions using a vernier caliper, micrometer and height gauge."
     ],
     [
       "bullet",
-      "Kept both sets of values when a test was repeated. The technician could compare them in Excel without going back to the handwritten notes."
+      "Record batch readings in Excel and mark parts outside drawing tolerance. Send the marked list and photos to the quality engineer and the supplier."
+    ],
+    [
+      "bullet",
+      "Prepare first-article inspection reports for new and revised brackets. Attach each set of readings and a marked drawing showing the measured dimensions."
+    ],
+    [
+      "bullet",
+      "Keep rejected parts in a red-tag bin and log the defect type in the daily inspection report. Summarise the top three defect types from the log each month for the quality review meeting."
+    ],
+    [
+      "bullet",
+      "Trained two graduate trainees on calipers, micrometers and the inspection sheet."
+    ],
+    [
+      "title",
+      "Design Engineer, Eastern Marine Engineering, Visakhapatnam / July 2022 to February 2024"
+    ],
+    [
+      "bullet",
+      "Modelled machined and sheet metal brackets in SolidWorks from old 2D drawings and checked every dimension against the print."
+    ],
+    [
+      "bullet",
+      "Prepared the bill of materials for a base frame and checked sizes and quantities against the drawing."
+    ],
+    [
+      "bullet",
+      "Raised drawing change notes after design reviews, updated the SolidWorks models and sent the revised sheets to the shop floor."
     ],
     [
       "section",
-      "Measurements and simulation"
+      "Projects"
     ],
     [
       "title",
-      "RC low pass filter    /    Electronics lab, 2025"
-    ],
-    [
-      "body",
-      "Checked a 1 kΩ, 1 µF filter at 50, 100 and 300 Hz. Used one scope channel for the input and the other for the voltage across the capacitor."
+      "Inspection sheet revision / Deccan Auto Components, 2025"
     ],
     [
       "bullet",
-      "Recorded 2.3 V peak at 300 Hz against a calculated 2.34 V peak for a 5 V peak input. Included both values and the 0.04 V difference in the lab report."
+      "Reworked the incoming inspection sheet for two bracket families. Removed duplicate measurements and placed each tolerance next to the dimension it applied to."
+    ],
+    [
+      "bullet",
+      "Ran the revised sheet for a month alongside the old format. The department adopted it for both families after the trial."
     ],
     [
       "title",
-      "Buck converter    /    Final year project, 2026"
+      "Design and analysis of a mounting bracket / B.Tech project, 2022"
     ],
     [
-      "body",
-      "Handled the simulation tests for a team of three. Set up a 0.5 A to 1 A load step on a 12 V to 5 V model in Simulink. Marked the voltage dip and recovery on the plot so the team could explain the transient during our review."
+      "bullet",
+      "Worked in a team of three to model a steel mounting bracket in SolidWorks. Applied a 2 kN load at the free end in ANSYS Workbench and checked maximum deflection and factor of safety."
     ],
     [
-      "title",
-      "Bridge rectifier    /    Power electronics lab, 2025"
+      "bullet",
+      "Compared two rib thicknesses with the same mesh and boundary conditions. The lighter rib kept the factor of safety above 2."
     ],
     [
-      "body",
-      "Checked the output of a four diode bridge before and after fitting a filter capacitor. With a 50 Hz input, the scope showed two peaks per cycle, 10 ms apart. Kept the load and scope scales fixed when comparing the two traces."
+      "bullet",
+      "The study was simulation only. We did not test a physical prototype."
     ],
     [
       "section",
@@ -270,23 +290,31 @@
     ],
     [
       "title",
-      "B.Tech in Electrical and Electronics Engineering"
+      "B.Tech in Mechanical Engineering"
     ],
     [
       "body",
-      "Pennar College of Engineering, Nellore    /    2022 to 2026    /    CGPA 8.2 out of 10"
+      "Sri Vikas Institute of Technology, Visakhapatnam / 2018 to 2022 / CGPA 8.4 out of 10"
     ],
     [
       "body",
-      "Coursework: Electrical Machines, Power Electronics, Measurements and Control Systems."
+      "Coursework: Strength of Materials, Machine Design, Manufacturing Processes, Metrology and CAD."
     ],
     [
       "body",
-      "Intermediate (MPC), Vasavi Junior College, Nellore / 2020 to 2022 / 93.1%"
+      "Intermediate (MPC), Apex Junior College, Visakhapatnam / 2018 / 93.6%. SSC, Gayatri Public School, Visakhapatnam / 2016 / 91.8%."
+    ],
+    [
+      "section",
+      "Certifications and training"
     ],
     [
       "body",
-      "SSC, St. Mary’s High School, Nellore / 2020 / 89.6%"
+      "Internal auditor training, ISO 9001:2015, two days, Visakhapatnam / 2025."
+    ],
+    [
+      "body",
+      "Geometric dimensioning and tolerancing workshop, one day, Visakhapatnam / 2024."
     ],
     [
       "section",
@@ -294,81 +322,77 @@
     ],
     [
       "body",
-      "MATLAB, Simulink and Excel. Bench oscilloscope and digital multimeter."
+      "SolidWorks, AutoCAD, ANSYS Workbench, Excel and Word. Vernier caliper, micrometer, height gauge and plug gauges."
     ],
     [
       "body",
-      "English and Telugu."
+      "English, Telugu and Hindi."
     ]
   ],
-  "simulation": [
+  "design": [
     [
       "name",
-      "Meera Nair"
+      "Aditya Varma"
     ],
     [
       "contact",
-      "Nellore, Andhra Pradesh    /    meera.nair@example.com"
+      "Visakhapatnam, Andhra Pradesh    /    aditya.varma@example.com    /    +91 98480 00000"
     ],
     [
       "role",
-      "Graduate Trainee, Power Electronics Simulation"
+      "Design Engineer, Mechanical Products"
+    ],
+    [
+      "body",
+      "Mechanical engineer with four years and four months of experience across design and quality. Spent twenty months in a design office on SolidWorks modelling, 2D drawings and drawing change notes. Now inspect incoming machined parts at Deccan Auto Components. Looking for a product design role with more time on modelling and drawings."
     ],
     [
       "section",
-      "Power electronics projects"
+      "Design and analysis projects"
     ],
     [
       "title",
-      "Buck converter    /    Final year project, 2026"
-    ],
-    [
-      "body",
-      "Our team of three modelled a buck converter with a 12 V supply and a 5 V output. I was responsible for the load tests in Simulink."
+      "Design and analysis of a mounting bracket / B.Tech project, 2022"
     ],
     [
       "bullet",
-      "Changed the load current from 0.5 A to 1 A and plotted output voltage against time. Used the same time scale for the current and voltage traces."
+      "Modelled a steel mounting bracket in SolidWorks and ran static analysis in ANSYS Workbench with a 2 kN load at the free end."
     ],
     [
       "bullet",
-      "Marked the minimum voltage and the recovery on the plot for our project review. The results came from the model. We did not build a hardware prototype."
+      "Compared two rib thicknesses using the same mesh and boundary conditions. The lighter rib kept the factor of safety above 2."
     ],
     [
       "title",
-      "RC low pass filter    /    Electronics lab, 2025"
-    ],
-    [
-      "body",
-      "Compared a calculated response with the measured output of a 1 kΩ, 1 µF filter. Tested at 50, 100 and 300 Hz with a 5 V peak sine wave."
+      "Base frame and bracket drawings / Eastern Marine Engineering, 2023"
     ],
     [
       "bullet",
-      "At 300 Hz, calculated a peak output of 2.34 V and measured 2.3 V on the oscilloscope."
-    ],
-    [
-      "title",
-      "Bridge rectifier    /    Power electronics lab, 2025"
-    ],
-    [
-      "body",
-      "Predicted a 100 Hz ripple for a full wave bridge supplied at 50 Hz. Checked the prediction on the bench by measuring the time between peaks. The measured period was 10 ms."
+      "Modelled four machined and sheet metal brackets in SolidWorks from old 2D drawings and checked each dimension against the print."
     ],
     [
       "bullet",
-      "Compared the traces with and without a capacitor across the load to see how much the voltage fell between peaks."
+      "Prepared dimensioned 2D drawings and a bill of materials for the base frame, then checked sizes and quantities against the assembly drawing."
     ],
     [
       "section",
-      "Industry experience"
+      "Experience"
     ],
     [
       "title",
-      "Electrical intern, Delta Motor Works, Nellore    /    June 2025"
+      "Design Engineer, Eastern Marine Engineering, Visakhapatnam / July 2022 to February 2024"
     ],
     [
       "body",
-      "Recorded phase currents for eight induction motors during supervised no load tests. Used Excel to keep repeat readings alongside the original test results."
+      "Modelled machined and sheet metal brackets in SolidWorks from old drawings and checked the dimensions against the prints. Raised drawing change notes after design reviews, updated the models and sent the revised sheets to the shop floor."
+    ],
+    [
+      "title",
+      "Quality Engineer, Deccan Auto Components, Visakhapatnam / March 2024 to present"
+    ],
+    [
+      "body",
+      "Inspect incoming machined parts against drawing dimensions with a vernier caliper, micrometer and height gauge. Record batch readings in Excel, mark parts outside drawing tolerance and prepare first-article inspection reports for new brackets."
     ],
     [
       "section",
@@ -376,23 +400,15 @@
     ],
     [
       "title",
-      "B.Tech in Electrical and Electronics Engineering"
+      "B.Tech in Mechanical Engineering"
     ],
     [
       "body",
-      "Pennar College of Engineering, Nellore    /    2022 to 2026    /    CGPA 8.2 out of 10"
+      "Sri Vikas Institute of Technology, Visakhapatnam / 2018 to 2022 / CGPA 8.4 out of 10"
     ],
     [
       "body",
-      "Coursework: Electrical Machines, Power Electronics, Measurements and Control Systems."
-    ],
-    [
-      "body",
-      "Intermediate (MPC), Vasavi Junior College, Nellore / 2020 to 2022 / 93.1%"
-    ],
-    [
-      "body",
-      "SSC, St. Mary’s High School, Nellore / 2020 / 89.6%"
+      "Intermediate (MPC), Apex Junior College, Visakhapatnam / 93.6%. SSC, Gayatri Public School, Visakhapatnam / 91.8%."
     ],
     [
       "section",
@@ -400,25 +416,25 @@
     ],
     [
       "body",
-      "MATLAB, Simulink and Excel. Bench oscilloscope and digital multimeter."
+      "SolidWorks, AutoCAD, ANSYS Workbench, Excel and Word."
     ],
     [
       "body",
-      "English and Telugu."
+      "English, Telugu and Hindi."
     ]
   ],
   "letter": [
     [
       "name",
-      "Meera Nair"
+      "Aditya Varma"
     ],
     [
       "contact",
-      "Nellore, Andhra Pradesh    /    meera.nair@example.com"
+      "Visakhapatnam, Andhra Pradesh    /    aditya.varma@example.com    /    +91 98480 00000"
     ],
     [
       "role",
-      "Application for Graduate Trainee, Electrical Testing"
+      "Application for Quality Engineer, Machined Components"
     ],
     [
       "section",
@@ -430,37 +446,37 @@
     ],
     [
       "body",
-      "I’m applying for the electrical testing trainee position at your Nellore plant. I finished my B.Tech in Electrical and Electronics Engineering this year, and I’d like to spend more of my time working at a test bench."
+      "I’m applying for the quality engineer role with your machined components team. I have four years and four months of experience in manufacturing, first in a design office and then on incoming inspection. I finished my B.Tech in Mechanical Engineering in 2022."
     ],
     [
       "body",
-      "During my internship at Delta Motor Works, I helped record the current drawn by eight induction motors. When we repeated a reading, I kept the first value in the sheet and entered the second beside it. That way, when the technician asked what had changed, we could see both readings against the same motor number."
+      "At Deccan Auto Components, I check brackets and shafts against drawing dimensions with a vernier caliper, micrometer and height gauge, and I prepare first-article inspection reports for new brackets. When a batch is outside tolerance, I mark the parts, log the defect and send the readings to the supplier so they have the actual numbers to work from."
     ],
     [
       "body",
-      "I also enjoyed the part of our electronics lab where we checked a calculation against a scope trace. For one filter, I expected 2.34 V at the output and read 2.3 V. I kept both numbers in the report. It made the discussion about measurement precision much easier during the review."
+      "Before moving to quality, I spent twenty months at Eastern Marine Engineering modelling brackets in SolidWorks and preparing 2D drawings. I have seen how a drawing gets changed and why a tolerance sits where it does, so I can read one without guessing."
     ],
     [
       "body",
-      "I’d like to learn how your team decides when to repeat a test and how it records a result before a motor leaves the shop. I’d be happy to walk you through my lab notes in an interview."
+      "I’m looking for a role where I can help plan inspections and follow up with suppliers when a dimension drifts out of tolerance. I’m comfortable with hand instruments, Excel and reading drawings, and I can learn your quality software on the job."
     ],
     [
       "body",
-      "Thank you for your time."
+      "Thank you for your time. I’d be glad to walk you through an inspection report and show how the readings are recorded."
     ],
     [
       "title",
-      "Meera Nair"
+      "Aditya Varma"
     ]
   ],
   "linkedin": [
     [
       "name",
-      "Meera Nair"
+      "Aditya Varma"
     ],
     [
       "contact",
-      "Nellore, Andhra Pradesh    /    meera.nair@example.com"
+      "Visakhapatnam, Andhra Pradesh    /    aditya.varma@example.com    /    +91 98480 00000"
     ],
     [
       "role",
@@ -472,7 +488,7 @@
     ],
     [
       "title",
-      "EEE graduate | Motor testing internship | MATLAB and Simulink"
+      "Mechanical engineer | Quality inspection and design | SolidWorks and ANSYS"
     ],
     [
       "section",
@@ -480,15 +496,15 @@
     ],
     [
       "body",
-      "I like taking a number I’ve worked out on paper and checking it on a bench. In my electronics lab, I built a simple filter and used two scope channels to see how the output changed as I turned up the frequency."
+      "I’m a mechanical engineer with four years of experience in manufacturing. I started at Eastern Marine Engineering on SolidWorks modelling and 2D drawings, and since March 2024 I’ve been in quality at Deccan Auto Components."
     ],
     [
       "body",
-      "I spent four weeks at Delta Motor Works in Nellore, helping the testing team record phase currents for induction motors. For my final year project, I ran load tests on a buck converter model in Simulink."
+      "In my current role I inspect incoming machined parts with a vernier caliper, micrometer and height gauge. I record readings in Excel, tag parts outside tolerance and prepare first-article reports. Keeping the record clear matters as much as taking the reading."
     ],
     [
       "body",
-      "I’m looking for a graduate trainee role in electrical testing or power electronics. I’d especially like to work with a team that does both simulation and bench testing."
+      "My B.Tech project was a SolidWorks and ANSYS study of a mounting bracket under a 2 kN load. I’m looking for a quality or design role with more responsibility for inspection planning and drawing releases."
     ],
     [
       "section",
@@ -496,11 +512,19 @@
     ],
     [
       "title",
-      "Electrical intern, Delta Motor Works, Nellore    /    June 2025"
+      "Quality Engineer, Deccan Auto Components, Visakhapatnam / March 2024 to present"
     ],
     [
       "body",
-      "Recorded no load currents on eight motors under supervision. Kept the original and repeat readings together in Excel, with the motor serial number on each sheet."
+      "Inspect incoming machined brackets and shafts against drawing dimensions with a vernier caliper, micrometer and height gauge. Record batch readings in Excel and mark parts outside tolerance for the quality engineer and supplier. Prepare first-article inspection reports for new and revised brackets."
+    ],
+    [
+      "title",
+      "Design Engineer, Eastern Marine Engineering, Visakhapatnam / July 2022 to February 2024"
+    ],
+    [
+      "body",
+      "Modelled machined and sheet metal brackets in SolidWorks from old 2D drawings and checked the dimensions against the prints. Prepared bills of materials for base frames and raised drawing change notes after design reviews."
     ],
     [
       "section",
@@ -508,11 +532,11 @@
     ],
     [
       "title",
-      "What happens when a converter’s load doubles?"
+      "Design and analysis of a mounting bracket"
     ],
     [
       "body",
-      "My part of our final year project was to step the load from 0.5 A to 1 A in Simulink and plot the output voltage. The trace shows where the voltage dips and how it recovers."
+      "My B.Tech team of three compared two rib thicknesses for a steel mounting bracket. I ran the static analysis in ANSYS Workbench with the same mesh and boundary conditions for both runs. The lighter version kept the factor of safety above 2. The study was simulation only."
     ],
     [
       "section",
@@ -520,15 +544,15 @@
     ],
     [
       "title",
-      "B.Tech in Electrical and Electronics Engineering"
+      "B.Tech in Mechanical Engineering"
     ],
     [
       "body",
-      "Pennar College of Engineering, Nellore    /    2022 to 2026    /    CGPA 8.2 out of 10"
+      "Sri Vikas Institute of Technology, Visakhapatnam / 2018 to 2022 / CGPA 8.4 out of 10"
     ],
     [
       "body",
-      "Intermediate (MPC), Vasavi Junior College, Nellore / 2020 to 2022 / 93.1%. SSC, St. Mary’s High School, Nellore / 2020 / 89.6%."
+      "Intermediate (MPC), Apex Junior College, Visakhapatnam / 93.6%. SSC, Gayatri Public School, Visakhapatnam / 91.8%."
     ]
   ]
 }

@@ -461,10 +461,8 @@ function Showcase() {
                   <span>ROOT ZERO · SAMPLE</span>
                   <span>ATS-READY</span>
                 </div>
-                <div className="paper-name">Meera Nair</div>
-                <div className="paper-role">
-                  Electrical Engineering Graduate
-                </div>
+                <div className="paper-name">Aditya Varma</div>
+                <div className="paper-role">Quality Engineer</div>
                 <div className="paper-line"></div>
                 <div className="paper-label">EXPERIENCE</div>
                 <div className="paper-bar w90"></div>
@@ -482,11 +480,11 @@ function Showcase() {
             </div>
             <div className="showcase-info">
               <div>
-                <span className="showcase-tag">Resumes · Sample layout</span>
-                <h3>One graduate. Three resume plans.</h3>
+                <span className="showcase-tag">Resumes · Three samples</span>
+                <h3>Three candidates. Three resume plans.</h3>
                 <p>
-                  See how Meera’s lab work and internship read in each version
-                  of her application.
+                  Compare a cleaned fresher draft, a one-job rewrite and a
+                  two-page premium set.
                 </p>
               </div>
               <a

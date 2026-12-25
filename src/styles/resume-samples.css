@@ -22,6 +22,115 @@
 .resume-story p {
   margin-top: 10px;
 }
+.resume-job {
+  margin-top: 22px;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--lime);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.025);
+}
+.resume-job-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.resume-job h4 {
+  margin: 7px 0 0;
+  font-size: 18px;
+  line-height: 1.3;
+}
+.resume-job-ad {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.resume-job ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 5px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--copy);
+}
+.resume-job li {
+  position: relative;
+  padding-left: 15px;
+}
+.resume-job li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+.resume-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.resume-keywords > span:first-child {
+  flex-basis: 100%;
+  margin-bottom: 2px;
+}
+.resume-tag {
+  padding: 2px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  color: var(--copy);
+}
+.resume-facts {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 9px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.resume-facts li {
+  position: relative;
+  padding-left: 22px;
+}
+.resume-facts li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--lime);
+  font-weight: 700;
+}
+.resume-fineprint {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.resume-linkbtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.resume-linkbtn:hover {
+  text-decoration: underline;
+}
 .resume-switch,
 .resume-files {
   display: flex;
@@ -77,9 +186,16 @@
 }
 .resume-paper img {
   width: 100%;
+  min-width: 0;
   height: auto;
   display: block;
   box-shadow: 0 8px 22px #281e1429;
+}
+.resume-paper--spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(8px, 1.2vw, 18px);
+  padding: clamp(10px, 1.5vw, 22px);
 }
 .resume-exhibit > .studio-link {
   grid-column: 1/-1;
@@ -111,13 +227,54 @@ body:has(.resume-reader[open]) {
 .reader-bar {
   position: sticky;
   top: 0;
+  z-index: 1;
   background: #10372e;
   color: white;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px 16px;
   padding: 16px 22px;
   font-size: 15px;
+}
+.reader-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
+}
+.reader-bar button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.reader-bar a:hover,
+.reader-bar button:hover {
+  text-decoration: underline;
+}
+.reader-bar button[aria-pressed="true"] {
+  color: var(--lime);
+}
+.reader-notice {
+  margin: 0;
+  padding: 12px 22px;
+  background: #f1ede4;
+  color: #465057;
+  border-bottom: 1px solid #e2dccf;
+  font:
+    13px/1.5 Arial,
+    sans-serif;
+}
+.reader-pages img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.reader-pages img + img {
+  border-top: 10px solid #ccc4b5;
 }
 .resume-reader article {
   padding: clamp(22px, 5vw, 64px);
@@ -155,6 +312,38 @@ body:has(.resume-reader[open]) {
 .resume-reader article small {
   display: block;
   margin-top: 32px;
+}
+.resume-reader article mark {
+  background: var(--lime);
+  color: var(--ink);
+  padding: 0 2px;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.resume-reader article.reader-draft h2 {
+  text-transform: lowercase;
+  color: #2a3338;
+}
+.resume-reader .reader-draft .draft-contact {
+  font-size: 14px;
+  color: #5c676e;
+}
+.resume-reader article.reader-draft h3 {
+  color: #4d5960;
+  border-top-color: #d8dde0;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.resume-reader .reader-draft .draft-body {
+  white-space: pre-line;
+}
+@media (max-width: 600px) {
+  .reader-bar {
+    flex-wrap: wrap;
+    padding: 14px 18px;
+    font-size: 14px;
+  }
 }
 @media (max-width: 900px) {
   .resume-exhibit {
