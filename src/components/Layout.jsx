@@ -28,7 +28,7 @@ const NAV = [
 
 function Brand({ showTag = false }) {
   return (
-    <a className="brand" href="/" aria-label="Root Zero home" data-cursor>
+    <a className="brand" href="/" aria-label="Root Zero home">
       <span className="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none">
           <circle cx="12" cy="12" r="7.4" stroke="currentColor" strokeWidth="1.6" />

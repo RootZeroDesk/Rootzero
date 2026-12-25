@@ -531,7 +531,7 @@
   .form-foot p { max-width: none; }
   .form-foot .btn { width: 100%; }
   .faq-answer { padding-right: 0; }
-  .cursor-dot, .cursor-ring { display: none; }
+  .cursor-mark { display: none; }
 }
 
 @media (max-width: 390px) {
@@ -544,7 +544,7 @@
 }
 
 @media (hover: none), (pointer: coarse) {
-  .cursor-dot, .cursor-ring { display: none !important; }
+  .cursor-mark { display: none !important; }
   .service-card:hover, .gap-card:hover, .showcase:hover, .process-card:hover, .principle:hover, .extra-card:hover { transform: none; }
 }
 

@@ -309,7 +309,6 @@ function ServiceCards() {
           <article
             className="service-card service-card--resume reveal"
             data-tilt
-            data-cursor="View"
           >
             <div className="card-top">
               <span className="card-index">01 / Resumes</span>
@@ -347,11 +346,7 @@ function ServiceCards() {
             </a>
           </article>
 
-          <article
-            className="service-card service-card--web reveal"
-            data-tilt
-            data-cursor="View"
-          >
+          <article className="service-card service-card--web reveal" data-tilt>
             <div className="card-top">
               <span className="card-index">02 / Websites</span>
               <span className="card-icon" aria-hidden="true">
@@ -391,7 +386,6 @@ function ServiceCards() {
           <article
             className="service-card service-card--social reveal"
             data-tilt
-            data-cursor="View"
           >
             <div className="card-top">
               <span className="card-index">03 / Social</span>

@@ -1,35 +1,23 @@
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
 
-/* Glowing comet pointer with a trailing action pill eased with GSAP quickTo. */
+/* Root Zero mark as the pointer: lime ring, clay slash. */
 export default function Cursor() {
-  const dotRef = useRef(null);
-  const ringRef = useRef(null);
+  const markRef = useRef(null);
 
   useEffect(() => {
-    const dot = dotRef.current;
-    const ring = ringRef.current;
-    if (!dot || !ring) return undefined;
+    const mark = markRef.current;
+    if (!mark) return undefined;
 
     const html = document.documentElement;
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (!finePointer || reduceMotion) return undefined;
 
-    const label = ring.querySelector("span");
-    const hoverSelector = "a, button, summary, label, select, [data-cursor]";
     let active = false;
-
-    const dotX = gsap.quickSetter(dot, "x", "px");
-    const dotY = gsap.quickSetter(dot, "y", "px");
-    const ringX = gsap.quickTo(ring, "x", { duration: 0.42, ease: "power3.out" });
-    const ringY = gsap.quickTo(ring, "y", { duration: 0.42, ease: "power3.out" });
-
-    const clearState = () => {
-      ring.classList.remove("is-hover", "is-label", "is-text");
-      dot.classList.remove("is-text");
-      if (label) label.textContent = "";
-    };
 
     const activate = () => {
       if (active) return;
@@ -39,95 +27,71 @@ export default function Cursor() {
 
     const onMove = (event) => {
       activate();
-      dotX(event.clientX);
-      dotY(event.clientY);
-      ringX(event.clientX);
-      ringY(event.clientY);
+      mark.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+    };
+
+    const onOver = (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest("input, textarea, select")) {
+        mark.classList.remove("is-hover");
+        mark.classList.add("is-text");
+        return;
+      }
+      mark.classList.remove("is-text");
+      mark.classList.toggle(
+        "is-hover",
+        Boolean(
+          target.closest(
+            "a, button, summary, label, [role='button'], [data-tilt]",
+          ),
+        ),
+      );
     };
 
     const onLeave = () => {
       active = false;
       html.classList.remove("has-cursor");
-      clearState();
+      mark.classList.remove("is-down", "is-text", "is-hover");
     };
 
-    const onDown = () => dot.classList.add("is-down");
-    const onUp = () => dot.classList.remove("is-down");
-
-    const onOver = (event) => {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-
-      if (target.closest("input, textarea")) {
-        ring.classList.remove("is-hover", "is-label");
-        ring.classList.add("is-text");
-        dot.classList.add("is-text");
-        if (label) label.textContent = "";
-        return;
-      }
-
-      const labelled = target.closest("[data-cursor]");
-      if (labelled) {
-        const text = (labelled.getAttribute("data-cursor") || "").trim();
-        if (text) {
-          ring.classList.remove("is-hover", "is-text");
-          dot.classList.remove("is-text");
-          ring.classList.add("is-label");
-          if (label) label.textContent = text;
-          return;
-        }
-      }
-
-      const hovered = target.closest(hoverSelector);
-      if (hovered) {
-        ring.classList.remove("is-label", "is-text");
-        dot.classList.remove("is-text");
-        ring.classList.add("is-hover");
-        if (label) label.textContent = "";
-        return;
-      }
-
-      clearState();
-    };
-
-    const onOut = (event) => {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-      if (event.relatedTarget instanceof Node && target.contains(event.relatedTarget)) return;
-      const left = target.closest(`${hoverSelector}, input, textarea`);
-      if (!left) return;
-      if (event.relatedTarget instanceof Element && event.relatedTarget.closest(`${hoverSelector}, input, textarea`)) {
-        return;
-      }
-      clearState();
-    };
+    const onDown = () => mark.classList.add("is-down");
+    const onUp = () => mark.classList.remove("is-down");
 
     window.addEventListener("mousemove", onMove, { passive: true });
     document.addEventListener("mouseleave", onLeave);
+    document.addEventListener("mouseover", onOver);
     window.addEventListener("mousedown", onDown);
     window.addEventListener("mouseup", onUp);
-    document.addEventListener("mouseover", onOver);
-    document.addEventListener("mouseout", onOut);
 
     return () => {
       window.removeEventListener("mousemove", onMove);
       document.removeEventListener("mouseleave", onLeave);
+      document.removeEventListener("mouseover", onOver);
       window.removeEventListener("mousedown", onDown);
       window.removeEventListener("mouseup", onUp);
-      document.removeEventListener("mouseover", onOver);
-      document.removeEventListener("mouseout", onOut);
-      gsap.killTweensOf([dot, ring]);
       html.classList.remove("has-cursor");
+      mark.classList.remove("is-down", "is-text", "is-hover");
     };
   }, []);
 
   return (
-    <>
-      <div className="cursor-dot" ref={dotRef} aria-hidden="true"></div>
-      <div className="cursor-ring" ref={ringRef} aria-hidden="true">
-        <i className="cursor-arrow">↗</i>
-        <span></span>
-      </div>
-    </>
+    <div className="cursor-mark" ref={markRef} aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle
+          className="cursor-mark__ring"
+          cx="16"
+          cy="16"
+          r="8.6"
+          strokeWidth="2.2"
+        />
+        <path
+          className="cursor-mark__slash"
+          d="M6.6 25.4 25.4 6.6"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
+      </svg>
+    </div>
   );
 }
