@@ -9,24 +9,26 @@ import { runPageAnimations } from "../lib/pageAnimations";
 gsap.registerPlugin(ScrollTrigger);
 
 const PAGE_META = [
-  { match: (p) => p === "/", body: "page-home", title: "Root Zero — Human-made resumes, websites & social presence" },
-  { match: (p) => p === "/services", body: "page-services", title: "Services — Root Zero" },
+  { match: (p) => p === "/pricing", body: "page-pricing", title: "Pricing | Root Zero" },
+  { match: (p) => p === "/", body: "page-home", title: "Root Zero | Resumes, websites and social media" },
+  { match: (p) => p === "/services", body: "page-services", title: "Services | Root Zero" },
   { match: (p) => p === "/about", body: "page-about", title: "About Root Zero" },
-  { match: (p) => p === "/why-us", body: "page-why", title: "Why Root Zero — Human judgment in an AI world" },
-  { match: (p) => p === "/contact", body: "page-contact", title: "Start a brief — Root Zero" },
+  { match: (p) => p === "/demos", body: "page-demos", title: "Demos | Root Zero" },
+  { match: (p) => p === "/contact", body: "page-contact", title: "Contact | Root Zero" },
 ];
 
 const NAV = [
   { href: "/", label: "Home", index: "01" },
   { href: "/services", label: "Services", index: "02" },
-  { href: "/why-us", label: "Why Us", index: "03" },
-  { href: "/about", label: "About", index: "04" },
-  { href: "/contact", label: "Contact", index: "05" },
+  { href: "/demos", label: "Demos", index: "03" },
+  { href: "/pricing", label: "Pricing", index: "04" },
+  { href: "/about", label: "About", index: "05" },
+  { href: "/contact", label: "Contact", index: "06" },
 ];
 
 function Brand({ showTag = false }) {
   return (
-    <a className="brand" href="/" aria-label="Root Zero — home" data-cursor>
+    <a className="brand" href="/" aria-label="Root Zero home" data-cursor>
       <span className="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none">
           <circle cx="12" cy="12" r="7.4" stroke="currentColor" strokeWidth="1.6" />
@@ -61,7 +63,7 @@ export default function Layout() {
   /* ---- Route change: body class, title, scroll position ---- */
   useLayoutEffect(() => {
     const meta = PAGE_META.find((m) => m.match(location.pathname)) || PAGE_META[0];
-    document.body.classList.remove("page-home", "page-services", "page-about", "page-why", "page-contact", "menu-open");
+    document.body.classList.remove(...PAGE_META.map(({ body }) => body), "menu-open");
     document.body.classList.add(meta.body);
     document.title = meta.title;
     setMenuOpen(false);
@@ -227,7 +229,6 @@ export default function Layout() {
       {/* Scroll progress + custom cursor */}
       <div className="scroll-progress" ref={progressRef} aria-hidden="true"></div>
       <Cursor />
-      <ThemeSwitcher />
 
       {/* ===================== HEADER ===================== */}
       <header className="site-header" ref={headerRef}>
@@ -282,7 +283,7 @@ export default function Layout() {
         <div className="mobile-contact">
           <span>Write to us</span>
           <a href="mailto:rootzero.desk@gmail.com">rootzero.desk@gmail.com</a>
-          <span>Remote-first · Async-friendly</span>
+          <span>Reply within one business day</span>
         </div>
       </div>
 
@@ -291,12 +292,13 @@ export default function Layout() {
       </main>
 
       {/* ===================== FOOTER ===================== */}
+      {location.pathname !== "/pricing" && <ThemeSwitcher />}
       <footer className="site-footer">
         <div className="container">
           <div className="footer-top">
             <div className="footer-brand">
               <Brand />
-              <p>A remote-first studio making resumes, websites, and social presence feel human again.</p>
+              <p>Resumes, websites and social media. Working remotely since 2024.</p>
             </div>
 
             <div className="footer-cols">
@@ -304,27 +306,29 @@ export default function Layout() {
                 <h4>Explore</h4>
                 <a href="/">Home</a>
                 <a href="/services">Services</a>
-                <a href="/why-us">Why Root Zero</a>
+                <a href="/pricing">Pricing</a>
+                <a href="/demos">Demos</a>
+                <a href="/about">About us</a>
                 <a href="/contact">Start a brief</a>
               </div>
               <div className="footer-col">
                 <h4>Services</h4>
-                <a href="/services#resumes">ATS-friendly resumes</a>
+                <a href="/services#resumes">Resume writing</a>
                 <a href="/services#websites">Portfolio websites</a>
                 <a href="/services#social">Social media management</a>
-                <a href="/services#extras">Add-ons &amp; more</a>
+                <a href="/services#extras">Other services</a>
               </div>
               <div className="footer-col">
                 <h4>Reach us</h4>
                 <a href="mailto:rootzero.desk@gmail.com">rootzero.desk@gmail.com</a>
                 <span>Discord &amp; WhatsApp on request</span>
-                <span>Remote-first · Async-friendly</span>
+                <span>Reply within one business day</span>
               </div>
             </div>
           </div>
           <div className="footer-bottom">
-            <span>© 2026 Root Zero. Working name — subject to rebranding.</span>
-            <span>Built by humans · No prompts were left unsupervised</span>
+            <span>© 2026 Root Zero</span>
+            <a href="/contact#faq">Payments, privacy and ownership ↗</a>
           </div>
         </div>
       </footer>

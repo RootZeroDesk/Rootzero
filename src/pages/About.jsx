@@ -13,17 +13,15 @@ export default function About() {
           <div className="page-hero-grid">
             <div>
               <span className="eyebrow">About Root Zero</span>
-              <h1 className="page-title" data-split="true">We do this <em>properly.</em></h1>
+              <h1 className="page-title" data-split="true">Meet <em>Root Zero.</em></h1>
               <div className="page-hero-tags">
                 <span className="pill-tag">Since 2024</span>
-                <span className="pill-tag">Clear scope</span>
-                <span className="pill-tag">Quotes per project</span>
-                <span className="pill-tag">Work in your name</span>
+                <a className="pill-tag" href="#story">Our story ↓</a>
+                <a className="pill-tag" href="#standards">Our standards ↓</a>
               </div>
             </div>
             <p className="page-hero-copy">
-              <strong>Root Zero is a digital studio for resumes, websites and social media.</strong>{" "}
-              We plan carefully, quote clearly and deliver on time. Good work should not be a luxury.
+              We’re a digital studio working with students, professionals and businesses. We help people explain their work in resumes, on websites and through social media.
             </p>
           </div>
         </div>
@@ -34,29 +32,27 @@ export default function About() {
           <div className="container about-root__grid">
             <div className="about-root__lead reveal">
               <span className="eyebrow">Our story</span>
-              <h2 className="about-root__title" data-split="true">It started with people getting <em>skipped.</em></h2>
+              <h2 className="about-root__title" data-split="true">It started with our <em>classmates.</em></h2>
             </div>
             <div className="about-root__body">
               <p className="reveal">
-                Friends and classmates kept getting passed over for work they could do. Their resumes
-                were filtered out before a person read them, and their projects had no place to be seen.
+                Friends and classmates were getting passed over for roles they could do. Their resumes often left out the most interesting part of a project: the decisions they made and what they found.
               </p>
               <p className="reveal">
-                So we started Root Zero in 2024. We do the work ourselves, quote clearly and keep prices
-                sensible for students and first-time founders.
+                That gap is why we started Root Zero in 2024. A circuit diagram, a graph and a few sentences about a decision can tell someone more than a list of software names.
               </p>
               <p className="about-root__pull reveal">
-                “If we can help you get through the door, we have done our job.”
+                <a href="/demos?show=students">See how a student project can look ↗</a>
               </p>
             </div>
           </div>
 
           <div className="container">
             <dl className="about-facts" data-stagger>
-              <div className="reveal"><dt>Studio started</dt><dd>2024</dd></div>
-              <div className="reveal"><dt>Resumes from</dt><dd>₹299</dd></div>
-              <div className="reveal"><dt>Monthly hosting on static sites</dt><dd>₹0</dd></div>
-              <div className="reveal"><dt>Work done in-house</dt><dd>100%</dd></div>
+              <div className="reveal"><dt>Studio started</dt><dd>In 2024</dd></div>
+              <div className="reveal"><dt>Services</dt><dd>3</dd></div>
+              <div className="reveal"><dt>Demo projects</dt><dd>7</dd></div>
+              <div className="reveal"><dt>Business days to reply</dt><dd>1</dd></div>
             </dl>
           </div>
         </section>
@@ -66,10 +62,10 @@ export default function About() {
             <div className="team-root__head">
               <div className="reveal">
                 <span className="eyebrow">Our standards</span>
-                <h2 className="section-title" data-split="true">What proper work <em>looks like.</em></h2>
+                <h2 className="section-title" data-split="true">What you can <em>expect.</em></h2>
               </div>
               <p className="section-side reveal">
-                The rules we run every project by. You are allowed to hold us to them.
+                We work remotely. You can review drafts and ask questions by email, WhatsApp or Discord.
               </p>
             </div>
 
@@ -83,8 +79,8 @@ export default function About() {
                     </svg>
                   </span>
                 </div>
-                <h3>Clear scope</h3>
-                <p>Scope, price and timeline agreed before we start.</p>
+                <h3>A written quote</h3>
+                <p>We confirm the work, delivery date, fee and revisions before you pay.</p>
               </article>
 
               <article className="principle reveal">
@@ -96,8 +92,8 @@ export default function About() {
                     </svg>
                   </span>
                 </div>
-                <h3>Made by hand</h3>
-                <p>Written, designed and built for your brief. No templates, no copy-paste.</p>
+                <h3>Personal review</h3>
+                <p>We check the details with you and ask before sharing documents with outside tools.</p>
               </article>
 
               <article className="principle principle--wide reveal">
@@ -110,9 +106,10 @@ export default function About() {
                   </span>
                 </div>
                 <h3>Yours to keep</h3>
-                <p>Files, accounts and code stay in your name.</p>
+                <p>After final payment, you receive your files, accounts and code.</p>
               </article>
             </div>
+            <a className="studio-link" href="/contact#faq">How we handle payments and privacy ↗</a>
           </div>
         </section>
       </div>

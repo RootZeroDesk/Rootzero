@@ -700,7 +700,7 @@ export default function Northline() {
         <div>
           <Mark />
           <span>Fictional studio · Custom / Brand demo by Root Zero</span>
-          <a href="/services#website-demos">All website demos ↗</a>
+          <a href="/demos">All demos ↗</a>
         </div>
       </footer>
       <dialog

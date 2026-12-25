@@ -1,4 +1,4 @@
-import WebGLBackground from "../components/WebGLBackground";
+import WebGLBackground from "../../components/WebGLBackground";
 
 export default function WhyUs() {
   return (

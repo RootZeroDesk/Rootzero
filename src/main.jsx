@@ -10,6 +10,7 @@ import "./styles/themes.css";
 import "./styles/cursor.css";
 import "./styles/services.css";
 import "./styles/website-demos.css";
+import "./styles/studio.css";
 
 document.documentElement.classList.add("js", "gsap-ready");
 

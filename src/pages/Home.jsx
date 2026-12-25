@@ -9,28 +9,26 @@ export default function Home() {
       <WebGLBackground variant="hero" />
       <div className="container hero-inner">
         <div className="hero-copy">
-          <span className="eyebrow hero-kicker">Root Zero · Remote-first digital studio</span>
+          <span className="eyebrow hero-kicker">Root Zero Studio</span>
 
           <h1 className="hero-title">
-            <span className="line"><span className="line-inner" style={{ "--d": "0s" }}>Built by</span></span>
-            <span className="line"><span className="line-inner" style={{ "--d": ".1s" }}><em>people</em>, not</span></span>
-            <span className="line"><span className="line-inner" style={{ "--d": ".2s" }}><em>prompts.</em></span></span>
+            <span className="line"><span className="line-inner" style={{ "--d": "0s" }}>Show</span></span>
+            <span className="line"><span className="line-inner" style={{ "--d": ".1s" }}>what you</span></span>
+            <span className="line"><span className="line-inner" style={{ "--d": ".2s" }}><em>do best.</em></span></span>
           </h1>
 
           <p className="hero-sub">
-            We make your work easier to notice — with clear resumes, fast websites you can
-            keep online for free, and a social presence built to stay consistent.
+            We write resumes, build portfolios and business websites, and manage social media for students, creators and businesses.
           </p>
 
           <div className="hero-actions">
             <a className="btn btn--solid magnetic" href="/services">Explore services <span className="arrow">↗</span></a>
-            <a className="btn btn--ghost magnetic" href="/why-us">Why a human studio?</a>
+            <a className="btn btn--ghost magnetic" href="/demos">View demos</a>
           </div>
 
           <ul className="hero-meta">
-            <li>Resumes · Websites · Social</li>
-            <li>Async-first, worldwide</li>
-            <li>You keep every file</li>
+            <li>Written quotes</li>
+            <li>Reply within one business day</li>
           </ul>
         </div>
 
@@ -49,7 +47,7 @@ export default function Home() {
               <div className="fc-bar"><i></i><i></i><i></i><span>yourname.studio</span></div>
               <div className="fc-browser-body">
                 <div className="fc-nav"></div>
-                <div className="fc-word">Work that<br /><em>speaks</em> first.</div>
+                <div className="fc-word">Selected<br /><em>projects.</em></div>
                 <span className="fc-circle"></span>
                 <div className="fc-pills"><span></span><span></span><span></span></div>
               </div>
@@ -78,8 +76,8 @@ export default function Home() {
               <div className="fc-foot">PLANNED · DESIGNED · POSTED</div>
             </div>
 
-            <span className="float-chip chip--a"><i className="chip-dot"></i>Human-written, start to finish</span>
-            <span className="float-chip chip--b"><i className="chip-dot"></i>One team, start to handover</span>
+            <span className="float-chip chip--a"><i className="chip-dot"></i>Portfolio preview</span>
+            <span className="float-chip chip--b"><i className="chip-dot"></i>Ready for review</span>
           </div>
         </div>
       </div>
@@ -88,6 +86,23 @@ export default function Home() {
     </section>
 
     
+    <div className="marquee" aria-hidden="true">
+      <div className="marquee-track">
+        {[0,1].map(copy=>["Resume writing","Student portfolios","Interactive projects","Business websites","Social media","Site care"].map(label=>
+          <span className="marquee-item" key={copy+label}>{label} <i>✳</i></span>
+        ))}
+      </div>
+    </div>
+    <ServiceCards/>
+    <Showcase/>
+    <Process/>
+    </>
+  );
+}
+
+// Retain the previous long sections without rendering or animating them.
+function HiddenHomeSections() {
+  return <>
     <div className="marquee" aria-hidden="true">
       <div className="marquee-track">
         <span className="marquee-item">ATS-friendly resumes <i>✦</i></span>
@@ -155,16 +170,19 @@ export default function Home() {
     </section>
 
     
-    <section className="section" id="services">
+    </>;
+}
+
+function ServiceCards(){
+  return <section className="section" id="services">
       <div className="container">
         <div className="section-head">
           <div>
-            <span className="eyebrow">02 — What we do</span>
-            <h2 className="section-title reveal" data-split>Three tracks. One standard: <em>work we'd sign.</em></h2>
+            <span className="eyebrow">01 / Services</span>
+            <h2 className="section-title reveal" data-split>What are you <em>working on?</em></h2>
           </div>
           <p className="section-side reveal" style={{ "--d": ".15s" }}>
-            Pick one track or combine them. Every project starts with a short brief and a
-            clear written scope — deliverables, timeline, revision rounds, and fee.
+            Applying for an internship, opening a studio or looking after a growing business? Start with the part you need help with.
           </p>
         </div>
 
@@ -179,13 +197,12 @@ export default function Home() {
                 </svg>
               </span>
             </div>
-            <h3 className="card-title">Resumes that read <em>clean</em> — to systems and to people.</h3>
-            <p className="card-copy">Single-column, recruiter-readable documents rebuilt around your real impact. No keyword stuffing, no formatting tricks that backfire.</p>
+            <h3 className="card-title">Applying for a <em>new role?</em></h3>
+            <p className="card-copy">A college project can say a lot about your skills. We help you explain what you did, how you did it and what you learned.</p>
             <ul className="card-list">
-              <li>Strict single-column, ATS-friendly layout</li>
-              <li>Bullet rewrites built on action and impact</li>
-              <li>PDF + editable Word file</li>
-              <li>NDA-aware redaction on request</li>
+              <li>Campus placements and internships</li>
+              <li>Career changes</li>
+              <li>Technical and specialist roles</li>
             </ul>
             <a className="card-cta" href="/services#resumes">Explore resumes <span aria-hidden="true">↗</span></a>
           </article>
@@ -200,13 +217,12 @@ export default function Home() {
                 </svg>
               </span>
             </div>
-            <h3 className="card-title">Websites that load fast and stay <em>free to host</em>.</h3>
-            <p className="card-copy">Portfolios, landing pages, and business sites built for static hosting — quick, secure, and deployed without a monthly hosting bill.</p>
+            <h3 className="card-title">Need a place to <em>show your work?</em></h3>
+            <p className="card-copy">Give someone one link where they can explore your projects, see what you offer and get in touch.</p>
             <ul className="card-list">
-              <li>Responsive, mobile-first builds</li>
-              <li>Deployed on Cloudflare Pages or Vercel</li>
-              <li>Contact forms with spam protection</li>
-              <li>Full code &amp; repository handover</li>
+              <li>Student portfolios</li>
+              <li>Interactive engineering projects</li>
+              <li>Creator and business websites</li>
             </ul>
             <a className="card-cta" href="/services#websites">Explore websites <span aria-hidden="true">↗</span></a>
           </article>
@@ -222,13 +238,12 @@ export default function Home() {
                 </svg>
               </span>
             </div>
-            <h3 className="card-title">Social pages that stay <em>alive</em>, on brand and on schedule.</h3>
-            <p className="card-copy">Profile polish, a content calendar, and designed posts that keep showing up — so your feed looks like one brand, not a scrapbook.</p>
+            <h3 className="card-title">Too busy to <em>post regularly?</em></h3>
+            <p className="card-copy">Send us the photos and clips you already have. We turn them into a week of posts you can review together.</p>
             <ul className="card-list">
-              <li>Profile audit, bio &amp; highlight polish</li>
-              <li>Content calendar and captions</li>
-              <li>Carousels, posts &amp; basic Reel edits</li>
-              <li>Monthly performance summary</li>
+              <li>Account setup</li>
+              <li>Individual designs and Reel edits</li>
+              <li>Monthly management</li>
             </ul>
             <a className="card-cta" href="/services#social">Explore social <span aria-hidden="true">↗</span></a>
           </article>
@@ -237,16 +252,17 @@ export default function Home() {
     </section>
 
     
-    <section className="section section--light" id="work">
+}
+function Showcase(){
+  return <section className="section section--light" id="work">
       <div className="container">
         <div className="section-head">
           <div>
-            <span className="eyebrow">03 — Inside the work</span>
-            <h2 className="section-title reveal" data-split>What actually lands in your <em>inbox</em>.</h2>
+            <span className="eyebrow">02 / Demos</span>
+            <h2 className="section-title reveal" data-split>See the work <em>up close.</em></h2>
           </div>
           <p className="section-side reveal" style={{ "--d": ".15s" }}>
-            Real formats, not mood boards. Every track ends with clean, usable files —
-            and you keep all of them.
+            These examples use fictional profiles. Open a sample to try it, or <a className="link-arrow" href="/demos">browse all demos ↗</a>
           </p>
         </div>
 
@@ -256,8 +272,8 @@ export default function Home() {
             <div className="showcase-visual">
               <div className="paper-resume" aria-hidden="true">
                 <div className="paper-top"><span>ROOT ZERO · SAMPLE</span><span>ATS-READY</span></div>
-                <div className="paper-name">Aarav Mehta</div>
-                <div className="paper-role">Product Analyst · 3 yrs experience</div>
+                <div className="paper-name">Alex Morgan</div>
+                <div className="paper-role">Product Design Student</div>
                 <div className="paper-line"></div>
                 <div className="paper-label">EXPERIENCE</div>
                 <div className="paper-bar w90"></div>
@@ -266,17 +282,17 @@ export default function Home() {
                 <div className="paper-label">SKILLS</div>
                 <div className="paper-bar w90"></div>
                 <div className="paper-bar w78"></div>
-                <span className="paper-stamp">HUMAN<br />MADE</span>
+                <span className="paper-stamp">ROOT<br />ZERO</span>
               </div>
             </div>
             <div className="showcase-info">
               <div>
                 <span className="showcase-tag">Resumes · Sample layout</span>
-                <h3>One clean page. Nothing for a parser to trip on.</h3>
-                <p>Single-column structure, selectable text, and bullets that lead with impact. Sensitive details can be generalised or redacted on request.</p>
+                <h3>Two college projects on one page.</h3>
+                <p>See how Alex describes a campus app and a route planner before listing tools and education.</p>
               </div>
-              <a className="showcase-stretch" href="/services#resumes" aria-label="Explore resume services"></a>
-              <a className="showcase-arrow" href="/services#resumes" aria-hidden="true" tabIndex="-1">↗</a>
+              <a className="showcase-stretch" href="/demos?show=resumes" aria-label="View resume demo"></a>
+              <a className="showcase-arrow" href="/demos?show=resumes" aria-hidden="true" tabIndex="-1">↗</a>
             </div>
           </article>
 
@@ -287,7 +303,7 @@ export default function Home() {
                 <div className="mock-browser-bar"><i></i><i></i><i></i><span>yourname.studio</span></div>
                 <div className="mock-browser-page">
                   <small>PORTFOLIO · BUILT BY ROOT ZERO</small>
-                  <b>Work that<br /><em>speaks</em> first.</b>
+                  <b>Kavya’s<br /><em>circuits.</em></b>
                   <span className="mock-browser-orb"></span>
                   <div className="mock-browser-pills"><i></i><i></i><i></i></div>
                 </div>
@@ -296,11 +312,11 @@ export default function Home() {
             <div className="showcase-info">
               <div>
                 <span className="showcase-tag">Websites · Sample build</span>
-                <h3>Fast to load. Free to keep online.</h3>
-                <p>Responsive builds deployed on static hosting like Cloudflare Pages or Vercel — no monthly hosting bill for us to pass on to you.</p>
+                <h3>What happens when the frequency changes?</h3>
+                <p>Try Kavya’s circuit models. Switch the input frequency and compare the voltage traces.</p>
               </div>
-              <a className="showcase-stretch" href="/services#websites" aria-label="Explore website services"></a>
-              <a className="showcase-arrow" href="/services#websites" aria-hidden="true" tabIndex="-1">↗</a>
+              <a className="showcase-stretch" href="/demos?show=students" aria-label="View student portfolios"></a>
+              <a className="showcase-arrow" href="/demos?show=students" aria-hidden="true" tabIndex="-1">↗</a>
             </div>
           </article>
 
@@ -316,11 +332,11 @@ export default function Home() {
             <div className="showcase-info">
               <div>
                 <span className="showcase-tag">Social · Sample grid</span>
-                <h3>A feed that looks like one brand.</h3>
-                <p>Profile polish, a content calendar, and designed posts that stay consistent even when you're busy running the business.</p>
+                <h3>A week at Northline Studio.</h3>
+                <p>See how a room tour, a materials poll and a look inside Aster House fit into one week.</p>
               </div>
-              <a className="showcase-stretch" href="/services#social" aria-label="Explore social media services"></a>
-              <a className="showcase-arrow" href="/services#social" aria-hidden="true" tabIndex="-1">↗</a>
+              <a className="showcase-stretch" href="/demos?show=social" aria-label="See sample posts"></a>
+              <a className="showcase-arrow" href="/demos?show=social" aria-hidden="true" tabIndex="-1">↗</a>
             </div>
           </article>
         </div>
@@ -328,7 +344,9 @@ export default function Home() {
     </section>
 
     
-    <section className="section" id="why">
+}
+function HiddenComparison(){
+  return <section className="section" id="why">
       <div className="container">
         <div className="why-layout">
           <div className="why-sticky reveal">
@@ -376,16 +394,17 @@ export default function Home() {
     </section>
 
     
-    <section className="section" id="process" style={{ paddingTop: 0 }}>
+}
+function Process(){
+  return <><section className="section" id="process">
       <div className="container">
         <div className="section-head">
           <div>
-            <span className="eyebrow">05 — How we work</span>
-            <h2 className="section-title reveal" data-split>Simple, async, and <em>accountable</em>.</h2>
+            <span className="eyebrow">03 / How we work</span>
+            <h2 className="section-title reveal" data-split>From your first message to the <em>final files.</em></h2>
           </div>
           <p className="section-side reveal" style={{ "--d": ".15s" }}>
-            Remote-first across Discord, WhatsApp, and email — so progress never waits
-            for a meeting that could have been a message.
+            We work over email, WhatsApp or Discord. You can review the draft in your own time and send your feedback in one place.
           </p>
         </div>
 
@@ -393,7 +412,7 @@ export default function Home() {
           <article className="process-card reveal">
             <span className="process-step">01</span>
             <h3>Tell us the goal</h3>
-            <p>Share the role, the business, or the brand — plus anything that's off limits. A short brief is enough to start.</p>
+            <p>Send the job listing, a project report or a link to your page. Include your deadline and anything you want kept private.</p>
             <small>Intake</small>
           </article>
           <article className="process-card reveal">
@@ -405,13 +424,13 @@ export default function Home() {
           <article className="process-card reveal">
             <span className="process-step">03</span>
             <h3>We build, you review</h3>
-            <p>Work starts once the brief and advance are in. You review against the agreed scope, with capped rounds so nothing drags.</p>
-            <small>Capped revisions</small>
+            <p>Once we have your materials and advance, we prepare a draft. Point out anything that feels off and we’ll make the agreed changes.</p>
+            <small>Revisions</small>
           </article>
           <article className="process-card reveal">
             <span className="process-step">04</span>
             <h3>Handover &amp; ownership</h3>
-            <p>Final files, code, and account access are transferred after settlement. Everything we made is yours to keep.</p>
+            <p>After final payment, we send the files included in your plan. For websites, you also get the code and account access.</p>
             <small>Yours to keep</small>
           </article>
         </div>
@@ -424,20 +443,18 @@ export default function Home() {
         <div className="cta-panel reveal-scale">
           <WebGLBackground variant="cta" />
           <div className="cta-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <span className="eyebrow eyebrow--bare">Ready when you are</span>
-          <h2 className="cta-title">Let's make your next move look <em>serious</em>.</h2>
+          <span className="eyebrow eyebrow--bare">Get in touch</span>
+          <h2 className="cta-title">What’s your <em>deadline?</em></h2>
           <p className="cta-copy">
-            Tell us what you need — a resume, a website, or a social presence — and we'll reply
-            with a clear scope, an honest timeline, and a fee. No pressure, no jargon.
+            If you have an application closing soon or a launch date in mind, tell us when. We’ll check what we can finish in time.
           </p>
           <div className="cta-actions">
             <a className="btn btn--solid magnetic" href="/contact">Start a brief <span className="arrow">↗</span></a>
-            <a className="btn btn--ghost magnetic" href="/services">Browse services</a>
+            <a className="btn btn--ghost magnetic" href="/pricing">Compare plans</a>
           </div>
         </div>
       </div>
     </section>
   
-    </>
-  );
+    </>;
 }

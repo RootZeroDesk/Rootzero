@@ -1,12 +1,12 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
-const ROOT = "/services#website-demos";
+const ROOT = "/demos";
 const Northline = lazy(() => import("./Northline"));
 const AsterWalk = lazy(() => import("./AsterWalk"));
 
-function DemoBar({ tier, price }) {
-  return <div className="sample-banner"><span>ROOT ZERO DEMO / {tier} · {price} · FICTIONAL SAMPLE</span><Link to={ROOT}>← All website demos</Link></div>;
+function DemoBar({ tier }) {
+  return <div className="sample-banner"><span>ROOT ZERO DEMO / {tier} · FICTIONAL SAMPLE</span><Link to={ROOT}>← All demos</Link></div>;
 }
 
 function SampleFooter({ name }) {
@@ -15,7 +15,7 @@ function SampleFooter({ name }) {
 
 function Starter() {
   return <div className="sample-site sample-site--starter">
-    <DemoBar tier="Starter / Student" price="₹999–₹1,999" />
+    <DemoBar tier="Starter / Student" />
     <header className="student-nav"><a href="#top" className="student-logo">alex<span>.</span></a><nav aria-label="Portfolio navigation"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
     <main id="top">
       <section className="student-hero">
@@ -49,7 +49,7 @@ function Creator() {
     setDrafted(true);
   };
   return <div className="sample-site sample-site--creator">
-    <DemoBar tier="Pro / Creator" price="₹3,999–₹5,999" />
+    <DemoBar tier="Pro / Creator" />
     <header className="creator-nav"><a href="#top">MIRA<span>✳</span>STUDIO</a><nav aria-label="Studio navigation"><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Let's talk</a></nav></header>
     <main id="top">
       <section className="creator-hero"><div><span>INDEPENDENT DESIGNER / DIGITAL & IDENTITY</span><h1>Ideas made<br /><em>impossible</em><br />to ignore.</h1><p>I create identities and digital experiences for people who see things differently.</p><a href="#work">Explore the work </a></div><aside aria-hidden="true"><div className="creator-orbit"><i>✳</i></div><small>THINKING FORWARD / MAKING WITH FEELING</small></aside></section>

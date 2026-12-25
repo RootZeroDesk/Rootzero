@@ -1,8 +1,12 @@
 import { useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { enquiries } from "../data/pricing";
 
 /* Contact form: sends the brief to our Resend-backed endpoint, which emails
    rootzero.desk@gmail.com. Shows sending, success and error states in place. */
 export default function BriefForm() {
+  const [params] = useSearchParams();
+  const plan = enquiries.get(params.get("plan"));
   const formRef = useRef(null);
   const [status, setStatus] = useState(null);
 
@@ -68,19 +72,19 @@ export default function BriefForm() {
 
           <div className="field">
             <label htmlFor="service">Enquiry <span>*</span></label>
-            <select id="service" name="service" defaultValue="" required>
-              <option value="" disabled>Choose a track</option>
+            <select id="service" name="service" defaultValue={plan?.service || ""} required>
+              <option value="" disabled>Choose a service</option>
               <option value="Resume / CV">Resume / CV</option>
               <option value="Portfolio or business website">Portfolio or business website</option>
               <option value="Social media management">Social media management</option>
-              <option value="Site care or add-on">Site care or add-on</option>
-              <option value="Not sure yet">Not sure yet — help me choose</option>
+              <option value="Site care or add-on">Site care or other services</option>
+              <option value="Not sure yet">Not sure yet</option>
             </select>
           </div>
 
           <div className="field field--full">
             <label htmlFor="message">What are you trying to achieve? <span>*</span></label>
-            <textarea id="message" name="message" placeholder="A few lines about your background, your goal, and anything we should keep private." required maxLength={6000}></textarea>
+            <textarea id="message" name="message" defaultValue={plan ? `I'd like a quote for ${plan.name}.\n` : ""} placeholder="A few lines about your background, your goal, and anything we should keep private." required maxLength={6000}></textarea>
           </div>
         </div>
 
@@ -91,7 +95,7 @@ export default function BriefForm() {
         </div>
 
         <div className="form-foot">
-          <p>Your details stay with Root Zero. We never share them, and we don't paste client documents into AI tools without consent.</p>
+          <p>We keep your details private and ask permission before sharing documents with external tools.</p>
           <button className="btn btn--solid magnetic" type="submit" disabled={sending}>
             {sending ? "Sending" : "Send enquiry"} <span className="arrow">↗</span>
           </button>

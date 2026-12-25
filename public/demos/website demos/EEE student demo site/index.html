@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kavya Reddy · Electrical & Electronics Engineering</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32'%3E%3Cpath d='M0 16h7L13 5l8 22L29 5l6 11h7' fill='none' stroke='%23df481c' stroke-width='4'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Kavya’s EEE project portfolio. Explore three circuit studies with interactive voltage plots and sample data."
+    />
+    <script>
+      // Resolve local files from both directory URLs and Vercel's slashless URLs.
+      if (location.pathname.endsWith("EEE%20student%20demo%20site")) {
+        const base = document.createElement("base");
+        base.href = location.pathname + "/";
+        document.head.append(base);
+      }
+    </script>
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./lenis.min.js"></script>
+    <script defer src="./app.js"></script>
+    <script defer src="./offline-resume.js"></script>
+    <script defer src="./scope.min.js"></script>
+  </head>
+  <body>
+    <header id="top">
+      <div class="wrap bar">
+        <a class="brand" href="#top"
+          ><svg viewBox="0 0 42 32" aria-hidden="true">
+            <path
+              d="M0 16h7L13 5l8 22L29 5l6 11h7"
+              fill="none"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-width="4"
+            /></svg
+          >Kavya Reddy</a
+        >
+        <nav>
+          <a href="#projects">Projects</a><a href="#about">About</a
+          ><a href="#contact">Contact</a>
+        </nav>
+        <a class="download" href="./Kavya-Reddy-Resume.pdf" download="Kavya-Reddy-Resume.pdf"
+          ><svg viewBox="0 0 20 20" aria-hidden="true">
+            <path
+              d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            /></svg
+          ><span>Download </span>Resume</a
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div class="intro">
+          <div class="eyebrow"><i></i> Open to internships</div>
+          <h1>Kavya Reddy<span>.</span></h1>
+          <h2>Electrical &amp; Electronics Engineering</h2>
+          <p>
+            I’m in my third year of EEE in Nellore. These are three circuits I
+            studied, with the traces and calculations you can check for
+            yourself.
+          </p>
+          <a class="jump" href="#projects"
+            >Explore my projects <span>↓</span></a
+          >
+        </div>
+        <div id="instrument" aria-hidden="true"></div>
+      </section>
+      <section id="projects">
+        <div class="section-head">
+          <h2>Selected projects <sup>03</sup></h2>
+          <button id="motion"></button>
+        </div>
+        <div id="cards"></div>
+        <article id="study" tabindex="-1">
+          <div class="study-head">
+            <div>
+              <small id="number"></small>
+              <h2 id="title"></h2>
+            </div>
+            <a href="#projects">All projects ↑</a>
+          </div>
+          <p id="summary"></p>
+          <div class="experiment">
+            <div>
+              <small>Try it yourself</small>
+              <h3 id="setting"></h3>
+            </div>
+            <div id="choices"></div>
+            <div id="measure"></div>
+          </div>
+          <div class="lab">
+            <div class="scope">
+              <div class="panel-title">
+                <h3>Voltage waveforms</h3>
+                <span class="mono">SIMULATION</span>
+              </div>
+              <div id="legend"></div>
+              <div class="graph">
+                <div id="plot"></div>
+                <output id="tooltip" hidden></output>
+              </div>
+              <input
+                id="probe"
+                type="range"
+                min="0"
+                max="600"
+                value="150"
+                aria-label="Sample time"
+              />
+              <div class="hint">
+                Move over the plot or drag the slider to read values.
+              </div>
+            </div>
+            <div class="values">
+              <div class="panel-title">
+                <h3>Sample values</h3>
+                <button id="csv">CSV ↓</button>
+              </div>
+              <table id="table"></table>
+            </div>
+          </div>
+          <div id="finding"></div>
+          <details>
+            <summary>How I calculated it</summary>
+            <p id="method"></p>
+          </details>
+        </article>
+      </section>
+      <section id="about">
+        <h2>About me</h2>
+        <div>
+          <p>
+            I’m studying for a B.Tech in EEE, graduating in 2028. My favourite
+            part of lab is comparing a calculated result with the trace on the
+            scope.
+          </p>
+          <p>
+            I’m looking for an internship in power electronics or circuit
+            testing.
+          </p>
+        </div>
+        <div>
+          <small>Tools I use</small>
+          <p>MATLAB, Simulink, LTspice<br />Oscilloscope, digital multimeter</p>
+        </div>
+      </section>
+      <footer id="contact">
+        <div>
+          <small>Contact</small>
+          <h2>
+            <a href="mailto:kavya.reddy@example.com"
+              >kavya.reddy@example.com ↗</a
+            >
+          </h2>
+        </div>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+      <aside>
+        Student portfolio demo by Root Zero. Profile and contact details are
+        fictional. All results are calculated examples.
+      </aside>
+    </main>
+  </body>
+</html>
