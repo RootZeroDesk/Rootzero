@@ -52,26 +52,19 @@ export default function Cursor() {
     const onLeave = () => {
       active = false;
       html.classList.remove("has-cursor");
-      mark.classList.remove("is-down", "is-text", "is-hover");
+      mark.classList.remove("is-text", "is-hover");
     };
-
-    const onDown = () => mark.classList.add("is-down");
-    const onUp = () => mark.classList.remove("is-down");
 
     window.addEventListener("mousemove", onMove, { passive: true });
     document.addEventListener("mouseleave", onLeave);
     document.addEventListener("mouseover", onOver);
-    window.addEventListener("mousedown", onDown);
-    window.addEventListener("mouseup", onUp);
 
     return () => {
       window.removeEventListener("mousemove", onMove);
       document.removeEventListener("mouseleave", onLeave);
       document.removeEventListener("mouseover", onOver);
-      window.removeEventListener("mousedown", onDown);
-      window.removeEventListener("mouseup", onUp);
       html.classList.remove("has-cursor");
-      mark.classList.remove("is-down", "is-text", "is-hover");
+      mark.classList.remove("is-text", "is-hover");
     };
   }, []);
 

@@ -35,9 +35,6 @@ html.has-cursor .cursor-mark.is-hover svg {
 html.has-cursor .cursor-mark.is-text {
   opacity: 0;
 }
-html.has-cursor .cursor-mark.is-down {
-  scale: 0.88;
-}
 @media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
   .cursor-mark {
     display: none !important;
