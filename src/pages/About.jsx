@@ -15,7 +15,7 @@ export default function About() {
               <span className="eyebrow">About Root Zero</span>
               <h1 className="page-title" data-split="true">Meet <em>Root Zero.</em></h1>
               <div className="page-hero-tags">
-                <span className="pill-tag">Since 2024</span>
+                <span className="pill-tag">Since 2026</span>
                 <a className="pill-tag" href="#story">Our story ↓</a>
                 <a className="pill-tag" href="#standards">Our standards ↓</a>
               </div>
@@ -39,7 +39,7 @@ export default function About() {
                 Friends and classmates were getting passed over for roles they could do. Their resumes often left out the most interesting part of a project: the decisions they made and what they found.
               </p>
               <p className="reveal">
-                That gap is why we started Root Zero in 2024. A circuit diagram, a graph and a few sentences about a decision can tell someone more than a list of software names.
+                That gap is why we started Root Zero in 2026. A circuit diagram, a graph and a few sentences about a decision can tell someone more than a list of software names.
               </p>
               <p className="about-root__pull reveal">
                 <a href="/demos?show=students">See how a student project can look ↗</a>
@@ -49,7 +49,7 @@ export default function About() {
 
           <div className="container">
             <dl className="about-facts" data-stagger>
-              <div className="reveal"><dt>Studio started</dt><dd>In 2024</dd></div>
+              <div className="reveal"><dt>Studio started</dt><dd>In 2026</dd></div>
               <div className="reveal"><dt>Services</dt><dd>3</dd></div>
               <div className="reveal"><dt>Demo projects</dt><dd>7</dd></div>
               <div className="reveal"><dt>Business days to reply</dt><dd>1</dd></div>

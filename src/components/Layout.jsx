@@ -298,7 +298,7 @@ export default function Layout() {
           <div className="footer-top">
             <div className="footer-brand">
               <Brand />
-              <p>Resumes, websites and social media. Working remotely since 2024.</p>
+              <p>Resumes, websites and social media. Working remotely since 2026.</p>
             </div>
 
             <div className="footer-cols">
