@@ -1,3 +1,4 @@
+import Arrow from "../components/Arrow";
 import BriefForm from "../components/BriefForm";
 import StudioHero from "../components/StudioHero";
 
@@ -43,8 +44,8 @@ export default function Contact() {
           </>
         }
         links={[
-          ["Send an enquiry ↓", "#brief"],
-          ["Common questions ↓", "#faq"],
+          [<>Send an enquiry <Arrow down /></>, "#brief"],
+          [<>Common questions <Arrow down /></>, "#faq"],
         ]}
       >
         Tell us what you need and when you need it. We’ll reply within one
@@ -66,14 +67,14 @@ export default function Contact() {
               private documents and confidential project files out of this form.
             </p>
             <a className="studio-link" href="mailto:rootzero.desk@gmail.com">
-              rootzero.desk@gmail.com ↗
+              rootzero.desk@gmail.com <Arrow />
             </a>
             <p>
               Prefer WhatsApp or Discord? We can share those details in our
               reply.
             </p>
             <a className="studio-link" href="#faq">
-              Payments, privacy and ownership ↓
+              Payments, privacy and ownership <Arrow down />
             </a>
           </div>
           <div className="brief-form reveal">

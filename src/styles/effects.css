@@ -102,9 +102,13 @@ html.is-booting .page-veil {
 }
 
 /* Marquee is driven by a GSAP timeline (with scroll velocity skew). */
-.gsap-ready .marquee-track,
-.gsap-ready .marquee:hover .marquee-track {
+.gsap-ready .marquee-track {
   animation: none !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gsap-ready .marquee:hover .marquee-track {
+    animation: none !important;
+  }
 }
 
 /* Subtle lift of the WebGL layer on dark heroes for depth. */

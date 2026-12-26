@@ -41,14 +41,20 @@
   font-weight: 700;
   transition: background 0.18s;
 }
-.rates-nav button:hover {
-  background: var(--surface-2);
+@media (hover: hover) and (pointer: fine) {
+  .rates-nav button:hover {
+    background: var(--surface-2);
+  }
 }
-.rates-nav [aria-pressed="true"],
-.rates-nav [aria-pressed="true"]:hover,
-.rates tfoot a:hover {
+.rates-nav [aria-pressed="true"] {
   background: var(--lime);
   color: var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .rates-nav [aria-pressed="true"]:hover, .rates tfoot a:hover {
+    background: var(--lime);
+    color: var(--ink);
+  }
 }
 .rates-intro,
 .rates-note,
@@ -105,8 +111,10 @@
   color: var(--copy);
   font-size: 14px;
 }
-.rates tbody tr:hover {
-  background: var(--surface);
+@media (hover: hover) and (pointer: fine) {
+  .rates tbody tr:hover {
+    background: var(--surface);
+  }
 }
 .rates-yes {
   font:
@@ -181,8 +189,10 @@
   padding: 15px 0;
   font-size: 15px;
 }
-.rates-options a:hover {
-  color: var(--lime);
+@media (hover: hover) and (pointer: fine) {
+  .rates-options a:hover {
+    color: var(--lime);
+  }
 }
 .rates-options strong {
   white-space: nowrap;

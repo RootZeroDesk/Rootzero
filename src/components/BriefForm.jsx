@@ -1,3 +1,4 @@
+import Arrow from "./Arrow";
 import { useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { enquiries } from "../data/pricing";
@@ -97,7 +98,7 @@ export default function BriefForm() {
         <div className="form-foot">
           <p>We keep your details private and ask permission before sharing documents with external tools.</p>
           <button className="btn btn--solid magnetic" type="submit" disabled={sending}>
-            {sending ? "Sending" : "Send enquiry"} <span className="arrow">↗</span>
+            {sending ? "Sending" : "Send enquiry"} <span className="arrow"><Arrow /></span>
           </button>
         </div>
       </form>

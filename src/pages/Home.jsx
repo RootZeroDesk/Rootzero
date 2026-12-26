@@ -1,3 +1,4 @@
+import Arrow from "../components/Arrow";
 import WebGLBackground from "../components/WebGLBackground";
 
 export default function Home() {
@@ -34,7 +35,7 @@ export default function Home() {
 
             <div className="hero-actions">
               <a className="btn btn--solid magnetic" href="/services">
-                Explore services <span className="arrow">↗</span>
+                Explore services <span className="arrow"><Arrow /></span>
               </a>
               <a className="btn btn--ghost magnetic" href="/demos">
                 View demos
@@ -106,7 +107,7 @@ export default function Home() {
               <div className="float-card fc-social">
                 <div className="fc-social-top">
                   <span>@yourbrand</span>
-                  <span>↗</span>
+                  <span><Arrow /></span>
                 </div>
                 <div className="fc-grid">
                   <i></i>
@@ -240,7 +241,7 @@ function HiddenHomeSections() {
                   </p>
                 </div>
                 <span className="gap-story__mark" aria-hidden="true">
-                  ↗
+                  <Arrow />
                 </span>
               </article>
               <article className="gap-story reveal">
@@ -259,7 +260,7 @@ function HiddenHomeSections() {
                   </p>
                 </div>
                 <span className="gap-story__mark" aria-hidden="true">
-                  ↗
+                  <Arrow />
                 </span>
               </article>
               <article className="gap-story reveal">
@@ -277,7 +278,7 @@ function HiddenHomeSections() {
                   </p>
                 </div>
                 <span className="gap-story__mark" aria-hidden="true">
-                  ↗
+                  <Arrow />
                 </span>
               </article>
             </div>
@@ -342,7 +343,7 @@ function ServiceCards() {
               <li>Technical and specialist roles</li>
             </ul>
             <a className="card-cta" href="/services#resumes">
-              Explore resumes <span aria-hidden="true">↗</span>
+              Explore resumes <span aria-hidden="true"><Arrow /></span>
             </a>
           </article>
 
@@ -379,7 +380,7 @@ function ServiceCards() {
               <li>Creator and business websites</li>
             </ul>
             <a className="card-cta" href="/services#websites">
-              Explore websites <span aria-hidden="true">↗</span>
+              Explore websites <span aria-hidden="true"><Arrow /></span>
             </a>
           </article>
 
@@ -420,7 +421,7 @@ function ServiceCards() {
               <li>Monthly management</li>
             </ul>
             <a className="card-cta" href="/services#social">
-              Explore social <span aria-hidden="true">↗</span>
+              Explore social <span aria-hidden="true"><Arrow /></span>
             </a>
           </article>
         </div>
@@ -442,7 +443,7 @@ function Showcase() {
           <p className="section-side reveal" style={{ "--d": ".15s" }}>
             These examples use fictional profiles. Open a sample to try it, or{" "}
             <a className="link-arrow" href="/demos">
-              browse all demos ↗
+              browse all demos <Arrow />
             </a>
           </p>
         </div>
@@ -492,7 +493,7 @@ function Showcase() {
                 aria-hidden="true"
                 tabIndex="-1"
               >
-                ↗
+                <Arrow />
               </a>
             </div>
           </article>
@@ -542,7 +543,7 @@ function Showcase() {
                 aria-hidden="true"
                 tabIndex="-1"
               >
-                ↗
+                <Arrow />
               </a>
             </div>
           </article>
@@ -552,7 +553,7 @@ function Showcase() {
               <div className="mock-social" aria-hidden="true">
                 <div className="mock-social-head">
                   <span>@yourbrand</span>
-                  <span>↗</span>
+                  <span><Arrow /></span>
                 </div>
                 <div className="mock-social-grid">
                   <i></i>
@@ -587,7 +588,7 @@ function Showcase() {
                 aria-hidden="true"
                 tabIndex="-1"
               >
-                ↗
+                <Arrow />
               </a>
             </div>
           </article>
@@ -612,7 +613,7 @@ function HiddenComparison() {
               actually gets sent.
             </p>
             <a className="link-arrow" href="/why-us">
-              Read our full stance <span aria-hidden="true">↗</span>
+              Read our full stance <span aria-hidden="true"><Arrow /></span>
             </a>
           </div>
 
@@ -747,7 +748,7 @@ function Process() {
             </p>
             <div className="cta-actions">
               <a className="btn btn--solid magnetic" href="/contact">
-                Start a brief <span className="arrow">↗</span>
+                Start a brief <span className="arrow"><Arrow /></span>
               </a>
               <a className="btn btn--ghost magnetic" href="/pricing">
                 Compare plans

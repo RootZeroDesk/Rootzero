@@ -55,11 +55,13 @@
   display: inline-block;
   width: fit-content;
 }
-.studio-link:hover,
-.studio-links a:hover,
-.studio-sample summary:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
+@media (hover: hover) and (pointer: fine) {
+  .studio-link:hover,
+  .studio-links a:hover,
+  .studio-sample summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
 }
 .studio-row,
 .studio-extra {
@@ -177,9 +179,11 @@
   margin-top: 10px;
   color: var(--heading);
 }
-.page-hero-tags a:hover {
-  color: var(--lime);
-  border-color: currentColor;
+@media (hover: hover) and (pointer: fine) {
+  .page-hero-tags a:hover {
+    color: var(--lime);
+    border-color: currentColor;
+  }
 }
 .page-services .detail-copy,
 .page-contact .faq-answer,
@@ -227,10 +231,15 @@
   font-weight: 700;
   border-bottom: 2px solid transparent;
 }
-.studio-filters [aria-pressed="true"],
-.studio-filters button:hover {
+.studio-filters [aria-pressed="true"] {
   color: var(--lime);
   border-color: currentColor;
+}
+@media (hover: hover) and (pointer: fine) {
+  .studio-filters button:hover {
+    color: var(--lime);
+    border-color: currentColor;
+  }
 }
 #gallery {
   width: min(1540px, 100% - 2 * var(--gutter));
@@ -354,16 +363,23 @@
     perspective: 950px;
     transition: background 0.35s;
   }
-  .studio-gallery article:is(:hover, :focus-within) {
+  .studio-gallery article:focus-within {
     background: var(--surface-2);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .studio-gallery article:hover {
+      background: var(--surface-2);
+    }
   }
   .studio-preview > :first-child {
     translate: 0 var(--drift, 0%);
     scale: 1.12;
     transition: scale 0.65s var(--ease);
   }
-  .studio-gallery article:hover .studio-preview > :first-child {
-    scale: 1.21;
+  @media (hover: hover) and (pointer: fine) {
+    .studio-gallery article:hover .studio-preview > :first-child {
+      scale: 1.21;
+    }
   }
 }
 .studio-preview {

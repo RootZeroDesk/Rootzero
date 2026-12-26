@@ -14,7 +14,7 @@
   transition: transform 0.5s var(--ease), border-color 0.4s, box-shadow 0.4s;
 }
 .gap-card::after {
-  content: "↗";
+  content: "\2197\FE0E";
   position: absolute;
   top: 25px;
   right: 27px;
@@ -24,8 +24,12 @@
   opacity: 0.55;
   transition: transform 0.5s var(--ease), opacity 0.4s;
 }
-.gap-card:hover { transform: translateY(-8px); border-color: rgba(21, 37, 30, 0.34); box-shadow: 0 24px 46px rgba(21, 37, 30, 0.09); }
-.gap-card:hover::after { transform: translate(3px, -3px); opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .gap-card:hover { transform: translateY(-8px); border-color: rgba(21, 37, 30, 0.34); box-shadow: 0 24px 46px rgba(21, 37, 30, 0.09); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .gap-card:hover::after { transform: translate(3px, -3px); opacity: 1; }
+}
 .gap-num {
   display: inline-grid;
   place-items: center;
@@ -98,9 +102,15 @@
   transition: transform 0.8s var(--ease), opacity 0.5s;
   pointer-events: none;
 }
-.service-card:hover { --lift: -7px; border-color: rgba(var(--accent), 0.48); box-shadow: 0 30px 64px rgba(0, 0, 0, 0.32); }
-.service-card:hover::before { opacity: 1; }
-.service-card:hover::after { transform: scale(1.24); opacity: 0.9; }
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover { --lift: -7px; border-color: rgba(var(--accent), 0.48); box-shadow: 0 30px 64px rgba(0, 0, 0, 0.32); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover::before { opacity: 1; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover::after { transform: scale(1.24); opacity: 0.9; }
+}
 .service-card > * { position: relative; z-index: 1; }
 .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
 .card-index { color: var(--copy); font-family: Consolas, "Courier New", monospace; font-size: 11px; letter-spacing: 0.08em; }
@@ -115,7 +125,9 @@
   background: rgba(var(--accent), 0.07);
   transition: transform 0.6s var(--ease), background 0.4s;
 }
-.service-card:hover .card-icon { transform: rotate(-12deg) scale(1.08); background: rgba(var(--accent), 0.14); }
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover .card-icon { transform: rotate(-12deg) scale(1.08); background: rgba(var(--accent), 0.14); }
+}
 .card-title {
   color: var(--heading);
   font-family: var(--serif);
@@ -164,7 +176,9 @@
   letter-spacing: 0;
   transition: transform 0.5s var(--ease), background 0.4s, color 0.4s, border-color 0.4s;
 }
-.service-card:hover .card-cta span { transform: rotate(45deg); background: rgb(var(--accent)); border-color: rgb(var(--accent)); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover .card-cta span { transform: rotate(45deg); background: rgb(var(--accent)); border-color: rgb(var(--accent)); color: var(--ink); }
+}
 .service-card:focus-within { outline: 2px solid var(--lime); outline-offset: 4px; }
 .service-card.is-tilting { transition: transform 0.12s linear, border-color 0.4s, box-shadow 0.5s; }
 
@@ -180,7 +194,9 @@
   background: var(--surface);
   transition: transform 0.55s var(--ease), border-color 0.4s, box-shadow 0.5s;
 }
-.showcase:hover { transform: translateY(-7px); border-color: rgba(21, 37, 30, 0.32); box-shadow: 0 26px 50px rgba(21, 37, 30, 0.1); }
+@media (hover: hover) and (pointer: fine) {
+  .showcase:hover { transform: translateY(-7px); border-color: rgba(21, 37, 30, 0.32); box-shadow: 0 26px 50px rgba(21, 37, 30, 0.1); }
+}
 .showcase--resume { grid-row: 1 / span 2; }
 .showcase-visual {
   --heading: #f7f3e8;
@@ -247,7 +263,9 @@
   font-size: 18px;
   transition: transform 0.5s var(--ease), background 0.35s, color 0.35s, border-color 0.35s;
 }
-.showcase:hover .showcase-arrow { transform: rotate(45deg); background: var(--lime); border-color: var(--lime); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .showcase:hover .showcase-arrow { transform: rotate(45deg); background: var(--lime); border-color: var(--lime); color: var(--ink); }
+}
 .showcase-stretch { position: absolute; inset: 0; z-index: 3; }
 .showcase:focus-within { outline: 2px solid var(--clay); outline-offset: 4px; }
 
@@ -263,7 +281,9 @@
   transform: rotate(-4deg);
   transition: transform 0.7s var(--ease);
 }
-.showcase:hover .paper-resume { transform: rotate(-1.5deg) translateY(-6px) scale(1.02); }
+@media (hover: hover) and (pointer: fine) {
+  .showcase:hover .paper-resume { transform: rotate(-1.5deg) translateY(-6px) scale(1.02); }
+}
 .paper-top { display: flex; justify-content: space-between; color: #76827a; font-size: 6.5px; font-weight: 700; letter-spacing: 0.13em; }
 .paper-top span:last-child { padding: 3px 5px; border-radius: 3px; background: #14231c; color: var(--lime); font-size: 6px; }
 .paper-name { margin-top: 16px; font-family: var(--serif); font-size: 30px; line-height: 0.95; letter-spacing: -0.035em; }
@@ -304,7 +324,9 @@
   transform: rotate(2deg);
   transition: transform 0.7s var(--ease);
 }
-.showcase:hover .mock-browser { transform: rotate(0deg) translateY(-4px) scale(1.02); }
+@media (hover: hover) and (pointer: fine) {
+  .showcase:hover .mock-browser { transform: rotate(0deg) translateY(-4px) scale(1.02); }
+}
 .mock-browser-bar { display: flex; align-items: center; gap: 4px; height: 25px; padding: 0 10px; border-bottom: 1px solid var(--line); }
 .mock-browser-bar i { width: 5px; height: 5px; border-radius: 50%; background: rgba(247, 243, 232, 0.35); }
 .mock-browser-bar i:first-child { background: var(--clay); }
@@ -328,7 +350,9 @@
   transform: rotate(-3deg);
   transition: transform 0.7s var(--ease);
 }
-.showcase:hover .mock-social { transform: rotate(0deg) translateY(-4px) scale(1.03); }
+@media (hover: hover) and (pointer: fine) {
+  .showcase:hover .mock-social { transform: rotate(0deg) translateY(-4px) scale(1.03); }
+}
 .mock-social-head { display: flex; justify-content: space-between; margin-bottom: 9px; color: var(--copy); font-size: 7px; letter-spacing: 0.07em; }
 .mock-social-head span:last-child { color: var(--lime); }
 .mock-social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
@@ -357,7 +381,9 @@
   border-top: 1px solid var(--line);
   transition: padding 0.5s var(--ease), background 0.4s;
 }
-.why-point:hover { padding-left: 16px; padding-right: 16px; background: rgba(255, 255, 255, 0.035); }
+@media (hover: hover) and (pointer: fine) {
+  .why-point:hover { padding-left: 16px; padding-right: 16px; background: rgba(255, 255, 255, 0.035); }
+}
 .why-point .num { padding-top: 7px; color: var(--lime); font-family: Consolas, "Courier New", monospace; font-size: 11px; letter-spacing: 0.08em; }
 .why-point h3 { color: var(--heading); font-family: var(--serif); font-size: clamp(27px, 2.6vw, 36px); font-weight: 400; line-height: 1.02; letter-spacing: -0.025em; }
 .why-point p { max-width: 520px; margin-top: 10px; color: var(--copy); font-size: 14.5px; line-height: 1.68; }
@@ -385,8 +411,12 @@
   transform-origin: left;
   transition: transform 0.7s var(--ease);
 }
-.process-card:hover { transform: translateY(-7px); background: var(--surface-2); border-color: rgba(204, 245, 109, 0.34); }
-.process-card:hover::before { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) {
+  .process-card:hover { transform: translateY(-7px); background: var(--surface-2); border-color: rgba(204, 245, 109, 0.34); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .process-card:hover::before { transform: scaleX(1); }
+}
 .process-step {
   display: block;
   color: var(--lime);

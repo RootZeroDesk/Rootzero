@@ -128,8 +128,10 @@
   font: inherit;
   cursor: pointer;
 }
-.resume-linkbtn:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .resume-linkbtn:hover {
+    text-decoration: underline;
+  }
 }
 .resume-switch,
 .resume-files {
@@ -153,8 +155,10 @@
   padding: 9px;
   font-size: 13px;
 }
-.resume-exhibit button:hover {
-  border-color: var(--lime);
+@media (hover: hover) and (pointer: fine) {
+  .resume-exhibit button:hover {
+    border-color: var(--lime);
+  }
 }
 .resume-switch [aria-pressed="true"] {
   background: var(--lime);
@@ -173,8 +177,10 @@
   font-size: 14px;
   font-weight: 700;
 }
-.resume-links a:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .resume-links a:hover {
+    text-decoration: underline;
+  }
 }
 .resume-paper {
   display: block;
@@ -205,8 +211,10 @@
   color: var(--copy);
   line-height: 1.6;
 }
-.resume-exhibit > .studio-link:hover {
-  color: var(--lime);
+@media (hover: hover) and (pointer: fine) {
+  .resume-exhibit > .studio-link:hover {
+    color: var(--lime);
+  }
 }
 .resume-reader {
   margin: auto;
@@ -251,9 +259,11 @@ body:has(.resume-reader[open]) {
   font: inherit;
   cursor: pointer;
 }
-.reader-bar a:hover,
-.reader-bar button:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .reader-bar a:hover,
+  .reader-bar button:hover {
+    text-decoration: underline;
+  }
 }
 .reader-bar button[aria-pressed="true"] {
   color: var(--lime);

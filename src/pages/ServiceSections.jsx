@@ -1,3 +1,4 @@
+import Arrow from "../components/Arrow";
 import WebGLBackground from "../components/WebGLBackground";
 import { SERVICE_TRACKS } from "../data/services";
 
@@ -198,7 +199,7 @@ function TierCards({ service }) {
             style={{ color: "var(--lime)" }}
             href={`/pricing?service=${service.id === "websites" ? "students" : service.id}`}
           >
-            Compare all plans ↗
+            Compare all plans <Arrow />
           </a>
         </p>
       </div>
@@ -279,10 +280,10 @@ export function ServiceIntro({ services }) {
               </h1>
               <div className="page-hero-tags">
                 <a className="pill-tag" href="/demos">
-                  Explore demos ↗
+                  Explore demos <Arrow />
                 </a>
                 <a className="pill-tag" href="/pricing">
-                  Compare plans ↗
+                  Compare plans <Arrow />
                 </a>
               </div>
             </div>
@@ -307,7 +308,7 @@ export function ServiceIntro({ services }) {
                 <div className="services-route__top">
                   <span className="services-route__index">0{i + 1}</span>
                   <span className="services-route__arrow" aria-hidden="true">
-                    ↓
+                    <Arrow down />
                   </span>
                 </div>
                 <h2>{service.title}</h2>

@@ -1,3 +1,4 @@
+import Arrow from "./Arrow";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import gsap from "gsap";
@@ -248,7 +249,7 @@ export default function Layout() {
         </nav>
 
         <a className="btn btn--mini magnetic" href="/contact">
-          Start a brief <span className="arrow">↗</span>
+          Start a brief <span className="arrow"><Arrow /></span>
         </a>
 
         <button
@@ -298,7 +299,7 @@ export default function Layout() {
           <div className="footer-top">
             <div className="footer-brand">
               <Brand />
-              <p>Resumes, websites and social media. Working remotely since 2026.</p>
+              <p>Resumes, websites and social media. <span>Working remotely since 2026.</span></p>
             </div>
 
             <div className="footer-cols">
@@ -328,7 +329,7 @@ export default function Layout() {
           </div>
           <div className="footer-bottom">
             <span>© 2026 Root Zero</span>
-            <a href="/contact#faq">Payments, privacy and ownership ↗</a>
+            <a href="/contact#faq">Payments, privacy and ownership <Arrow /></a>
           </div>
         </div>
       </footer>

@@ -1,3 +1,4 @@
+import Arrow from "../components/Arrow";
 import { useSearchParams } from "react-router-dom";
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
@@ -274,8 +275,8 @@ export default function Demos() {
           </>
         }
         links={[
-          ["Browse examples ↓", "#gallery"],
-          ["Compare plans ↗", "/pricing"],
+          [<>Browse examples <Arrow down /></>, "#gallery"],
+          [<>Compare plans <Arrow /></>, "/pricing"],
         ]}
       >
         Try a circuit simulation, walk through a house or read sample resumes.
@@ -339,7 +340,7 @@ export default function Demos() {
                         href={url}
                       >
                         {type === "resumes" ? "Compare resumes" : "Open demo"}{" "}
-                        ↗
+                        <Arrow />
                       </a>
                     ) : (
                       <SocialSample />
@@ -348,7 +349,7 @@ export default function Demos() {
                       className="studio-link"
                       href={`/pricing?service=${type}`}
                     >
-                      View plans ↗
+                      View plans <Arrow />
                     </a>
                   </div>
                 </article>

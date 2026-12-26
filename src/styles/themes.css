@@ -169,7 +169,9 @@
   cursor: pointer;
   transition: border-color .25s, background .25s, transform .25s var(--ease);
 }
-.theme-switcher__option:hover { transform: scale(1.14); }
+@media (hover: hover) and (pointer: fine) {
+  .theme-switcher__option:hover { transform: scale(1.14); }
+}
 .theme-switcher__option.is-active {
   border-color: var(--lime);
   background: color-mix(in srgb, var(--ink) 48%, transparent);

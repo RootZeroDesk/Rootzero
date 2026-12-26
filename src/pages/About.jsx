@@ -1,3 +1,4 @@
+import Arrow from "../components/Arrow";
 import WebGLBackground from "../components/WebGLBackground";
 
 export default function About() {
@@ -16,8 +17,8 @@ export default function About() {
               <h1 className="page-title" data-split="true">Meet <em>Root Zero.</em></h1>
               <div className="page-hero-tags">
                 <span className="pill-tag">Since 2026</span>
-                <a className="pill-tag" href="#story">Our story ↓</a>
-                <a className="pill-tag" href="#standards">Our standards ↓</a>
+                <a className="pill-tag" href="#story">Our story <Arrow down /></a>
+                <a className="pill-tag" href="#standards">Our standards <Arrow down /></a>
               </div>
             </div>
             <p className="page-hero-copy">
@@ -42,7 +43,7 @@ export default function About() {
                 That gap is why we started Root Zero in 2026. A circuit diagram, a graph and a few sentences about a decision can tell someone more than a list of software names.
               </p>
               <p className="about-root__pull reveal">
-                <a href="/demos?show=students">See how a student project can look ↗</a>
+                <a href="/demos?show=students">See how a student project can look <Arrow /></a>
               </p>
             </div>
           </div>
@@ -109,7 +110,7 @@ export default function About() {
                 <p>After final payment, you receive your files, accounts and code.</p>
               </article>
             </div>
-            <a className="studio-link" href="/contact#faq">How we handle payments and privacy ↗</a>
+            <a className="studio-link" href="/contact#faq">How we handle payments and privacy <Arrow /></a>
           </div>
         </section>
       </div>

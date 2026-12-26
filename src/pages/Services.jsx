@@ -1,3 +1,4 @@
+import Arrow from "../components/Arrow";
 import { Navigate, useLocation } from "react-router-dom";
 import {
   ServiceIntro,
@@ -108,15 +109,15 @@ export function ServiceList({ compact = false }) {
           </div>
           <div className="studio-links">
             {compact ? (
-              <a href={`/services#${s.id}`}>View service ↗</a>
+              <a href={`/services#${s.id}`}>View service <Arrow /></a>
             ) : (
               <>
-                <a href={`/demos?show=${s.demo}`}>View demos ↗</a>
+                <a href={`/demos?show=${s.demo}`}>View demos <Arrow /></a>
                 <a href={`/pricing?service=${s.pricing}`}>
-                  {s.id === "websites" ? "Student plans" : "Compare prices"} ↗
+                  {s.id === "websites" ? "Student plans" : "Compare prices"} <Arrow />
                 </a>
                 {s.id === "websites" && (
-                  <a href="/pricing?service=business">Business plans ↗</a>
+                  <a href="/pricing?service=business">Business plans <Arrow /></a>
                 )}
               </>
             )}
@@ -170,20 +171,20 @@ export default function Services() {
                       className="btn btn--solid magnetic"
                       href={`/demos?show=${s.demo}`}
                     >
-                      View demos ↗
+                      View demos <Arrow />
                     </a>
                     <a
                       className="studio-link"
                       href={`/pricing?service=${s.pricing}`}
                     >
-                      {i === 1 ? "Student plans" : "Compare plans"} ↗
+                      {i === 1 ? "Student plans" : "Compare plans"} <Arrow />
                     </a>
                     {i === 1 && (
                       <a
                         className="studio-link"
                         href="/pricing?service=business"
                       >
-                        Business plans ↗
+                        Business plans <Arrow />
                       </a>
                     )}
                   </div>
@@ -225,11 +226,11 @@ function CompactServices() {
           className="studio-link"
           href="/contact?plan=extra-Website%20maintenance"
         >
-          Ask about site care ↗
+          Ask about site care <Arrow />
         </a>
       </section>
       <a className="btn btn--solid" href="/contact">
-        Start a brief ↗
+        Start a brief <Arrow />
       </a>
     </div>
   );

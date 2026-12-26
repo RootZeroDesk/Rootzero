@@ -1,3 +1,4 @@
+import Arrow from "./Arrow";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { categories } from "../data/pricing";
@@ -353,7 +354,7 @@ export default function ResumeSamples() {
             className="btn btn--solid"
             onClick={() => openReader("final")}
           >
-            Read full size ↗
+            Read full size <Arrow />
           </button>
           {tier === 0 && (
             <button
@@ -361,24 +362,24 @@ export default function ResumeSamples() {
               className="resume-linkbtn"
               onClick={() => openReader("draft")}
             >
-              See the draft he sent ↗
+              See the draft he sent <Arrow />
             </button>
           )}
           <a href={file + ".pdf"} download>
-            PDF ↓
+            PDF <Arrow down />
           </a>
           {tier > 0 && (
             <a href={file + ".docx"} download>
-              Word ↓
+              Word <Arrow down />
             </a>
           )}
         </div>
         <div className="resume-links">
           <a className="studio-link" href="/pricing?service=resumes#plans">
-            Compare prices ↗
+            Compare prices <Arrow />
           </a>
           <a href={`/contact?plan=resumes-${plans[tier][0]}#brief`}>
-            Ask about {plans[tier][0]} ↗
+            Ask about {plans[tier][0]} <Arrow />
           </a>
         </div>
       </div>
@@ -415,7 +416,7 @@ export default function ResumeSamples() {
             <span>Draft received from Harsha</span>
           ) : (
             <a href={file + ".pdf"} target="_blank" rel="noopener noreferrer">
-              Open original PDF ↗
+              Open original PDF <Arrow />
             </a>
           )}
           <div className="reader-actions">
@@ -488,7 +489,7 @@ export default function ResumeSamples() {
         target="_blank"
         rel="noopener noreferrer"
       >
-        Another example: Alex Morgan, Product Design ↗
+        Another example: Alex Morgan, Product Design <Arrow />
       </a>
     </section>
   );

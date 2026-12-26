@@ -201,6 +201,11 @@ function setupReveals(root, items, introDelay) {
   const vh = window.innerHeight || 800;
 
   items.forEach((item) => {
+    // Safari can finish anchor scrolling before the form's reveal fires.
+    if (item.classList.contains("brief-form") && !finePointer()) {
+      gsap.set(item, { autoAlpha: 1, y: 0 });
+      return;
+    }
     const groupDelay = delays.get(item) || 0;
     const rect = item.getBoundingClientRect();
     const inView = rect.top < vh * 0.92 && rect.bottom > 0;
@@ -276,10 +281,12 @@ function setupMarquee(root, addListener) {
   let resetCall = null;
 
   addListener(marquee, "mouseenter", () => {
+    if (!finePointer()) return;
     hovered = true;
     tween.pause();
   });
   addListener(marquee, "mouseleave", () => {
+    if (!hovered) return;
     hovered = false;
     tween.timeScale(1);
     tween.play();

@@ -43,7 +43,9 @@
 .gap-story__content h3 em { color: #c45335; }
 .gap-story__content p { max-width: 580px; margin-top: 19px; color: var(--copy); font-size: 14.5px; line-height: 1.72; }
 .gap-story__mark { color: #c45335; font-family: var(--serif); font-size: 30px; line-height: 1; transition: transform .45s var(--ease); }
-.gap-story:hover .gap-story__mark { transform: translate(5px,-5px); }
+@media (hover: hover) and (pointer: fine) {
+  .gap-story:hover .gap-story__mark { transform: translate(5px,-5px); }
+}
 
 /* Tablet: let the introduction breathe, then keep each issue in a clean row. */
 @media (max-width: 1100px) {

@@ -1,3 +1,4 @@
+import Arrow from "../components/Arrow";
 import { useState } from "react";
 import StudioHero from "../components/StudioHero";
 import { useSearchParams } from "react-router-dom";
@@ -21,7 +22,7 @@ function Options({ title, items, prefix, note }) {
           href={`/contact?plan=${prefix}-${prefix === "extra" ? encodeURIComponent(name) : i}`}
         >
           {name}
-          <strong>{price} ↗</strong>
+          <strong>{price} <Arrow /></strong>
         </a>
       ))}
     </details>
@@ -68,7 +69,7 @@ function Comparison({ category: c }) {
                       aria-label={`View ${name} sample`}
                       href={`/demos?show=resumes&sample=${name.toLowerCase()}#gallery`}
                     >
-                      View ↗
+                      View <Arrow />
                     </a>
                   </td>
                 ))}
@@ -103,7 +104,7 @@ function Comparison({ category: c }) {
                     aria-label={`Ask about ${c.label} ${name}`}
                     href={`/contact?plan=${c.id}-${name}`}
                   >
-                    Enquire ↗
+                    Enquire <Arrow />
                   </a>
                 </td>
               ))}
@@ -154,8 +155,8 @@ export default function Pricing() {
           </>
         }
         links={[
-          ["See prices ↓", "#plans"],
-          ["View demos ↗", "/demos"],
+          [<>See prices <Arrow down /></>, "#plans"],
+          [<>View demos <Arrow /></>, "/demos"],
         ]}
       >
         Choose a service to compare starting prices, delivery times and
